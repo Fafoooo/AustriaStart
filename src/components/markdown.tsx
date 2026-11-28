@@ -43,7 +43,10 @@ export function Markdown({ text, citeHref = () => null }: { text: string; citeHr
   const flush = () => {
     if (!list) return;
     const items = list.items.map((it, i) => <li key={i}>{inline(it, citeHref, `li${blocks.length}-${i}`)}</li>);
-    blocks.push(list.ordered ? <ol key={blocks.length} className="list-decimal space-y-1 pl-5">{items}</ol> : <ul key={blocks.length} className="list-disc space-y-1 pl-5">{items}</ul>);
+    // Every block is keyed by its position in `blocks` (unique), never by source line index:
+    // mixing the two made list and paragraph keys collide (React duplicate-key warning).
+    const key = `b${blocks.length}`;
+    blocks.push(list.ordered ? <ol key={key} className="list-decimal space-y-1 pl-5">{items}</ol> : <ul key={key} className="list-disc space-y-1 pl-5">{items}</ul>);
     list = null;
   };
   lines.forEach((raw, idx) => {
@@ -63,11 +66,11 @@ export function Markdown({ text, citeHref = () => null }: { text: string; citeHr
     if (!line.trim()) return;
     const h = /^(#{1,4})\s+(.*)$/.exec(line);
     if (h) {
-      blocks.push(<h3 key={idx} className="mt-4 font-sans text-sm font-bold uppercase tracking-wide text-muted first:mt-0">{h[2].replace(/\*\*/g, "")}</h3>);
+      blocks.push(<h3 key={`b${blocks.length}`} className="mt-4 font-sans text-sm font-bold uppercase tracking-wide text-muted first:mt-0">{h[2].replace(/\*\*/g, "")}</h3>);
     } else if (line.startsWith(">")) {
-      blocks.push(<p key={idx} className="rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn">{inline(line.replace(/^>\s?/, ""), citeHref, `q${idx}`)}</p>);
+      blocks.push(<p key={`b${blocks.length}`} className="rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn">{inline(line.replace(/^>\s?/, ""), citeHref, `q${idx}`)}</p>);
     } else {
-      blocks.push(<p key={idx}>{inline(line, citeHref, `p${idx}`)}</p>);
+      blocks.push(<p key={`b${blocks.length}`}>{inline(line, citeHref, `p${idx}`)}</p>);
     }
   });
   flush();

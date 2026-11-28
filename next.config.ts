@@ -32,6 +32,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["@prisma/client", "prisma"],
+  // Dev only: let phones on the local network load dev scripts (otherwise the page never
+  // hydrates there: links and forms work, but client widgets like the assistant do nothing).
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.16.*.*", "*.local"],
   experimental: {
     // Transcript uploads are capped at 5 MB in the server action; leave room for multipart overhead.
     serverActions: { bodySizeLimit: "5.1mb" },

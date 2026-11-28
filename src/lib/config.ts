@@ -1,12 +1,25 @@
+import { PROVIDER_COMPANIES, PROVIDER_LABELS, selectProvider } from "./ai-core";
+
 /** Opt-in: demo logins, the development mailbox and demo tools exist only when DEMO_MODE="true". */
 export const DEMO_MODE = process.env.DEMO_MODE === "true";
 
 export const APP_URL = process.env.APP_URL ?? "http://localhost:3000";
 
-export const AI_MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
-
+/** True when an AI provider (Gemini or Anthropic) is configured. */
 export function aiEnabled(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+  return selectProvider(process.env) !== null;
+}
+
+/** Human-readable name of the active AI provider, e.g. "Google Gemini", or null. */
+export function aiProviderLabel(): string | null {
+  const p = selectProvider(process.env);
+  return p ? PROVIDER_LABELS[p] : null;
+}
+
+/** Company that processes AI requests (for the privacy notice), or null. */
+export function aiProcessor(): string | null {
+  const p = selectProvider(process.env);
+  return p ? PROVIDER_COMPANIES[p] : null;
 }
 
 /** Content not re-verified within this many days shows a freshness warning. */

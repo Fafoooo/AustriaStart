@@ -1,7 +1,8 @@
 import "server-only";
 import { db } from "./db";
 import { search, type SearchItem } from "./search";
-import { getClient, AI_MODEL, textOf, describeAiError } from "./ai";
+import { aiEnabled } from "./config";
+import { generateText, describeAiError } from "./ai";
 import { computeStats, academicYearOf, currentAcademicYear, previousAcademicYear } from "./academic";
 
 export type CitedSource = {
@@ -109,30 +110,25 @@ export async function answerQuestion(
   const items = retrieved.slice(0, 6);
   const sources = toCited(items);
 
-  const client = getClient();
-  if (!client) return retrievalOnly(question, items, sources);
+  if (!aiEnabled()) return retrievalOnly(question, items, sources);
 
   try {
     const profile = await profileContext(userId);
-    const response = await client.beta.messages.create({
-      model: AI_MODEL,
-      max_tokens: 8000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      output_config: { effort: "medium" },
-      system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
-      messages: [
-        ...history.slice(-8).map((h) => ({ role: h.role, content: h.content })),
+    const response = await generateText({
+      system: SYSTEM_PROMPT,
+      maxTokens: 8000,
+      turns: [
+        ...history.slice(-8),
         {
           role: "user",
           content: `<knowledge>\n${knowledgeBlock(items) || "No matching entries."}\n</knowledge>\n<student_profile>\n${profile}\n</student_profile>\n\nQuestion: ${question}`,
         },
       ],
     });
-    if (response.stop_reason === "refusal") {
+    if (response.refused || !response.text) {
       return { ...retrievalOnly(question, items, sources), notice: "The AI declined this request; showing matching verified content instead." };
     }
-    const text = textOf(response.content);
+    const text = response.text;
     // Keep only sources the answer actually cites (fall back to all retrieved).
     const cited = sources.filter((s) => text.includes(`[${s.id}]`));
     return { content: text, sources: cited.length ? cited : sources, mode: "AI" };

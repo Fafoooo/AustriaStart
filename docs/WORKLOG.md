@@ -2,6 +2,19 @@
 
 Maintained by the orchestrator. Newest entries first.
 
+## 2026-11-28: Google Gemini as a free AI provider (branch `gemini-provider`)
+- **Decision:** for the hackathon demo the user chose the Gemini API free tier instead of a paid Claude key. The Anthropic path stays available.
+- **Implemented:**
+  - Provider abstraction: `src/lib/ai-core.ts` (pure: provider selection, model defaults, JSON parsing, Gemini calls) and `src/lib/ai.ts` (server entry: `generateText`, `generateJson`, `describeAiError`).
+  - Selection: `AI_PROVIDER` (explicit), else Gemini if `GEMINI_API_KEY` is set, else Anthropic, else retrieval-only/heuristic as before.
+  - The assistant, change analysis and transcript extraction now go through it.
+  - Gemini gets the transcript PDF inline and returns structured JSON (JSON Schema from the zod schemas). The output is validated by the same schemas, then goes through the same filtering and the same review-before-import flow.
+  - Safeguards are unchanged: data-only system prompts, no tools, existing per-user quotas.
+  - The admin dashboard shows the active provider. `/privacy` names the active processor (Google or Anthropic).
+- **SDK:** `@google/genai` 3.6.1 (official, googleapis/js-genai), installed by the user. Default model `gemini-3.8-flash` (stable Flash on the free tier, per Google's model and pricing pages, checked 2026-11-28).
+- **Evidence:** typecheck and lint clean; unit 30/30 (6 new: provider selection, model overrides, JSON parsing, Gemini request shape with a mocked client, refusals); build succeeded; e2e passes without any key (fallback paths).
+- **Open:** not yet tried with a real `GEMINI_API_KEY`. The free tier may use inputs to improve Google products, so the demo uses DEMO DATA only.
+
 ## 2026-11-28: Git repository, security review and fixes
 - **Git:** repository initialised on `main`; initial commit `75e2f0a` (124 files, no secrets, `.env.example` included, `.claude/settings.local.json` ignored).
 - **Security review** of `75e2f0a`: 12 findings (1 critical, 1 high, 3 medium, 7 low), plus 4 high transitive advisories through Prisma 6. Report and status per finding: `docs/security/REVIEW-2026-11-28.md`.

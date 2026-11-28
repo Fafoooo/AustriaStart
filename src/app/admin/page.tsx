@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
-import { aiEnabled, FRESHNESS_DAYS } from "@/lib/config";
+import { aiProviderLabel, FRESHNESS_DAYS } from "@/lib/config";
 import { daysAgo } from "@/lib/time";
 import { Card, DemoBadge, btn, formatDate } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth";
@@ -32,7 +32,7 @@ export default async function AdminHome() {
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-semibold">Admin overview</h1>
-      <p className="text-sm text-muted">AI analysis: {aiEnabled() ? "enabled" : "heuristic only (no ANTHROPIC_API_KEY)"} · Legal, immigration, financial and academic changes are never published without review.</p>
+      <p className="text-sm text-muted">AI analysis: {aiProviderLabel() ? `enabled (${aiProviderLabel()})` : "heuristic only (no AI provider key configured)"} · Legal, immigration, financial and academic changes are never published without review.</p>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {stat("Changes awaiting review", pending.length, "/admin/changes", pending.length ? "text-danger" : "")}
         {stat("Sources monitored", sources, "/admin/sources")}

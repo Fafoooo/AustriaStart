@@ -27,7 +27,7 @@
 - **Next.js 16.4** (App Router, server components, server actions) + **React 19** + **TypeScript**
 - **Tailwind CSS 4** with a design-token system (`src/app/globals.css`), light and dark themes
 - **Prisma 6**: SQLite locally, PostgreSQL (e.g. Neon) in production
-- **Claude API** (`@anthropic-ai/sdk`, model `claude-opus-5-5`) for the assistant, change analysis and transcript extraction
+- **AI provider** for the assistant, change analysis and transcript extraction: **Google Gemini** (`@google/genai`, default model `gemini-3.8-flash`, free tier available) or the **Claude API** (`@anthropic-ai/sdk`, model `claude-opus-5-5`). `src/lib/ai.ts` picks one from the environment.
 - Own session auth: bcrypt password hashes, random session tokens stored as SHA-256 hashes, httpOnly cookies
 - Tests: Node test runner (unit) and Playwright (end to end, desktop and 360px mobile)
 
@@ -62,8 +62,13 @@ Useful scripts:
 | `DATABASE_URL` | yes | `file:./dev.db` (SQLite) or a PostgreSQL URL |
 | `APP_URL` | yes | Public base URL, used in verification links |
 | `DEMO_MODE` | no | `"true"` enables demo logins, the development mailbox (`/dev-mailbox`) and demo tools. **Leave unset in production.** |
-| `ANTHROPIC_API_KEY` | no | Turns on AI answers, AI change analysis and transcript extraction. Without it the assistant runs in retrieval-only mode and change analysis is heuristic, both labelled in the UI |
-| `ANTHROPIC_MODEL` | no | Overrides the model (default `claude-opus-5-5`) |
+| `AI_PROVIDER` | no | `gemini` or `anthropic`. Empty means automatic: Gemini if `GEMINI_API_KEY` is set, else Anthropic if `ANTHROPIC_API_KEY` is set |
+| `GEMINI_API_KEY` | no | Turns on AI answers, AI change analysis and transcript extraction through Google Gemini. Free key at aistudio.google.com |
+| `GEMINI_MODEL` | no | Overrides the Gemini model (default `gemini-3.8-flash`) |
+| `ANTHROPIC_API_KEY` | no | The same features through Claude (paid). Without any AI key the assistant runs in retrieval-only mode and change analysis is heuristic, both labelled in the UI |
+| `ANTHROPIC_MODEL` | no | Overrides the Claude model (default `claude-opus-5-5`) |
+
+> **Gemini free tier:** Google may use prompts and responses from the free tier to improve its products. Use it for the hackathon demo with **DEMO DATA only** (demo accounts, demo transcripts). Do not enter real personal data or real transcripts. For real users, use a paid tier or another provider and update the privacy notice.
 | `SEED_DEMO_PASSWORD` | with `DEMO_MODE="true"` | Password for the seeded demo accounts (no default, at least 10 characters) |
 
 Secrets live only in environment variables; `.env*` is git-ignored.
@@ -78,7 +83,7 @@ Content comes from `docs/research/data/*.json`. The research agents produced the
 
 1. Create a PostgreSQL database (e.g. Neon) and set `DATABASE_URL`.
 2. In `prisma/schema.prisma` change `provider = "sqlite"` to `provider = "postgresql"`.
-3. Set `APP_URL` and, optionally, `ANTHROPIC_API_KEY`. Do **not** set `DEMO_MODE` on a public deployment.
+3. Set `APP_URL` and, optionally, an AI key (`GEMINI_API_KEY` or `ANTHROPIC_API_KEY`). Do **not** set `DEMO_MODE` on a public deployment.
 4. Run `npx prisma db push && npm run db:seed` once against the production database. The seed creates demo accounts; delete them, or use them only behind `DEMO_MODE`.
 5. Deploy (`npm run build`).
 6. Before going public:

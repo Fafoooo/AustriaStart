@@ -262,7 +262,9 @@ h3 {
 }
 /* Welcome screen: brand gradient fading into the panel colour. */
 .assistant-welcome {
-  background: linear-gradient(180deg, var(--accent) 0%, color-mix(in oklab, var(--accent) 85%, #000) 34%, color-mix(in oklab, var(--accent) 35%, var(--surface-2)) 52%, var(--surface-2) 70%);
+  /* Whole panel in the brand colour, darker at the top (as in the reference). */
+  background: linear-gradient(180deg, color-mix(in oklab, #a8232b 80%, #000) 0%, #a8232b 45%, color-mix(in oklab, #a8232b 72%, #fff) 100%);
+  color: #fff;
 }
 .assistant-card {
   border-radius: 20px;
@@ -270,6 +272,14 @@ h3 {
   padding: 1rem 1.1rem;
   box-shadow: 0 6px 20px -12px rgba(27, 29, 31, 0.35);
 }
+.assistant-card-glass {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+}
+button.assistant-card-glass:hover { background: rgba(255, 255, 255, 0.22); }
 button.assistant-card:hover { box-shadow: 0 10px 26px -12px rgba(27, 29, 31, 0.45); }
 .assistant-round-btn {
   display: grid;

@@ -204,26 +204,26 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
               <div className="mt-auto space-y-3 px-4 pb-5">
                 {access === "ok" ? (
                   <>
-                    <button type="button" data-autofocus onClick={() => setView("chat")} className="assistant-card flex w-full items-center gap-3 text-left">
+                    <button type="button" data-autofocus onClick={() => setView("chat")} className="assistant-card assistant-card-glass flex w-full items-center gap-3 text-left">
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold">Ask us anything</span>
-                        <span className="block text-sm text-muted">Answers from verified guides, 24/7</span>
+                        <span className="block text-sm text-white/80">Answers from verified guides, 24/7</span>
                       </span>
-                      <MessageCircle size={22} className="text-accent" aria-hidden />
+                      <MessageCircle size={22} className="text-white" aria-hidden />
                     </button>
-                    <div className="assistant-card space-y-1.5">
+                    <div className="assistant-card assistant-card-glass space-y-1.5">
                       <p className="text-sm font-semibold">Popular questions</p>
                       {SUGGESTIONS.map((q) => (
-                        <button key={q} type="button" onClick={() => send(q)} className="block w-full rounded-xl px-2 py-1.5 text-left text-sm hover:bg-accent-soft">
+                        <button key={q} type="button" onClick={() => send(q)} className="block w-full rounded-xl px-2 py-1.5 text-left text-sm text-white/90 hover:bg-white/15">
                           {q}
                         </button>
                       ))}
                     </div>
                   </>
                 ) : (
-                  <div className="assistant-card space-y-3">
+                  <div className="assistant-card assistant-card-glass space-y-3">
                     <p className="font-semibold">{access === "signin" ? "Sign in to chat with the assistant" : "Verify your email to start chatting"}</p>
-                    <p className="text-sm text-muted">
+                    <p className="text-sm text-white/80">
                       {access === "signin"
                         ? "It answers questions about permits, registration, studies, work and benefits, and uses your profile to make answers relevant."
                         : "We sent a link to your university email. Once it is confirmed, the assistant is ready."}
@@ -231,16 +231,16 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
                     <div className="flex flex-wrap gap-2">
                       {access === "signin" ? (
                         <>
-                          <Link href="/login" data-autofocus onClick={close} className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:opacity-90">Sign in</Link>
-                          <Link href="/register" onClick={close} className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold hover:bg-surface-2">Create account</Link>
+                          <Link href="/login" data-autofocus onClick={close} className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#8a1c23] hover:opacity-90">Sign in</Link>
+                          <Link href="/register" onClick={close} className="rounded-full border border-white/50 px-4 py-2 text-sm font-semibold text-white hover:bg-white/15">Create account</Link>
                         </>
                       ) : (
-                        <Link href="/verify" data-autofocus onClick={close} className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:opacity-90">Verify email</Link>
+                        <Link href="/verify" data-autofocus onClick={close} className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#8a1c23] hover:opacity-90">Verify email</Link>
                       )}
                     </div>
                   </div>
                 )}
-                <p className="text-center text-[11px] text-muted">{poweredBy}</p>
+                <p className="text-center text-[11px] text-white/75">{poweredBy}</p>
               </div>
             </div>
           ) : (

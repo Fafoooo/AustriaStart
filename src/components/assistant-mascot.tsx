@@ -42,8 +42,9 @@ const EYES: Record<Mood, [EyeShape, EyeShape]> = {
   ],
 };
 
-const BAND_Y = 18;
-const BAND_H = 10;
+// Proportions from the sketch: band across the middle third, eyes sitting on its top edge.
+const BAND_Y = 14;
+const BAND_H = 15;
 
 const EYE_SCALE = 1.3;
 
@@ -52,7 +53,7 @@ function Eye({ cx, shape: raw, look, blink, id }: { cx: number; shape: EyeShape;
   const x = cx + shape.dx + look.x;
   const y = BAND_Y + shape.dy + look.y;
   // The black arc is an ellipse below the eye's centre; raising it covers the lower half.
-  const coverY = y + shape.ry * (1.45 - 0.75 * shape.cover);
+  const coverY = y + shape.ry * (2.4 - 1.05 * shape.cover);
   const eyeStyle: CSSProperties = { cx: x, cy: y, rx: shape.rx, ry: shape.ry } as CSSProperties;
   const coverStyle: CSSProperties = { cx: x, cy: coverY, rx: shape.rx * 1.25, ry: shape.ry * 0.95 } as CSSProperties;
   return (
@@ -119,10 +120,10 @@ export function Mascot({ mood, size = 60, followPointer = true, blinking = true 
   const canBlink = blink && (mood === "idle" || mood === "thinking" || mood === "surprised");
   return (
     <svg ref={ref} width={size} height={size} viewBox="0 0 40 40" aria-hidden className={`mascot mascot-${mood}`}>
-      <rect width="40" height="40" rx="12" className="mascot-tile" />
+      <rect width="40" height="40" rx="9" className="mascot-tile" />
       <rect x="0" y={BAND_Y} width="40" height={BAND_H} className="mascot-band" />
-      <Eye cx={12.5} shape={left} look={follow} blink={canBlink} id={`${idBase}-l`} />
-      <Eye cx={27.5} shape={right} look={follow} blink={canBlink} id={`${idBase}-r`} />
+      <Eye cx={10.5} shape={left} look={follow} blink={canBlink} id={`${idBase}-l`} />
+      <Eye cx={29.5} shape={right} look={follow} blink={canBlink} id={`${idBase}-r`} />
     </svg>
   );
 }

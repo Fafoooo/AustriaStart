@@ -8,7 +8,7 @@ Maintained by the orchestrator. Newest entries first.
 - **Fixed on branch `security-fixes` (not merged):**
   - #1 demo accounts only in DEMO_MODE, no default demo password; demo users cannot sign in when demo mode is off.
   - #2 `requireAdmin()` on every admin page.
-  - #3 rate limits keyed by IP+email and IP, counting failures; trusted client IP only (Vercel header or `TRUSTED_PROXY_HOPS`); IP-independent per-email cap with progressive delay; slots reserved before the password check; limiter pruning.
+  - #3 rate limits keyed by IP+email and IP, counting failures; trusted client IP only (Vercel header or `TRUSTED_PROXY_HOPS`); per-email progressive delay (no hard block, so no victim lockout); synchronous check-and-reserve (no race); no global registration cap; limiter pruning.
   - #4 no dev outbox outside DEMO_MODE; loud failure without an email provider.
   - #5 SSRF-hardened fetcher (per-hop checks, pinned DNS, byte cap, extended private ranges).
   - #6 constant-time unknown-email check and neutral registration message.
@@ -35,6 +35,7 @@ Maintained by the orchestrator. Newest entries first.
   - #11 per-edit approval and `sourceUrl` validation.
   - #12 processor disclosure and consent (legal review).
   - Nonce-based CSP.
+  - Production must set a trusted client IP (Vercel or `TRUSTED_PROXY_HOPS`); add a CAPTCHA to registration and repeated sign-in failures.
   - Prisma 7 upgrade (`npm audit` highs).
   - Delete option for unverified accounts.
 - [ ] AI paths are untested with a real `ANTHROPIC_API_KEY`: the assistant, change analysis and transcript extraction.

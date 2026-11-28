@@ -16,14 +16,8 @@ const WINDOW_1_H = 60 * 60 * 1000;
 /** Failed sign-ins allowed per IP + email, and per IP across all emails, per 10 minutes. */
 const LOGIN_FAILS_PER_ACCOUNT = 8;
 const LOGIN_FAILS_PER_IP = 30;
-/**
- * IP-independent cap per email (per hour), so rotating IPs cannot give unlimited guesses.
- * Above a few failures each attempt is also slowed down progressively.
- */
-const LOGIN_FAILS_PER_EMAIL = 50;
-/** Registration attempts allowed per IP per hour, plus a global hourly safety cap. */
+/** Registration attempts allowed per IP per hour. */
 const REGISTRATIONS_PER_IP = 10;
-const REGISTRATIONS_GLOBAL = 300;
 
 export type FormState = { error?: string; ok?: string; values?: Record<string, string> } | undefined;
 
@@ -54,9 +48,10 @@ export async function register(_: FormState, formData: FormData): Promise<FormSt
     return { error: `Please use your official ${uni.shortName} student email (…@${domains.join(" or …@")}).`, values };
   }
   // Per client, not per university domain: a shared key would let anyone block all registrations.
-  // The global cap only bounds abuse when the client IP is unknown (no trusted proxy configured).
+  // No global cap: a key anyone can fill would block everyone. Without a trusted client IP
+  // (TRUSTED_PROXY_HOPS / Vercel) registration is not rate limited; add a CAPTCHA before launch.
   const regIp = await clientIp();
-  if ((regIp && !rateLimit(`register-ip:${regIp}`, REGISTRATIONS_PER_IP, WINDOW_1_H)) || !rateLimit("register-global", REGISTRATIONS_GLOBAL, WINDOW_1_H)) {
+  if (regIp && !rateLimit(`register-ip:${regIp}`, REGISTRATIONS_PER_IP, WINDOW_1_H)) {
     return { error: "Too many attempts. Try again later.", values };
   }
 
@@ -102,15 +97,20 @@ export async function login(_: FormState, formData: FormData): Promise<FormState
   const parsed = LoginSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Invalid input", values };
   const { email, password } = parsed.data;
-  // Failures are counted per IP + email and per IP (when the IP is trustworthy), and per email
-  // regardless of IP. Slots are reserved before the async password check, so concurrent attempts
-  // cannot all slip past the limit; a successful sign-in gives its reservation back.
+  // Hard limits apply only to keys tied to the client (IP + email, IP), so nobody can lock a
+  // victim out from another network. The per-email counter never blocks: it only slows repeated
+  // failures down (progressive delay), which caps guessing even when IPs rotate.
+  // check() and consume() run synchronously back to back, so concurrent requests cannot race past
+  // the limit, and refused requests are not counted.
   const ip = await clientIp();
-  const keys: [string, number, number][] = [[`login-email:${email}`, LOGIN_FAILS_PER_EMAIL, WINDOW_1_H]];
-  if (ip) keys.push([`login:${ip}:${email}`, LOGIN_FAILS_PER_ACCOUNT, WINDOW_10_MIN], [`login-ip:${ip}`, LOGIN_FAILS_PER_IP, WINDOW_10_MIN]);
-  const priorEmailFailures = limiter.count(keys[0][0]);
-  const allowed = keys.map(([key, limit, windowMs]) => limiter.consume(key, limit, windowMs)).every(Boolean);
-  if (!allowed) return { error: "Too many sign-in attempts. Try again later.", values };
+  const emailKey = `login-email:${email}`;
+  const hardKeys: [string, number][] = ip ? [[`login:${ip}:${email}`, LOGIN_FAILS_PER_ACCOUNT], [`login-ip:${ip}`, LOGIN_FAILS_PER_IP]] : [];
+  if (!hardKeys.every(([key, limit]) => limiter.check(key, limit))) {
+    return { error: "Too many sign-in attempts. Try again in 10 minutes.", values };
+  }
+  for (const [key] of hardKeys) limiter.hit(key, WINDOW_10_MIN);
+  const priorEmailFailures = limiter.count(emailKey);
+  limiter.hit(emailKey, WINDOW_1_H);
   const delay = failureDelayMs(priorEmailFailures);
   if (delay) await new Promise((r) => setTimeout(r, delay));
   const user = await db.user.findUnique({ where: { email } });
@@ -121,7 +121,9 @@ export async function login(_: FormState, formData: FormData): Promise<FormState
     // The reserved slots stay counted as failures. Same message for unknown email and wrong password.
     return { error: "Email or password is incorrect.", values };
   }
-  for (const [key] of keys) limiter.release(key);
+  // Success: give back the reserved slots and clear this client's failures for the account.
+  for (const [key] of hardKeys) limiter.release(key);
+  limiter.release(emailKey);
   if (ip) limiter.reset(`login:${ip}:${email}`);
   await createSession(user.id);
   await audit(user.id, "USER_LOGIN", "User", user.id);

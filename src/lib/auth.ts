@@ -6,7 +6,7 @@ import bcrypt from "bcryptjs";
 import { db } from "./db";
 import { DEMO_MODE } from "./config";
 import { demoAccountAllowed } from "./demo-accounts";
-import { RateLimiter } from "./rate-limit";
+import { RateLimiter, pickClientIp } from "./rate-limit";
 
 const SESSION_COOKIE = "as_session";
 const SESSION_DAYS = 14;
@@ -117,11 +117,18 @@ export function rateLimit(key: string, limit = 8, windowMs = 10 * 60 * 1000): bo
 }
 
 /**
- * Best-effort client IP for rate limiting. X-Forwarded-For can be spoofed unless the app
- * sits behind a proxy that overwrites it (Vercel and most hosts do); use it only as a limiter key.
+ * Client IP for rate limiting, or null when it cannot be determined safely.
+ * Forwarding headers are client-controlled unless set by our own infrastructure, so:
+ * - on Vercel, use the platform header `x-vercel-forwarded-for` (set by Vercel's edge);
+ * - elsewhere, use X-Forwarded-For only with TRUSTED_PROXY_HOPS=N (number of proxies in
+ *   front of the app), taking the Nth entry from the right;
+ * - otherwise null: callers then rely on limits that do not depend on the IP.
  */
-export async function clientIp(): Promise<string> {
+export async function clientIp(): Promise<string | null> {
   const h = await headers();
-  const forwarded = h.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return (forwarded || h.get("x-real-ip") || "unknown").slice(0, 64);
+  if (process.env.VERCEL) {
+    const v = h.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
+    if (v) return v.slice(0, 64);
+  }
+  return pickClientIp(h.get("x-forwarded-for"), Number(process.env.TRUSTED_PROXY_HOPS ?? 0));
 }

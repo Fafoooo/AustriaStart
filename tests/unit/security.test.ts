@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { assertSafeUrl, isAllowedHost, isPrivateAddress } from "../../src/lib/monitor-core";
 import { MAX_REDIRECTS, pinnedLookup, safeFetchText, type FetchHop } from "../../src/lib/safe-fetch";
-import { RateLimiter } from "../../src/lib/rate-limit";
+import { RateLimiter, failureDelayMs, pickClientIp } from "../../src/lib/rate-limit";
 import { demoAccountAllowed, demoSeedPassword, shouldSeedDemo } from "../../src/lib/demo-accounts";
 
 // ── #5 SSRF: private and reserved ranges ──
@@ -122,6 +122,28 @@ test("RateLimiter counts only recorded hits, expires windows and prunes old keys
   assert.equal(rl.consume("c", 1, 1000), false);
   rl.reset("c");
   assert.equal(rl.consume("c", 1, 1000), true);
+});
+
+test("pickClientIp ignores client-controlled X-Forwarded-For entries", () => {
+  assert.equal(pickClientIp("1.2.3.4", 0), null, "no trusted proxy: header not trusted");
+  assert.equal(pickClientIp(null, 1), null);
+  assert.equal(pickClientIp("6.6.6.6, 9.9.9.9", 1), "9.9.9.9", "spoofed leftmost entry is ignored");
+  assert.equal(pickClientIp("6.6.6.6, 9.9.9.9, 10.0.0.2", 2), "9.9.9.9");
+  assert.equal(pickClientIp("9.9.9.9", 2), null, "fewer entries than trusted hops");
+  assert.equal(pickClientIp("1.2.3.4", Number("abc")), null);
+});
+
+test("RateLimiter reservations can be released and failures slow down progressively", () => {
+  const rl = new RateLimiter(() => 0);
+  assert.equal(rl.consume("r", 1, 1000), true);
+  assert.equal(rl.consume("r", 1, 1000), false, "a concurrent second attempt is refused while the first is reserved");
+  rl.release("r");
+  rl.release("r");
+  assert.equal(rl.count("r"), 0);
+  assert.equal(failureDelayMs(0), 0);
+  assert.equal(failureDelayMs(5), 0);
+  assert.equal(failureDelayMs(6), 500);
+  assert.equal(failureDelayMs(100), 5000);
 });
 
 // ── #1 demo accounts ──

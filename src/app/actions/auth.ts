@@ -9,14 +9,21 @@ import { parseJson } from "@/lib/json";
 import { DEMO_MODE } from "@/lib/config";
 import { audit } from "@/lib/audit";
 import { DEMO_ACCOUNTS, demoAccountAllowed } from "@/lib/demo-accounts";
+import { failureDelayMs } from "@/lib/rate-limit";
 
 const WINDOW_10_MIN = 10 * 60 * 1000;
 const WINDOW_1_H = 60 * 60 * 1000;
 /** Failed sign-ins allowed per IP + email, and per IP across all emails, per 10 minutes. */
 const LOGIN_FAILS_PER_ACCOUNT = 8;
 const LOGIN_FAILS_PER_IP = 30;
-/** Registration attempts allowed per IP per hour. */
+/**
+ * IP-independent cap per email (per hour), so rotating IPs cannot give unlimited guesses.
+ * Above a few failures each attempt is also slowed down progressively.
+ */
+const LOGIN_FAILS_PER_EMAIL = 50;
+/** Registration attempts allowed per IP per hour, plus a global hourly safety cap. */
 const REGISTRATIONS_PER_IP = 10;
+const REGISTRATIONS_GLOBAL = 300;
 
 export type FormState = { error?: string; ok?: string; values?: Record<string, string> } | undefined;
 
@@ -47,7 +54,11 @@ export async function register(_: FormState, formData: FormData): Promise<FormSt
     return { error: `Please use your official ${uni.shortName} student email (…@${domains.join(" or …@")}).`, values };
   }
   // Per client, not per university domain: a shared key would let anyone block all registrations.
-  if (!rateLimit(`register-ip:${await clientIp()}`, REGISTRATIONS_PER_IP, WINDOW_1_H)) return { error: "Too many attempts. Try again later.", values };
+  // The global cap only bounds abuse when the client IP is unknown (no trusted proxy configured).
+  const regIp = await clientIp();
+  if ((regIp && !rateLimit(`register-ip:${regIp}`, REGISTRATIONS_PER_IP, WINDOW_1_H)) || !rateLimit("register-global", REGISTRATIONS_GLOBAL, WINDOW_1_H)) {
+    return { error: "Too many attempts. Try again later.", values };
+  }
 
   const existing = await db.user.findUnique({ where: { email } });
   // Neutral wording: does not state that an account exists for this address.
@@ -91,25 +102,27 @@ export async function login(_: FormState, formData: FormData): Promise<FormState
   const parsed = LoginSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Invalid input", values };
   const { email, password } = parsed.data;
-  // Keyed by client IP + email (and IP alone), counting only failures: a stranger cannot lock a victim
-  // out from another network, and password spraying from one IP is capped.
+  // Failures are counted per IP + email and per IP (when the IP is trustworthy), and per email
+  // regardless of IP. Slots are reserved before the async password check, so concurrent attempts
+  // cannot all slip past the limit; a successful sign-in gives its reservation back.
   const ip = await clientIp();
-  const accountKey = `login:${ip}:${email}`;
-  const ipKey = `login-ip:${ip}`;
-  if (!limiter.check(accountKey, LOGIN_FAILS_PER_ACCOUNT) || !limiter.check(ipKey, LOGIN_FAILS_PER_IP)) {
-    return { error: "Too many sign-in attempts. Try again in 10 minutes.", values };
-  }
+  const keys: [string, number, number][] = [[`login-email:${email}`, LOGIN_FAILS_PER_EMAIL, WINDOW_1_H]];
+  if (ip) keys.push([`login:${ip}:${email}`, LOGIN_FAILS_PER_ACCOUNT, WINDOW_10_MIN], [`login-ip:${ip}`, LOGIN_FAILS_PER_IP, WINDOW_10_MIN]);
+  const priorEmailFailures = limiter.count(keys[0][0]);
+  const allowed = keys.map(([key, limit, windowMs]) => limiter.consume(key, limit, windowMs)).every(Boolean);
+  if (!allowed) return { error: "Too many sign-in attempts. Try again later.", values };
+  const delay = failureDelayMs(priorEmailFailures);
+  if (delay) await new Promise((r) => setTimeout(r, delay));
   const user = await db.user.findUnique({ where: { email } });
   // Unknown emails still run a bcrypt comparison, so response time does not reveal which accounts exist.
   const passwordOk = user ? await verifyPassword(password, user.passwordHash) : await burnPasswordCheck(password);
   // Demo accounts share a documented password: they cannot sign in unless DEMO_MODE="true".
   if (!user || !passwordOk || !demoAccountAllowed(user.isDemo, DEMO_MODE)) {
-    limiter.hit(accountKey, WINDOW_10_MIN);
-    limiter.hit(ipKey, WINDOW_10_MIN);
-    // Same message for unknown email and wrong password (no account enumeration).
+    // The reserved slots stay counted as failures. Same message for unknown email and wrong password.
     return { error: "Email or password is incorrect.", values };
   }
-  limiter.reset(accountKey);
+  for (const [key] of keys) limiter.release(key);
+  if (ip) limiter.reset(`login:${ip}:${email}`);
   await createSession(user.id);
   await audit(user.id, "USER_LOGIN", "User", user.id);
   if (!user.emailVerifiedAt) redirect("/verify");

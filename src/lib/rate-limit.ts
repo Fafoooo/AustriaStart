@@ -62,6 +62,19 @@ export class RateLimiter {
     return (this.current(key)?.count ?? 0) <= limit;
   }
 
+  /** Current hit count in the key's window. */
+  count(key: string): number {
+    return this.current(key)?.count ?? 0;
+  }
+
+  /** Gives back one hit (for example, a reserved attempt that turned out to be a success). */
+  release(key: string): void {
+    const e = this.current(key);
+    if (!e) return;
+    if (e.count <= 1) this.entries.delete(key);
+    else e.count -= 1;
+  }
+
   reset(key: string): void {
     this.entries.delete(key);
   }
@@ -69,4 +82,22 @@ export class RateLimiter {
   get size(): number {
     return this.entries.size;
   }
+}
+
+/**
+ * Picks the client IP from X-Forwarded-For using a configured number of trusted proxy hops.
+ * The leftmost entries are client-controlled, so with hops = N we take the Nth entry from the
+ * right (the address our own outermost proxy saw). With hops = 0, forwarding headers are not
+ * trusted at all and the IP is unknown (null). Pure helper for unit tests.
+ */
+export function pickClientIp(forwardedFor: string | null, trustedHops: number): string | null {
+  if (!forwardedFor || !Number.isInteger(trustedHops) || trustedHops < 1) return null;
+  const parts = forwardedFor.split(",").map((p) => p.trim()).filter(Boolean);
+  const ip = parts[parts.length - trustedHops];
+  return ip ? ip.slice(0, 64) : null;
+}
+
+/** Progressive delay for repeated failures on one account: none for the first few, then up to maxMs. */
+export function failureDelayMs(failures: number, freeFailures = 5, stepMs = 500, maxMs = 5000): number {
+  return Math.min(Math.max(0, failures - freeFailures) * stepMs, maxMs);
 }

@@ -8,7 +8,7 @@ Maintained by the orchestrator. Newest entries first.
 - **Fixed on branch `security-fixes` (not merged):**
   - #1 demo accounts only in DEMO_MODE, no default demo password; demo users cannot sign in when demo mode is off.
   - #2 `requireAdmin()` on every admin page.
-  - #3 rate limits keyed by IP+email and IP, counting failures; limiter pruning.
+  - #3 rate limits keyed by IP+email and IP, counting failures; trusted client IP only (Vercel header or `TRUSTED_PROXY_HOPS`); IP-independent per-email cap with progressive delay; slots reserved before the password check; limiter pruning.
   - #4 no dev outbox outside DEMO_MODE; loud failure without an email provider.
   - #5 SSRF-hardened fetcher (per-hop checks, pinned DNS, byte cap, extended private ranges).
   - #6 constant-time unknown-email check and neutral registration message.
@@ -16,7 +16,7 @@ Maintained by the orchestrator. Newest entries first.
   - #8 server-side DEMO_MODE checks on demo student actions.
   - #9 5 MB server-action body limit and per-user upload/extraction caps.
   - #10 dev-outbox rows deleted with the account.
-- **Evidence:** typecheck and lint clean; unit 21/21; `next build` succeeded; e2e 35 passed, 1 skipped.
+- **Evidence:** typecheck and lint clean; unit 23/23; `next build` succeeded; e2e 35 passed, 1 skipped.
 - **Decision:** `SEED_DEMO_PASSWORD` has no default. Local `.env` files must set one (at least 10 characters) before re-seeding in demo mode.
 
 ## 2026-11-27: MVP built (phases 1–7)

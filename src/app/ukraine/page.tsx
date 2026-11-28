@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, ExternalLink } from "lucide-react";
@@ -39,9 +40,40 @@ export default async function UkrainePage() {
 
   return (
     <>
-      <header className="border-b border-line bg-surface">
-        <div className="h-2" style={{ background: "linear-gradient(90deg,#0057B7 50%,#FFD700 50%)" }} aria-hidden />
-        <Container className="py-12">
+      <header className="border-b border-line bg-[linear-gradient(112deg,var(--surface)_18%,var(--paper)_100%)]">
+        <Container className="py-8 sm:py-12">
+          <div className="mb-4 flex items-center divide-x divide-line" lang="uk">
+            <div className="flex items-center gap-2 pr-3.5">
+              <span
+                role="img"
+                aria-label="Прапор України"
+                className="h-[21px] w-8 rounded-sm bg-[linear-gradient(#0057b7_50%,#ffd700_50%)] shadow-sm"
+              />
+              <Image
+                src="/ukraine/ukraine-coat-of-arms.png"
+                alt="Герб України"
+                width={69}
+                height={96}
+                unoptimized
+                className="h-[26px] w-[23px] object-contain opacity-80 saturate-50"
+              />
+            </div>
+            <div className="flex items-center gap-2 pl-3.5">
+              <span
+                role="img"
+                aria-label="Прапор Австрії"
+                className="h-[21px] w-8 rounded-sm bg-[linear-gradient(#ed2939_33.33%,#fff_33.33%,#fff_66.67%,#ed2939_66.67%)] shadow-sm"
+              />
+              <Image
+                src="/ukraine/austria-coat-of-arms.png"
+                alt="Герб Австрії"
+                width={91}
+                height={96}
+                unoptimized
+                className="h-[26px] w-[23px] object-contain opacity-80 saturate-50"
+              />
+            </div>
+          </div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-legal">For Ukrainians · <span lang="uk">Для українців</span></p>
           <h1 className="mt-2 max-w-3xl text-3xl font-semibold sm:text-4xl">Support and procedures for people from Ukraine in Austria</h1>
           <p lang="uk" className="prose-text mt-3 text-lg font-medium">Підтримка та процедури для українців в Австрії</p>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, IBM_Plex_Sans } from "next/font/google";
-import { SiteFooter, SiteHeader } from "@/components/site-header";
+import { AssistantLauncher, SiteFooter, SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 const display = Fraunces({ variable: "--font-display-face", subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"] });
@@ -21,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <AssistantLauncher />
       </body>
     </html>
   );

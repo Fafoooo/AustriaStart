@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Search, Menu, LayoutDashboard, Shield } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { Container, btn } from "./ui";
+import { AssistantWidget } from "./assistant-widget";
+import { aiProviderLabel } from "@/lib/config";
 
 const NAV = [
   { href: "/guides", label: "After Arrival" },
@@ -9,7 +11,6 @@ const NAV = [
   { href: "/benefits", label: "Benefits" },
   { href: "/ukraine", label: "For Ukrainians" },
   { href: "/places", label: "Useful Places" },
-  { href: "/assistant", label: "Assistant" },
 ];
 
 export function Logo() {
@@ -135,4 +136,11 @@ export function SiteFooter() {
       </Container>
     </footer>
   );
+}
+
+/** Floating assistant on every page (except the full chat page), with the visitor's access state. */
+export async function AssistantLauncher() {
+  const user = await getCurrentUser();
+  const access = !user ? "signin" : !user.emailVerifiedAt ? "verify" : "ok";
+  return <AssistantWidget access={access} aiLabel={aiProviderLabel()} isDemo={Boolean(user?.isDemo)} />;
 }

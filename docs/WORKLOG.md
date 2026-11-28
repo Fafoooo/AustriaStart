@@ -2,6 +2,19 @@
 
 Maintained by the orchestrator. Newest entries first.
 
+## 2026-11-28: Floating assistant with an animated mascot (branch `floating-assistant`)
+- **Request (user):** replace the Assistant tab with a mini assistant on the top layer of every page. The mascot comes from the user's sketch: the logo-red tile, a black visor band and white eyes. Emotions are shown only by the eyes. Clicking it opens a chat panel. The user sent two reference images, one for the chat panel and one for the welcome screen.
+- **Built:**
+  - `src/components/assistant-mascot.tsx`: SVG mascot with moods: happy (smiling squint, the greeting), idle (blinks, follows the pointer), thinking, talking (bounce when an answer arrives), confused (on errors), sleepy (after 60 s of inactivity) and surprised (on hover and open).
+  - `src/components/assistant-widget.tsx`: launcher with a "How can I help?" bubble (dismissal is remembered per session).
+  - Welcome screen: brand gradient, greeting, "Ask us anything" card and popular questions.
+  - Chat view: "…" menu with "Back to start", "New conversation" and "Open full history"; header pill with an online dot; mascot avatars; citations with verification status; safe markdown; "Powered by" line.
+  - `askWidget` server action, sharing one core with the /assistant page: same RAG, quota, ownership check and storage.
+  - Anonymous visitors see a sign-in prompt, and unverified users a verify prompt.
+  - The Assistant tab is removed from the main and dashboard navigation. `/assistant` stays as the full history.
+  - Accessibility: Esc closes, focus moves into the panel and back to the launcher, `prefers-reduced-motion` is respected. On mobile the panel is a full-screen sheet.
+- **Evidence:** typecheck and lint clean; unit 31/31; build succeeded; e2e 40 passed, 2 skipped (opt-in screenshot captures), including 5 new widget tests. Screenshots are in `docs/qa/screenshots/assistant-*.png` (desktop and 360 px).
+
 ## 2026-11-28: Google Gemini as a free AI provider (branch `gemini-provider`)
 - **Decision:** for the hackathon demo the user chose the Gemini API free tier instead of a paid Claude key. The Anthropic path stays available.
 - **Implemented:**

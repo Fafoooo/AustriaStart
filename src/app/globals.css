@@ -185,3 +185,94 @@ h3 {
   color: var(--muted);
   margin-top: 0.25rem;
 }
+
+/* Floating assistant: logo-red tile, black visor band, white eyes. Only the eyes move. */
+.mascot-tile { fill: var(--accent); }
+.mascot-band,
+.mascot-visor { fill: #1b1d1f; }
+.mascot-white { fill: #ffffff; }
+.mascot-white,
+.mascot-visor { transition: cx 160ms ease-out, cy 160ms ease-out, rx 220ms ease, ry 220ms ease; }
+.mascot-eye { transition: transform 110ms ease-out; }
+.mascot-thinking .mascot-eye > ellipse {
+  animation: mascot-ponder 1.5s ease-in-out infinite;
+}
+@keyframes mascot-ponder {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-2.4px); }
+}
+.assistant-launcher {
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(168, 35, 43, 0.35));
+  transition: transform 180ms ease;
+}
+.assistant-launcher:hover { transform: translateY(-2px) rotate(-4deg); }
+.assistant-launcher:active { transform: scale(0.94); }
+.assistant-launcher:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.assistant-bounce { animation: assistant-bounce 520ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes assistant-bounce {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-9px) scale(1.04); }
+  70% { transform: translateY(0) scale(0.98, 1.02); }
+  100% { transform: none; }
+}
+.assistant-panel { animation: assistant-open 240ms cubic-bezier(0.2, 0.9, 0.3, 1.12); transform-origin: calc(100% - 30px) calc(100% + 60px); }
+@keyframes assistant-open {
+  from { opacity: 0; transform: scale(0.7) translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+/* Welcome screen: brand gradient fading into the panel colour. */
+.assistant-welcome {
+  background: linear-gradient(180deg, var(--accent) 0%, color-mix(in oklab, var(--accent) 85%, #000) 34%, color-mix(in oklab, var(--accent) 35%, var(--surface-2)) 52%, var(--surface-2) 70%);
+}
+.assistant-card {
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 1rem 1.1rem;
+  box-shadow: 0 6px 20px -12px rgba(27, 29, 31, 0.35);
+}
+button.assistant-card:hover { box-shadow: 0 10px 26px -12px rgba(27, 29, 31, 0.45); }
+.assistant-round-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 8px -4px rgba(27, 29, 31, 0.35);
+}
+.assistant-round-btn:hover { background: var(--paper); }
+.assistant-round-btn-on-brand { background: rgba(255, 255, 255, 0.18); color: #fff; box-shadow: none; }
+.assistant-round-btn-on-brand:hover { background: rgba(255, 255, 255, 0.3); }
+.assistant-bubble { animation: assistant-bubble-in 260ms ease-out; transform-origin: bottom right; }
+@keyframes assistant-bubble-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+.assistant-answer .space-y-2 { font-size: 0.875rem; }
+.assistant-dots { display: inline-flex; gap: 3px; }
+.assistant-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: assistant-dot 1s ease-in-out infinite;
+}
+.assistant-dots i:nth-child(2) { animation-delay: 0.15s; }
+.assistant-dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes assistant-dot {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-thinking .mascot-eye > ellipse,
+  .assistant-bounce,
+  .assistant-panel,
+  .assistant-bubble,
+  .assistant-dots i { animation: none; }
+  .mascot-white, .mascot-visor, .mascot-eye, .assistant-launcher { transition: none; }
+}
+/* The question box shows focus on its pill (focus-within ring), not on the bare textarea. */
+#assistant-widget-input:focus-visible { outline: none; }
+.assistant-panel form:focus-within { box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 45%, transparent); }

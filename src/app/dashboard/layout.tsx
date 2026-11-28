@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LayoutDashboard, GraduationCap, ListChecks, Link2, UserRound, MessageSquareText, LogOut } from "lucide-react";
+import { LayoutDashboard, GraduationCap, ListChecks, Link2, UserRound, LogOut } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { logout } from "@/app/actions/auth";
 import { Container, DemoBadge } from "@/components/ui";
@@ -10,7 +10,6 @@ const NAV = [
   { href: "/dashboard/checklist", label: "My checklist", Icon: ListChecks },
   { href: "/dashboard/connect", label: "University account", Icon: Link2 },
   { href: "/dashboard/profile", label: "Profile & privacy", Icon: UserRound },
-  { href: "/assistant", label: "Assistant", Icon: MessageSquareText },
 ];
 
 export default async function DashboardLayout({ children }: LayoutProps<"/dashboard">) {

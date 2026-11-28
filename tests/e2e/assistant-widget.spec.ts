@@ -1,0 +1,111 @@
+import { test, expect, type Page } from "@playwright/test";
+import { mkdirSync } from "node:fs";
+
+async function demoLogin(page: Page) {
+  await page.goto("/login?demo=1");
+  await page.getByRole("button", { name: "Enter as demo student" }).click();
+  await page.waitForURL((u) => !u.pathname.startsWith("/login"));
+}
+
+const launcher = (page: Page) => page.getByRole("button", { name: "Open the assistant" });
+const panel = (page: Page) => page.getByRole("dialog", { name: "AustriaStart assistant" });
+
+test("the assistant is a floating launcher, not a navigation tab", async ({ page }) => {
+  await demoLogin(page);
+  await page.goto("/dashboard");
+  await expect(page.locator("header nav").getByRole("link", { name: "Assistant", exact: true })).toHaveCount(0);
+  await expect(page.locator("main").getByRole("link", { name: "Assistant", exact: true })).toHaveCount(0);
+  await expect(launcher(page)).toBeVisible();
+  // The full chat page still works and has no floating launcher of its own.
+  await page.goto("/assistant");
+  await expect(page.getByLabel("Your question")).toBeVisible();
+  await expect(launcher(page)).toHaveCount(0);
+});
+
+test("anonymous visitors get a sign-in prompt; Esc closes and focus returns to the launcher", async ({ page }) => {
+  await page.goto("/guides");
+  await launcher(page).click();
+  await expect(panel(page)).toBeVisible();
+  await expect(panel(page).getByText("How can we help?")).toBeVisible();
+  await expect(panel(page).getByText("Sign in to chat with the assistant")).toBeVisible();
+  await expect(panel(page).getByRole("link", { name: "Sign in" })).toBeVisible();
+  await expect(panel(page).getByLabel("Your question")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(panel(page)).toHaveCount(0);
+  await expect(launcher(page)).toBeFocused();
+});
+
+test("signed-in student asks a question in the floating chat (retrieval-only without an AI key)", async ({ page }) => {
+  await demoLogin(page);
+  await page.goto("/dashboard");
+  await launcher(page).click();
+  await expect(panel(page).getByText("DEMO DATA account")).toBeVisible();
+  await panel(page).getByRole("button", { name: /Ask us anything/ }).click();
+  const input = panel(page).getByLabel("Your question");
+  await expect(input).toBeFocused();
+  await input.fill("Where can I register my address?");
+  await panel(page).getByRole("button", { name: "Send question" }).click();
+  const answer = panel(page).locator("article").last();
+  await expect(answer).toContainText("Matching verified content", { timeout: 20_000 });
+  await expect(answer.getByRole("link").first()).toBeVisible();
+  await expect(answer.getByText(/Verified|Needs verification|Conflicting sources/).first()).toBeVisible();
+
+  // The conversation is saved and opens on the full history page.
+  await panel(page).getByRole("button", { name: "More options" }).click();
+  await panel(page).getByRole("menuitem", { name: "Open full history" }).click();
+  await expect(page).toHaveURL(/\/assistant\?c=/);
+  await expect(page.getByText("Where can I register my address?").first()).toBeVisible();
+});
+
+test("the greeting bubble can be dismissed for the session", async ({ page }) => {
+  await page.goto("/");
+  const bubble = page.getByRole("button", { name: "How can I help?" });
+  await expect(bubble).toBeVisible({ timeout: 8_000 });
+  await page.getByRole("button", { name: "Dismiss the greeting" }).click();
+  await expect(bubble).toHaveCount(0);
+  await page.goto("/guides");
+  await page.waitForTimeout(4_000);
+  await expect(page.getByRole("button", { name: "How can I help?" })).toHaveCount(0);
+});
+
+test("at 360px the panel is a full-screen sheet without horizontal scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await demoLogin(page);
+  await page.goto("/dashboard");
+  await launcher(page).click();
+  // Poll past the short opening animation.
+  await expect.poll(async () => Math.round((await panel(page).boundingBox())?.width ?? 0)).toBe(360);
+  await panel(page).getByRole("button", { name: /Ask us anything/ }).click();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  await expect(panel(page).getByRole("button", { name: "Close the assistant" })).toBeVisible();
+  await panel(page).getByRole("button", { name: "Close the assistant" }).click();
+  await expect(panel(page)).toHaveCount(0);
+});
+
+test("capture assistant screenshots", async ({ page }) => {
+  test.skip(!process.env.CAPTURE, "Set CAPTURE=1 to capture screenshots");
+  const dir = "docs/qa/screenshots";
+  mkdirSync(dir, { recursive: true });
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
+  await demoLogin(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/dashboard");
+  await expect(launcher(page)).toBeVisible();
+  await page.screenshot({ path: `${dir}/assistant-launcher-desktop.png` });
+  await launcher(page).click();
+  await page.screenshot({ path: `${dir}/assistant-welcome-desktop.png` });
+  await panel(page).getByRole("button", { name: /Ask us anything/ }).click();
+  await panel(page).getByLabel("Your question").fill("How many ECTS do I need for my permit?");
+  await panel(page).getByRole("button", { name: "Send question" }).click();
+  await expect(panel(page).locator("article").last()).toBeVisible({ timeout: 60_000 });
+  await page.screenshot({ path: `${dir}/assistant-chat-desktop.png` });
+
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/dashboard");
+  await page.screenshot({ path: `${dir}/assistant-launcher-360.png` });
+  await launcher(page).click();
+  await page.screenshot({ path: `${dir}/assistant-welcome-360.png` });
+  await panel(page).getByRole("button", { name: /Ask us anything/ }).click();
+  await page.screenshot({ path: `${dir}/assistant-chat-360.png` });
+});

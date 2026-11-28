@@ -9,13 +9,16 @@ import { parseJson } from "@/lib/json";
 import { DEMO_MODE } from "@/lib/config";
 import { audit } from "@/lib/audit";
 import { DEMO_ACCOUNTS, demoAccountAllowed } from "@/lib/demo-accounts";
-import { failureDelayMs } from "@/lib/rate-limit";
+import { KeyedSerializer, failureDelayMs } from "@/lib/rate-limit";
 
 const WINDOW_10_MIN = 10 * 60 * 1000;
 const WINDOW_1_H = 60 * 60 * 1000;
 /** Failed sign-ins allowed per IP + email, and per IP across all emails, per 10 minutes. */
 const LOGIN_FAILS_PER_ACCOUNT = 8;
 const LOGIN_FAILS_PER_IP = 30;
+/** Sign-in attempts for one email run one at a time; at most this many may wait in line. */
+const MAX_QUEUED_PER_EMAIL = 3;
+const loginQueue = new KeyedSerializer();
 /** Registration attempts allowed per IP per hour. */
 const REGISTRATIONS_PER_IP = 10;
 
@@ -99,7 +102,8 @@ export async function login(_: FormState, formData: FormData): Promise<FormState
   const { email, password } = parsed.data;
   // Hard limits apply only to keys tied to the client (IP + email, IP), so nobody can lock a
   // victim out from another network. The per-email counter never blocks: it only slows repeated
-  // failures down (progressive delay), which caps guessing even when IPs rotate.
+  // failures down (progressive delay), which caps guessing even when IPs rotate. Attempts for one
+  // email are serialized (bounded queue), so parallel requests cannot run the delay concurrently.
   // check() and consume() run synchronously back to back, so concurrent requests cannot race past
   // the limit, and refused requests are not counted.
   const ip = await clientIp();
@@ -109,13 +113,20 @@ export async function login(_: FormState, formData: FormData): Promise<FormState
     return { error: "Too many sign-in attempts. Try again in 10 minutes.", values };
   }
   for (const [key] of hardKeys) limiter.hit(key, WINDOW_10_MIN);
-  const priorEmailFailures = limiter.count(emailKey);
-  limiter.hit(emailKey, WINDOW_1_H);
-  const delay = failureDelayMs(priorEmailFailures);
-  if (delay) await new Promise((r) => setTimeout(r, delay));
-  const user = await db.user.findUnique({ where: { email } });
-  // Unknown emails still run a bcrypt comparison, so response time does not reveal which accounts exist.
-  const passwordOk = user ? await verifyPassword(password, user.passwordHash) : await burnPasswordCheck(password);
+  const attempt = await loginQueue.run(emailKey, MAX_QUEUED_PER_EMAIL, async () => {
+    const delay = failureDelayMs(limiter.count(emailKey));
+    limiter.hit(emailKey, WINDOW_1_H);
+    if (delay) await new Promise((r) => setTimeout(r, delay));
+    const found = await db.user.findUnique({ where: { email } });
+    // Unknown emails still run a bcrypt comparison, so response time does not reveal which accounts exist.
+    const ok = found ? await verifyPassword(password, found.passwordHash) : await burnPasswordCheck(password);
+    return { user: found, passwordOk: ok };
+  });
+  if (!attempt.ok) {
+    for (const [key] of hardKeys) limiter.release(key);
+    return { error: "Too many sign-in attempts right now. Try again in a minute.", values };
+  }
+  const { user, passwordOk } = attempt.value;
   // Demo accounts share a documented password: they cannot sign in unless DEMO_MODE="true".
   if (!user || !passwordOk || !demoAccountAllowed(user.isDemo, DEMO_MODE)) {
     // The reserved slots stay counted as failures. Same message for unknown email and wrong password.

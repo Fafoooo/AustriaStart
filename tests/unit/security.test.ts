@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { assertSafeUrl, isAllowedHost, isPrivateAddress } from "../../src/lib/monitor-core";
 import { MAX_REDIRECTS, pinnedLookup, safeFetchText, type FetchHop } from "../../src/lib/safe-fetch";
-import { RateLimiter, failureDelayMs, pickClientIp } from "../../src/lib/rate-limit";
+import { KeyedSerializer, RateLimiter, failureDelayMs, pickClientIp } from "../../src/lib/rate-limit";
 import { demoAccountAllowed, demoSeedPassword, shouldSeedDemo } from "../../src/lib/demo-accounts";
 
 // ── #5 SSRF: private and reserved ranges ──
@@ -144,6 +144,26 @@ test("RateLimiter reservations can be released and failures slow down progressiv
   assert.equal(failureDelayMs(5), 0);
   assert.equal(failureDelayMs(6), 500);
   assert.equal(failureDelayMs(100), 5000);
+});
+
+test("KeyedSerializer runs attempts for one key one at a time and bounds the queue", async () => {
+  const q = new KeyedSerializer();
+  let running = 0;
+  let maxRunning = 0;
+  const work = () => q.run("e", 3, async () => {
+    running++;
+    maxRunning = Math.max(maxRunning, running);
+    await new Promise((r) => setTimeout(r, 5));
+    running--;
+    return 1;
+  });
+  const results = await Promise.all([work(), work(), work(), work()]);
+  assert.equal(maxRunning, 1, "never concurrent");
+  assert.equal(results.filter((r) => r.ok).length, 3);
+  assert.equal(results.filter((r) => !r.ok).length, 1, "fourth attempt refused while three are queued");
+  assert.equal(q.pending("e"), 0);
+  const other = await q.run("other", 1, async () => 2);
+  assert.deepEqual(other, { ok: true, value: 2 });
 });
 
 // ── #1 demo accounts ──

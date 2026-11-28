@@ -101,3 +101,29 @@ export function pickClientIp(forwardedFor: string | null, trustedHops: number): 
 export function failureDelayMs(failures: number, freeFailures = 5, stepMs = 500, maxMs = 5000): number {
   return Math.min(Math.max(0, failures - freeFailures) * stepMs, maxMs);
 }
+
+/**
+ * Runs async work one at a time per key, with a bounded queue. Used so that parallel sign-in
+ * attempts for one email cannot bypass the progressive delay by running concurrently.
+ * Returns { ok: false } without running `fn` when `maxPending` attempts are already queued.
+ */
+export class KeyedSerializer {
+  private tails = new Map<string, { tail: Promise<unknown>; pending: number }>();
+
+  async run<T>(key: string, maxPending: number, fn: () => Promise<T>): Promise<{ ok: true; value: T } | { ok: false }> {
+    const slot = this.tails.get(key) ?? { tail: Promise.resolve(), pending: 0 };
+    if (slot.pending >= maxPending) return { ok: false };
+    slot.pending += 1;
+    this.tails.set(key, slot);
+    const result = slot.tail.then(fn);
+    slot.tail = result.catch(() => undefined).finally(() => {
+      slot.pending -= 1;
+      if (slot.pending === 0 && this.tails.get(key) === slot) this.tails.delete(key);
+    });
+    return { ok: true, value: await result };
+  }
+
+  pending(key: string): number {
+    return this.tails.get(key)?.pending ?? 0;
+  }
+}

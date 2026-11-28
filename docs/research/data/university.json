@@ -1,0 +1,142 @@
+{
+  "university": {
+    "name": "University of Klagenfurt (Universität Klagenfurt / Alpen-Adria-Universität Klagenfurt)",
+    "shortName": "AAU",
+    "city": "Klagenfurt",
+    "website": "https://www.aau.at/en/",
+    "studentEmailDomains": ["edu.aau.at"],
+    "staffEmailDomains": ["aau.at"],
+    "portalName": "Student Portal / Campus System (campus.aau.at), being succeeded in stages by the Student Cockpit (student-cockpit.aau.at). Built by AAU's own IT services (ZID); the electronic examination book is referred to as ZEUS. No evidence found that AAU uses CAMPUSonline.",
+    "portalUrl": "https://campus.aau.at/",
+    "sources": [
+      "https://www.aau.at/en/study/studying-at-aau/completing/certificates-of-completion/",
+      "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/",
+      "https://www.aau.at/en/blog/new-student-cockpit/",
+      "https://www.aau.at/en/blog/info-for-study-beginners-usi-24-hour-library-studo-and-what-is-this-student-portal/",
+      "https://www.aau.at/en/study/studying-at-aau/during-your-programme/examinations/",
+      "https://www.aau.at/en/university/organisation/administration-and-management/international-office/",
+      "https://eduid.at/md/aconet-registered.xml"
+    ]
+  },
+  "integrationOptions": [
+    {
+      "name": "Official public API for student data",
+      "status": "NOT_AVAILABLE",
+      "description": "We found no publicly documented API, developer portal or open-data export for student, course-enrolment or grade data. This has not been confirmed with AAU's IT services (ZID). Any API access would need a separate agreement with AAU.",
+      "dataProvided": "None publicly",
+      "requirements": "A written agreement with AAU (ZID and the data protection officer) if AAU were willing to offer one.",
+      "privacyNotes": "Grades and enrolment records are personal data under the GDPR. A university data-sharing agreement and a legal basis would be needed.",
+      "sourceUrl": "https://www.aau.at/en/university/organisation/administration-and-management/zid/"
+    },
+    {
+      "name": "Federated login (SAML) via ACOnet Identity Federation (eduID.at) / eduGAIN",
+      "status": "UNVERIFIED",
+      "description": "AAU runs a SAML identity provider (entityID https://shib.uni-klu.ac.at/idp/shibboleth, scopes aau.at and uni-klu.ac.at). It is registered in the ACOnet federation, and its metadata lists support for the REFEDS Research & Scholarship and GÉANT Data Protection Code of Conduct categories. ACOnet takes part in eduGAIN. External (non-member) service providers can join as SPs if they sign the ACOnet SP Agreement. It is NOT verified whether AAU would release attributes to a commercial third-party SP such as AustriaStart.",
+      "dataProvided": "Identity and affiliation attributes only, as released by AAU (for example name, e-mail, eduPersonScopedAffiliation, schacHomeOrganization). No grades, courses or ECTS.",
+      "requirements": "Sign the ACOnet Identity Federation SP Agreement v2-1, register SP metadata, follow the eduID.at technical documentation, and have AAU agree to release attributes to the SP.",
+      "privacyNotes": "SSO means AustriaStart never sees the AAU password (this is the only acceptable login pattern). We should request the minimum attributes and publish a privacy statement.",
+      "sourceUrl": "https://www.aco.net/services/federation/sps/"
+    },
+    {
+      "name": "Student e-mail domain check (@edu.aau.at) by one-time code",
+      "status": "VERIFIED",
+      "description": "AAU students have university e-mail addresses at edu.aau.at. AustriaStart can confirm student status by sending a one-time code to an @edu.aau.at address. This needs no agreement with AAU and never involves the AAU password.",
+      "dataProvided": "Proof that the user controls an @edu.aau.at mailbox (a reasonable signal of AAU student status, not proof of current enrolment).",
+      "requirements": "None from AAU. We send the e-mail ourselves.",
+      "privacyNotes": "Store only the verified flag and the domain, or a hash of the address, if possible. Former students may keep mailbox access for a while, so this is not proof of enrolment.",
+      "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/completing/certificates-of-completion/"
+    },
+    {
+      "name": "Student uploads enrolment confirmation (Studienbestätigung / Studienblatt) PDF",
+      "status": "VERIFIED",
+      "description": "About five working days after the fees are paid, the student portal holds two confirmations of enrolment (Studienblatt and Studienbestätigung) that students can print and submit to authorities. Students can download these themselves and upload them to AustriaStart.",
+      "dataProvided": "Enrolment status for the semester and the programme(s) studied (whatever the document contains).",
+      "requirements": "The student downloads the PDF from the portal and uploads it. No AAU agreement is needed.",
+      "privacyNotes": "Treat uploads as sensitive documents: encryption at rest, a deletion option, no sharing with third parties.",
+      "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/"
+    },
+    {
+      "name": "Student uploads transcript / proof of study success (Studienerfolgsnachweis, Transcript of Records) PDF",
+      "status": "UNVERIFIED",
+      "description": "The portal lets students check their grades and use an electronic examination book. We could not verify from a fetched AAU page whether students can download a Studienerfolgsnachweis or Transcript of Records PDF themselves, or what it is called in the portal. Manual grade entry is always possible.",
+      "dataProvided": "Courses, grades (Austrian 1–5 scale), ECTS and exam dates, if such a document is available.",
+      "requirements": "Confirm the document name and how to get it from the Admissions and Examinations Office (studienabteilung@aau.at) or the ZID hotline.",
+      "privacyNotes": "Grades are personal data. Any OCR or parsing must run with the user's consent, and the user must be able to correct the results.",
+      "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/electronic-examination-book/"
+    },
+    {
+      "name": "iCal / calendar export of personal timetable",
+      "status": "UNVERIFIED",
+      "description": "Registered courses appear in the student portal calendar, and AAU says the Studo app fills its calendar automatically. We found no AAU documentation of a personal iCal/ICS export or subscription URL.",
+      "dataProvided": "Unknown",
+      "requirements": "Ask ZID whether a personal ICS feed exists and whether users may share it with third-party apps.",
+      "privacyNotes": "A personal ICS URL usually acts as a secret token. If one exists, it should be treated like a credential.",
+      "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/"
+    },
+    {
+      "name": "Public course catalogue (campus.aau.at course lists)",
+      "status": "VERIFIED",
+      "description": "Course lists per programme (for example https://campus.aau.at/studien/lvliste.jsp?stpkey=685) and the list of English-taught courses are reachable without login and show course number, type, title, lecturers, times and semester hours. We found no terms of use or licence for reusing this data.",
+      "dataProvided": "Public course metadata: course number, type (VO, KS, PS, SE and so on), title, lecturers, schedule, semester hours (SWS).",
+      "requirements": "Get AAU's permission (ZID / Office of Academic Affairs) before any automated harvesting. Deep links are fine.",
+      "privacyNotes": "Lecturer names are personal data. Use deep links rather than bulk copies until AAU agrees.",
+      "sourceUrl": "https://www.aau.at/en/international/international-profile/degree-programmes-in-english/"
+    },
+    {
+      "name": "Public ÖH Klagenfurt events iCal feed",
+      "status": "VERIFIED",
+      "description": "The ÖH Uni Klagenfurt website publishes a public iCalendar feed of its events (fetched 2026-11-27, returns VCALENDAR).",
+      "dataProvided": "Student union events (title, date, time, description).",
+      "requirements": "Public feed. Attribute ÖH Klagenfurt as the source and respect any terms on their site.",
+      "privacyNotes": "No personal data of AustriaStart users is involved.",
+      "sourceUrl": "https://www.oeh-klagenfurt.at/en/eventscalendars/?ical=1"
+    },
+    {
+      "name": "Studo-style contractual app partnership",
+      "status": "NOT_AVAILABLE",
+      "description": "AAU has made Studo PRO free for its students since 1 October 2022, and Studo shows registered courses and exams in its calendar. This is a contract between AAU and a vendor, not an open integration. AustriaStart has no such agreement.",
+      "dataProvided": "n/a for AustriaStart",
+      "requirements": "A formal partnership with AAU (long-term option only).",
+      "privacyNotes": "Shows that AAU can approve integrations by contract. AustriaStart must not copy any pattern that asks users for their campus passwords.",
+      "sourceUrl": "https://www.aau.at/blog/studo-pro-version-kostenlos-fuer-studierende-der-universitaet-klagenfurt/"
+    },
+    {
+      "name": "Logging into campus.aau.at / Student Cockpit on the user's behalf (credential sharing or scraping)",
+      "status": "NOT_AVAILABLE",
+      "description": "Rejected. AustriaStart never collects AAU passwords, scrapes logged-in portals or reuses sessions. The portal login goes through AAU's own identity provider.",
+      "dataProvided": "n/a",
+      "requirements": "n/a",
+      "privacyNotes": "Collecting credentials would expose users and very likely break AAU's IT rules.",
+      "sourceUrl": "https://www.aau.at/en/blog/new-student-cockpit/"
+    }
+  ],
+  "academicCalendar": [
+    {"label": "Winter semester 2026/27", "kind": "UNIVERSITY", "detail": "Semester 1 October 2026 – 28 February 2027. Courses 1 October 2026 – 31 January 2027.", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+    {"label": "Summer semester 2027", "kind": "UNIVERSITY", "detail": "Semester 1 March 2027 – 30 September 2027. Courses 1 March 2027 – 30 June 2027.", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+    {"label": "General admission period, Bachelor's programmes – WS 2026/27", "kind": "UNIVERSITY", "detail": "6 July – 5 September 2026. In exceptional cases, admission to a Bachelor's programme may be allowed until 31 October (Art. 61(2) Universities Act).", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+    {"label": "General admission period, all other programmes – WS 2026/27", "kind": "UNIVERSITY", "detail": "6 July – 31 October 2026.", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+    {"label": "Re-registration (continuation of studies) – WS 2026/27", "kind": "UNIVERSITY", "detail": "6 July – 31 October 2026. You are re-registered once your tuition and ÖH fees reach the university's account within this period.", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+    {"label": "General admission period, Bachelor's programmes – SS 2027", "kind": "UNIVERSITY", "detail": "8 January – 5 February 2027. In exceptional cases, admission may be allowed until 31 March.", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+    {"label": "General admission period, all other programmes – SS 2027", "kind": "UNIVERSITY", "detail": "8 January – 31 March 2027.", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+    {"label": "Re-registration (continuation of studies) – SS 2027", "kind": "UNIVERSITY", "detail": "8 January – 31 March 2027.", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+    {"label": "Tuition fee / ÖH fee payment deadline", "kind": "UNIVERSITY", "detail": "Winter semester: by 31 October. Summer semester: by 31 March. Payment details (IBAN, reference number) come by e-mail and are in the student portal. The reference number changes every semester. Amounts: ÖH fee incl. insurance EUR 26.20 per semester. Where tuition applies: EUR 363.36 per semester, or EUR 726.72 for third-country nationals (totals EUR 389.56 or EUR 752.92).", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/university-fees/"},
+    {"label": "Special admission procedures (selected Master's programmes) – 2026/27", "kind": "UNIVERSITY", "detail": "Registration periods for the 2026/27 academic year (all closed now): Bachelor International Business and Economics 12 January – 23 February 2026; Master's Artificial Intelligence and Cybersecurity, Game Studies and Engineering, International Management, Management, Economics and Data Science, and Media and Convergence Management 12 January – 30 April 2026; Bachelor and Master Psychology 1 March – 16 June 2026. Most special admission procedures charge a EUR 50 fee contribution in 2026/27. Periods for 2027/28 were not yet published on the fetched page.","sourceUrl": "https://www.aau.at/en/study/studying-at-aau/applying/entrance-examination/"},
+    {"label": "Course-free periods WS 2026/27", "kind": "UNIVERSITY", "detail": "26 October 2026; 2 November 2026; 8 December 2026; Christmas holidays 21 December 2026 – 6 January 2027; dies academicus 21 January 2027 (10:00–13:30); semester break 1–28 February 2027.", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+    {"label": "Course-free periods SS 2027", "kind": "UNIVERSITY", "detail": "Easter holidays 22 March – 4 April 2027; 1 May 2027; Ascension Day 6 May 2027; Whitsun 15–17 May 2027; Corpus Christi 27 May 2027; summer holidays 1 July – 30 September 2027.", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+    {"label": "Course registration opens", "kind": "UNIVERSITY", "detail": "From early September for the winter semester and from early February for the summer semester, in the student portal (Services > LV Anmeldung). Only possible once the fees are credited, about five business days after payment.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/"},
+    {"label": "Graduation ceremony 23 October 2026", "kind": "UNIVERSITY", "detail": "Registration and certificate order deadline: 23 September 2026 (passed). Dates for 2027 ceremonies were not yet listed on the fetched page.", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+    {"label": "Studienbeihilfe application period (Austrian Grant Authority)", "kind": "UNIVERSITY", "detail": "Winter semester: 20 September – 15 December. Summer semester: 20 February – 15 May. Only for Austrian citizens and persons with equal legal standing.", "sourceUrl": "https://www.aau.at/en/study/student-life/scholarships-grants/studienbeihilfe-grants/"}
+  ],
+  "gradingScale": {
+    "description": "Austrian statutory scale (§ 72 Universitätsgesetz 2002, in force from 1 October 2024): positive grades are 'sehr gut' (1), 'gut' (2), 'befriedigend' (3) and 'genügend' (4); the negative grade is 'nicht genügend' (5). Where a number grade is impossible or unsuitable, the result is 'mit Erfolg teilgenommen' (passed) or 'ohne Erfolg teilgenommen' (failed). Intermediate grades are not allowed. Lower is better; do not convert to other systems without an official source.",
+    "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20002128&Paragraf=72"
+  },
+  "sampleProgrammes": [
+    {"name": "Artificial Intelligence and Cybersecurity (English-taught; special admission procedure)", "degree": "Master of Science (MSc)", "ects": 120, "semesters": 4, "sourceUrl": "https://www.aau.at/en/studien/master-artificial-intelligence-and-cybersecurity/"},
+    {"name": "Informatics (English-taught)", "degree": "Diplom-Ingenieur:in (Dipl.-Ing. / DI)", "ects": 120, "semesters": 4, "sourceUrl": "https://www.aau.at/en/studien/master-informatics/"},
+    {"name": "Game Studies and Engineering (English-taught; special admission procedure)", "degree": "Master of Science (MSc) or Master of Arts (MA)", "ects": 120, "semesters": 4, "sourceUrl": "https://www.aau.at/en/studien/master-game-studies-and-engineering/"},
+    {"name": "International Management (English-taught; special admission procedure)", "degree": "Master of Science (MSc)", "ects": 120, "semesters": 4, "sourceUrl": "https://www.aau.at/en/studien/master-international-management/"},
+    {"name": "Management, Economics, and Data Science (English-taught; special admission procedure)", "degree": "Master of Science (MSc)", "ects": 120, "semesters": 4, "sourceUrl": "https://www.aau.at/en/studien/master-management-economics-and-data-science/"},
+    {"name": "Robotics and Artificial Intelligence (English-taught)", "degree": "Bachelor of Science (BSc)", "ects": 180, "semesters": 6, "sourceUrl": "https://www.aau.at/en/studien/bachelor-robotics-artificial-intelligence/"}
+  ]
+}

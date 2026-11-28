@@ -1,0 +1,294 @@
+[
+  {
+    "slug": "meldezettel-form",
+    "name": "Meldezettel (registration form)",
+    "whatItIs": "The official form used to register (Anmeldung), deregister (Abmeldung) or change (Ummeldung) a residence in Austria. After registration you receive a confirmation of registration.",
+    "whyNeeded": "Registration within three days of moving in is required by the Meldegesetz. The confirmation is also needed for the residence permit, ÖGK self-insurance, AMS work permits and ÖIF courses.",
+    "whoNeedsIt": "Everyone who takes up accommodation in Austria for more than three days.",
+    "whenRequired": "Within three days of moving in; deregistration within three days before or after moving out.",
+    "whereToObtain": "Download from oesterreich.gv.at (fillable PDF) or get it at the registration office. A bilingual German/Ukrainian version is offered on bmi.gv.at.",
+    "howToComplete": "One form per person, filled in completely and legibly. Names as in the travel document for foreigners. Indicate whether the address is your main residence. The accommodation provider signs the section for registration; you sign to confirm the data are correct.",
+    "howToSubmit": "In person, by post, through a messenger (with originals or certified copies), or online with ID Austria or EU Login. Not by fax or email.",
+    "supportingDocuments": ["Passport (travel document)", "Birth certificate or other official documents showing name, date and place of birth and nationality"],
+    "costs": "Free of charge.",
+    "processingTime": null,
+    "authority": "Registration authority of the municipality (Klagenfurt: Wahl- und Meldeamt, Kumpfgasse 20, 9010 Klagenfurt)",
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Register within 3 days", "detail": "Registration within three days of moving into the accommodation; deregistration within three days before or after leaving it.", "sourceUrl": "https://www.oesterreich.gv.at/dam/jcr:d0c97509-1a04-4b5a-8626-8a5f9e6b4b39/Meldezettel_2023_ausfuellbar.pdf"}
+    ],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/dam/jcr:d0c97509-1a04-4b5a-8626-8a5f9e6b4b39/Meldezettel_2023_ausfuellbar.pdf", "title": "Meldezettel (fillable form, with information sheet)", "publisher": "oesterreich.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/en/themen/persoenliche_dokumente_und_bestaetigungen/an__abmeldung_des_wohnsitzes/Seite.1180200", "title": "Registration of a new principal residence or other residence", "publisher": "oesterreich.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.klagenfurt.at/stadtservice/persoenliche-dokumente/meldeservice", "title": "Meldeservice", "publisher": "Magistrat der Landeshauptstadt Klagenfurt am Wörthersee", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedGuideSlugs": ["meldezettel", "change-of-address", "ua-registration-documents"]
+  },
+  {
+    "slug": "residence-permit-card",
+    "name": "Residence permit card (Aufenthaltstitel, e.g. Aufenthaltsbewilligung – Student)",
+    "whatItIs": "A photo card documenting your residence title. The student permit is generally valid for 12 months (two years for certain mobility programmes).",
+    "whyNeeded": "Proves your lawful residence and purpose of stay; needed for AMS work permits, travel and dealing with authorities.",
+    "whoNeedsIt": "Third-country nationals with an Austrian residence title.",
+    "whenRequired": "Collected after approval; renewed before expiry.",
+    "whereToObtain": "Collected in person at the residence authority after approval (first applications: after entering with the Visa D). Collection procedure for renewals not verified.",
+    "howToComplete": "Not applicable.",
+    "howToSubmit": "Not applicable. Bring passport, Meldezettel, confirmation of final enrolment and (if self-insured) the ÖGK confirmation when collecting.",
+    "supportingDocuments": ["Passport", "Meldezettel", "Confirmation of final enrolment", "ÖGK insurance confirmation if self-insured"],
+    "costs": null,
+    "processingTime": null,
+    "authority": "Niederlassungs- und Aufenthaltsbehörde (Klagenfurt: Magistrat Klagenfurt, NAG office, Kumpfgasse 20)",
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Collect within 6 months of notification (first application)", "detail": "Visa D within three months of notification; collection within a further three months (six months in total).", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"},
+      {"kind": "LEGAL", "label": "Renew before expiry", "detail": "Renewal application no earlier than three months before and before the expiry date on the card.", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=24"}
+    ],
+    "sources": [
+      {"url": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm", "title": "Aufenthaltsbewilligung Student (kein Mobilitätsprogramm)", "publisher": "OeAD", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121", "title": "Aufenthaltsbewilligung – Student", "publisher": "oesterreich.gv.at (BMI content)", "accessed": "2026-11-27"},
+      {"url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=24", "title": "§ 24 NAG – Verlängerungsverfahren", "publisher": "RIS (Bundeskanzleramt)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedGuideSlugs": ["residence-permit-card-collection", "residence-permit-renewal"]
+  },
+  {
+    "slug": "aufenthaltsbewilligung-application-form",
+    "name": "Application form for a residence title (Aufenthaltsbewilligung – Student)",
+    "whatItIs": "The official application form for first applications and renewals of residence titles under the NAG.",
+    "whyNeeded": "Required to file a first application or a renewal.",
+    "whoNeedsIt": "Third-country students applying for or renewing an Aufenthaltsbewilligung – Student.",
+    "whenRequired": "At the time of filing (renewal: no earlier than three months before expiry, before expiry).",
+    "whereToObtain": "BMI website, in German or English (exact form title and URL not verified).",
+    "howToComplete": "Fill in and sign. OeAD lists the signed application form among required documents.",
+    "howToSubmit": "In person at the competent residence authority in Austria (or at the Austrian representation abroad for first applications). Klagenfurt: appointment required from 4 January 2027.",
+    "supportingDocuments": ["Passport", "Photo 45 x 35 mm, no older than six months", "Proof of health insurance", "Proof of financial means", "Admission confirmation (first application) or proof of study success, Studienblatt and continuation confirmation (renewal)", "Haftungserklärung (optional)"],
+    "costs": "EUR 218 application fee.",
+    "processingTime": "At the latest within 90 days (as stated on oesterreich.gv.at for student permits).",
+    "authority": "Niederlassungs- und Aufenthaltsbehörde (Klagenfurt: Magistrat Klagenfurt, NAG office)",
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Renewal window", "detail": "Renewal must be filed before expiry and no earlier than three months before.", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=24"}
+    ],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121", "title": "Aufenthaltsbewilligung – Student", "publisher": "oesterreich.gv.at (BMI content)", "accessed": "2026-11-27"},
+      {"url": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm", "title": "Aufenthaltsbewilligung Student (kein Mobilitätsprogramm)", "publisher": "OeAD", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedGuideSlugs": ["residence-permit-renewal", "residence-permit-first-application-in-austria"]
+  },
+  {
+    "slug": "proof-of-study-success",
+    "name": "Proof of study success (Studienerfolgsnachweis)",
+    "whatItIs": "A university-issued certificate showing the exams you passed in a study year.",
+    "whyNeeded": "Renewal of the student residence permit is permitted only with proof of study success under study-law rules (§ 64 Abs 2 NAG).",
+    "whoNeedsIt": "Third-country students renewing an Aufenthaltsbewilligung – Student.",
+    "whenRequired": "With each renewal application.",
+    "whereToObtain": "Your university (how to request it at the University of Klagenfurt was not verified).",
+    "howToComplete": "Issued by the university. Content must show 16 ECTS or 8 semester hours per study year in your curriculum. Doctoral students may submit a supervisor's confirmation of positive progress. In a double degree, the main programme counts.",
+    "howToSubmit": "With the renewal application at the residence authority.",
+    "supportingDocuments": ["Studienblatt", "Fortsetzungsbestätigung (confirmation of continued study)"],
+    "costs": null,
+    "processingTime": null,
+    "authority": "Issued by the university; assessed by the residence authority",
+    "deadlines": [
+      {"kind": "UNIVERSITY", "label": "16 ECTS per study year", "detail": "OeAD: 8 semester hours or 16 ECTS per study year. Exceptions if study success was missing for unavoidable or unforeseeable reasons outside your control.", "sourceUrl": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm"}
+    ],
+    "sources": [
+      {"url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=64", "title": "§ 64 NAG – Studierende", "publisher": "RIS (Bundeskanzleramt)", "accessed": "2026-11-27"},
+      {"url": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm", "title": "Aufenthaltsbewilligung Student (kein Mobilitätsprogramm)", "publisher": "OeAD", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121", "title": "Aufenthaltsbewilligung – Student", "publisher": "oesterreich.gv.at (BMI content)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedGuideSlugs": ["residence-permit-renewal"]
+  },
+  {
+    "slug": "enrolment-confirmation",
+    "name": "Enrolment confirmation (Studienbestätigung / Studienblatt / Fortsetzungsbestätigung)",
+    "whatItIs": "University documents confirming that you are admitted and enrolled for the current semester and listing your study programmes.",
+    "whyNeeded": "Needed for the residence permit renewal (current Studienblatt and confirmation of continued study), for collecting the residence card, for ÖGK student self-insurance and for AMS work-permit applications.",
+    "whoNeedsIt": "All students; especially third-country students and self-insured students.",
+    "whenRequired": "Each semester (ÖGK asks for it for every semester started) and with each permit renewal.",
+    "whereToObtain": "Your university (download/issue procedure at the University of Klagenfurt not verified).",
+    "howToComplete": "Issued by the university.",
+    "howToSubmit": "Attach to the residence permit renewal, ÖGK application or AMS application as required.",
+    "supportingDocuments": [],
+    "costs": null,
+    "processingTime": null,
+    "authority": "University",
+    "deadlines": [
+      {"kind": "RECOMMENDED", "label": "Send to ÖGK each semester", "detail": "Self-insured students should send the confirmation of continuation or enrolment for each semester started as soon as possible.", "sourceUrl": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714"}
+    ],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121", "title": "Aufenthaltsbewilligung – Student", "publisher": "oesterreich.gv.at (BMI content)", "accessed": "2026-11-27"},
+      {"url": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714", "title": "Self-insurance for students", "publisher": "Österreichische Gesundheitskasse (ÖGK)", "accessed": "2026-11-27"},
+      {"url": "https://www.ams.at/unternehmen/service-zur-personalsuche/beschaeftigung-auslaendischer-arbeitskraefte/beschaeftigung-auslaendischer-schuelerinnen-und-schueler--studen", "title": "Beschäftigung ausländischer Schüler & Studenten", "publisher": "Arbeitsmarktservice (AMS)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedGuideSlugs": ["residence-permit-renewal", "health-insurance", "working-while-studying"]
+  },
+  {
+    "slug": "e-card",
+    "name": "e-card",
+    "whatItIs": "A chip card issued to insured persons and their family members. It proves health insurance cover, shows your social insurance number and gives access to ELGA. The back generally carries the European Health Insurance Card (EHIC).",
+    "whyNeeded": "Shown at doctors and hospitals to use insurance benefits.",
+    "whoNeedsIt": "Everyone insured in Austria (employed, self-insured, co-insured).",
+    "whenRequired": "At every doctor's visit.",
+    "whereToObtain": "Issued by the social insurance institution once you are insured.",
+    "howToComplete": "If no photo of you is held in an Austrian register (passport, ID, driving licence or Fremdenregister such as a residence title), you must provide a photo to a registration body.",
+    "howToSubmit": "Not applicable.",
+    "supportingDocuments": ["Photo, only if none exists in Austrian registers"],
+    "costs": "Issuing the e-card is free. An annual service fee of EUR 25 for 2026 is collected by employers on 15 November of the previous year; co-insured family members do not pay.",
+    "processingTime": null,
+    "authority": "Social insurance (ÖGK for most students)",
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Service fee due 15 November", "detail": "The service fee for the following year is due on 15 November and collected via the employer.", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/gesundheit/elektronisches-gesundheitssystem/ecard/ecard"}
+    ],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/de/themen/gesundheit/elektronisches-gesundheitssystem/ecard/ecard", "title": "e-card", "publisher": "oesterreich.gv.at (updated 16.02.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/themen/reisen_und_freizeit/3/1/Seite.2960210.html", "title": "Arztbesuch in EU-Staaten", "publisher": "oesterreich.gv.at (updated 19.02.2026)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedGuideSlugs": ["health-insurance", "social-insurance-number"]
+  },
+  {
+    "slug": "proof-of-health-insurance",
+    "name": "Proof of health insurance",
+    "whatItIs": "Evidence that you have health insurance covering all risks in Austria, e.g. an ÖGK insurance confirmation, an EHIC (EU students) or a private policy.",
+    "whyNeeded": "Required for the student residence permit (first application and renewal) and for the EU Anmeldebescheinigung.",
+    "whoNeedsIt": "Third-country students (residence permit); EU students (Anmeldebescheinigung).",
+    "whenRequired": "With the residence permit application or renewal; when collecting the residence card if self-insured.",
+    "whereToObtain": "ÖGK (insurance confirmation for self-insured students), your home insurer (EHIC), or a private insurer.",
+    "howToComplete": "Not applicable.",
+    "howToSubmit": "With the application at the residence authority.",
+    "supportingDocuments": [],
+    "costs": "ÖGK student self-insurance EUR 78.84 per month (2026).",
+    "processingTime": null,
+    "authority": "ÖGK / home insurer",
+    "deadlines": [],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121", "title": "Aufenthaltsbewilligung – Student", "publisher": "oesterreich.gv.at (BMI content)", "accessed": "2026-11-27"},
+      {"url": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/anmeldebescheinigung-studentin", "title": "Anmeldebescheinigung Student:in", "publisher": "OeAD", "accessed": "2026-11-27"},
+      {"url": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714", "title": "Self-insurance for students", "publisher": "Österreichische Gesundheitskasse (ÖGK)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedGuideSlugs": ["health-insurance", "residence-permit-renewal"]
+  },
+  {
+    "slug": "proof-of-financial-means",
+    "name": "Proof of financial means",
+    "whatItIs": "Evidence that you can support yourself, such as bank statements, payslips, employment contracts, scholarships or a Haftungserklärung (sponsor's liability declaration).",
+    "whyNeeded": "Secure livelihood is a general requirement for residence titles, including the student permit.",
+    "whoNeedsIt": "Third-country students applying for or renewing an Aufenthaltsbewilligung – Student.",
+    "whenRequired": "With the residence permit application or renewal.",
+    "whereToObtain": "Your bank, employer, scholarship provider or sponsor.",
+    "howToComplete": "2026 monthly amounts: EUR 722.58 up to age 24; EUR 1,308.39 from age 24. OeAD says the amount is shown for 12 months in advance; accommodation costs above EUR 386.43 per month and health insurance costs must be covered additionally. Social assistance and Ausgleichszulage do not count.",
+    "howToSubmit": "With the application at the residence authority.",
+    "supportingDocuments": ["Bank statements", "Payslips / employment contract", "Scholarship confirmation", "Haftungserklärung (optional)", "Credit agency self-disclosure (e.g. KSV 1870) for extensions, per OeAD"],
+    "costs": null,
+    "processingTime": null,
+    "authority": "Niederlassungs- und Aufenthaltsbehörde",
+    "deadlines": [],
+    "sources": [
+      {"url": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm", "title": "Aufenthaltsbewilligung Student (kein Mobilitätsprogramm)", "publisher": "OeAD", "accessed": "2026-11-27"},
+      {"url": "https://www.migration.gv.at/en/types-of-immigration/temporary-residence/", "title": "Temporary residence", "publisher": "migration.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121", "title": "Aufenthaltsbewilligung – Student", "publisher": "oesterreich.gv.at (BMI content)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedGuideSlugs": ["residence-permit-renewal", "residence-permit-first-application-in-austria"]
+  },
+  {
+    "slug": "rental-contract-proof-of-accommodation",
+    "name": "Rental contract / proof of accommodation",
+    "whatItIs": "A rental contract, property deed or accommodation agreement showing where you live.",
+    "whyNeeded": "Your accommodation provider signs your Meldezettel. Whether proof of accommodation is required for the student permit differs between sources (see verification status).",
+    "whoNeedsIt": "Everyone registering an address; possibly third-country students for the residence permit; Ukrainians switching to the Rot-Weiß-Rot – Karte plus.",
+    "whenRequired": "At address registration; possibly with the residence permit application.",
+    "whereToObtain": "Landlord, dormitory operator or main tenant.",
+    "howToComplete": "Not applicable.",
+    "howToSubmit": "Show or submit at the authority as requested.",
+    "supportingDocuments": [],
+    "costs": null,
+    "processingTime": null,
+    "authority": null,
+    "deadlines": [],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121", "title": "Aufenthaltsbewilligung – Student (proof of local accommodation not required)", "publisher": "oesterreich.gv.at (BMI content)", "accessed": "2026-11-27"},
+      {"url": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm", "title": "Aufenthaltsbewilligung Student (lists accommodation for at least 3 months)", "publisher": "OeAD", "accessed": "2026-11-27"},
+      {"url": "https://www.klagenfurt.at/stadtservice/niederlassung-aufenthalt", "title": "Niederlassung & Aufenthalt (general document list includes proof of accommodation)", "publisher": "Magistrat der Landeshauptstadt Klagenfurt am Wörthersee", "accessed": "2026-11-27"},
+      {"url": "https://www.bmi.gv.at/Ukraine/Informationen_zum_Umstieg_auf_eine_Rot-_Weiss_Rot_Karte_plus.aspx", "title": "Informationen zum Umstieg auf eine Rot-Weiß-Rot – Karte plus", "publisher": "Bundesministerium für Inneres", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "CONFLICTING_SOURCES",
+    "relatedGuideSlugs": ["meldezettel", "residence-permit-first-application-in-austria", "ua-temporary-protection"]
+  },
+  {
+    "slug": "passport",
+    "name": "Passport (travel document)",
+    "whatItIs": "Your valid national passport.",
+    "whyNeeded": "Required for address registration for non-Austrians, residence permit applications, AMS work permits, ÖGK self-insurance (copy) and Ukrainian registration.",
+    "whoNeedsIt": "All non-Austrian residents.",
+    "whenRequired": "For almost every procedure listed in AustriaStart.",
+    "whereToObtain": "Authorities of your country of nationality.",
+    "howToComplete": "Not applicable.",
+    "howToSubmit": "Show original; submit copies where requested.",
+    "supportingDocuments": [],
+    "costs": null,
+    "processingTime": null,
+    "authority": "Your home country's authorities",
+    "deadlines": [],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/en/themen/persoenliche_dokumente_und_bestaetigungen/an__abmeldung_des_wohnsitzes/Seite.1180200", "title": "Registration of a new principal residence or other residence", "publisher": "oesterreich.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121", "title": "Aufenthaltsbewilligung – Student", "publisher": "oesterreich.gv.at (BMI content)", "accessed": "2026-11-27"},
+      {"url": "https://www.ams.at/unternehmen/service-zur-personalsuche/beschaeftigung-auslaendischer-arbeitskraefte/beschaeftigung-auslaendischer-schuelerinnen-und-schueler--studen", "title": "Beschäftigung ausländischer Schüler & Studenten", "publisher": "Arbeitsmarktservice (AMS)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedGuideSlugs": ["meldezettel", "residence-permit-renewal", "working-while-studying", "ua-registration-documents"]
+  },
+  {
+    "slug": "lohnzettel-l16",
+    "name": "Lohnzettel L16 (annual wage statement)",
+    "whatItIs": "The wage and contribution statement the employer reports to the tax office for each employee after the calendar year.",
+    "whyNeeded": "The tax office uses it for your employee tax assessment (Arbeitnehmerveranlagung). You can view it in FinanzOnline.",
+    "whoNeedsIt": "Everyone who was employed in Austria during the year.",
+    "whenRequired": "After the end of the calendar year, before filing your Arbeitnehmerveranlagung.",
+    "whereToObtain": "Transmitted by your employer electronically (ELDA); visible in your FinanzOnline tax file.",
+    "howToComplete": "Completed by the employer.",
+    "howToSubmit": "You do not submit it; the employer transmits it. Corrections must be sent by the employer within two weeks of a payroll change.",
+    "supportingDocuments": [],
+    "costs": null,
+    "processingTime": null,
+    "authority": "Finanzamt / employer",
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Employer transmits by end of February", "detail": "Electronic transmission by end of February of the following year; paper L16 (only without technical means) by end of January.", "sourceUrl": "https://www.oesterreich.gv.at/de/lexicon/L/Seite.991654"}
+    ],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/de/lexicon/L/Seite.991654", "title": "L16", "publisher": "oesterreich.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.bmf.gv.at/themen/steuern/fristen-verfahren/fristen-faelligkeiten.html", "title": "Fristen & Fälligkeiten", "publisher": "Bundesministerium für Finanzen (BMF)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedGuideSlugs": ["finanzonline-tax-id", "working-while-studying"]
+  },
+  {
+    "slug": "ausweis-fuer-vertriebene",
+    "name": "Ausweis für Vertriebene (identity card for displaced persons, 'blue card')",
+    "whatItIs": "A card issued by the BFA documenting the temporary right of residence for displaced persons from Ukraine.",
+    "whyNeeded": "Proves your right of residence and gives access to the labour market, AMS services, ÖIF German courses and Grundversorgung.",
+    "whoNeedsIt": "Displaced persons from Ukraine registered in Austria.",
+    "whenRequired": "Issued after police registration; renewed cards are sent automatically.",
+    "whereToObtain": "Issued by the BFA after registration at a police registration point (Carinthia: Klagenfurt, Ebenthaler Straße 6; Villach, Bahnhofplatz 2) and sent by registered letter to your registered address.",
+    "howToComplete": "Not applicable. Keep your Meldezettel current so the card can be delivered.",
+    "howToSubmit": "Not applicable. Return it to the BFA if you leave Austria permanently.",
+    "supportingDocuments": ["Passport", "Civil-status documents (if available)", "Meldezettel"],
+    "costs": null,
+    "processingTime": "Delivery can take several weeks (BMI).",
+    "authority": "Bundesamt für Fremdenwesen und Asyl (BFA)",
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Right of residence until 4 March 2028", "detail": "Automatically extended from 4 March 2027 to 4 March 2028. The right continues regardless of the date printed on the card.", "sourceUrl": "https://www.bfa.gv.at/401/files/ukraine/2026_08/infoblatt-verlaengerung_en_bf_20260805.pdf"},
+      {"kind": "PROCESSING", "label": "Collect deposited card within notice period", "detail": "If the registered letter is deposited at the post office, collect it within the period stated on the notice; otherwise it returns to the BFA and you must book an appointment there.", "sourceUrl": "https://www.bfa.gv.at/401/files/ukraine/2026_08/faq-verlaengerung_de_bf_20260805.pdf"}
+    ],
+    "sources": [
+      {"url": "https://www.bfa.gv.at/401/files/ukraine/2026_08/infoblatt-verlaengerung_en_bf_20260805.pdf", "title": "Information leaflet: Extension of residence rights for displaced persons from Ukraine", "publisher": "Bundesamt für Fremdenwesen und Asyl (BFA)", "accessed": "2026-11-27"},
+      {"url": "https://www.bfa.gv.at/401/files/ukraine/2026_08/faq-verlaengerung_de_bf_20260805.pdf", "title": "Fragen und Antworten: Verlängerung des Aufenthaltsrechts", "publisher": "Bundesamt für Fremdenwesen und Asyl (BFA)", "accessed": "2026-11-27"},
+      {"url": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html", "title": "Ukraine: Erfassung und Aufenthalt", "publisher": "Bundesministerium für Inneres (updated 29.10.2026)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedGuideSlugs": ["ua-temporary-protection", "ua-registration-documents", "ua-employment"]
+  }
+]

@@ -1,0 +1,715 @@
+[
+  {
+    "slug": "university-registration",
+    "title": "Enrolling at AAU and re-registering every semester (Fortsetzungsmeldung)",
+    "category": "UNIVERSITY",
+    "summary": "You enrol once, in person at the Admissions and Examinations Office. After that you must re-register every semester by paying your ÖH fee and any tuition fee on time: by 31 October for the winter semester and by 31 March for the summer semester.",
+    "whoNeedsIt": "Everyone admitted to, or continuing, a degree programme at the University of Klagenfurt.",
+    "audience": ["ALL"],
+    "whenToComplete": "First enrolment during the general admission period. Re-registration every semester: 6 July – 31 October 2026 for winter 2026/27, and 8 January – 31 March 2027 for summer 2027.",
+    "steps": [
+      "New students: complete the online registration. You get an e-mail to activate your account, then choose a username (kept for your whole time at AAU) and a password.",
+      "Log in to the registration/application portal (campus.aau.at), enter your personal details, upload a passport photo of suitable quality and choose your programme.",
+      "If your programme has a special admission procedure, complete it before enrolling.",
+      "Enrol in person at the Admissions and Examinations Office during the admission period, bringing the original documents required for your admission route. You get your matriculation (student ID) number and your AAU.card.",
+      "Pay the ÖH student union fee, plus the tuition fee if it applies to you. The payment details (amount, IBAN, BIC, reference number) are sent to your university e-mail address and shown in the student portal under 'University fees' / 'Meine Visitenkarte'.",
+      "Every following semester, pay again within the period: by 31 October (winter) or 31 March (summer). You are registered as continuing once the money reaches the university's account. The reference number changes every semester.",
+      "About five working days after your payment arrives, download the enrolment confirmations (Studienblatt and Studienbestätigung) from the student portal.",
+      "If you also study at another Austrian university, tell that university you are continuing. You are only re-registered automatically where you paid."
+    ],
+    "documents": [
+      "Original documents required for your admission route (see AAU admission pages)",
+      "Passport photo (uploaded online)",
+      "Fee payment with the correct reference number for that semester"
+    ],
+    "whereToApply": "Admissions and Examinations Office (Studien- und Prüfungsabteilung), Universitätsstraße 65-67, room Z.1.39a; online at https://campus.aau.at/",
+    "costs": "ÖH student union fee incl. insurance: EUR 26.20 per semester. Tuition fee, only if it applies to you: EUR 363.36 per semester, or EUR 726.72 for third-country nationals. Totals: EUR 389.56 or EUR 752.92 per semester.",
+    "processingTime": "The payment is credited about five working days after you pay. Confirmations then appear in the student portal.",
+    "deadlines": [
+      {"kind": "UNIVERSITY", "label": "Re-registration / fee payment – winter semester 2026/27", "detail": "6 July – 31 October 2026", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+      {"kind": "UNIVERSITY", "label": "Re-registration / fee payment – summer semester 2027", "detail": "8 January – 31 March 2027", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"},
+      {"kind": "UNIVERSITY", "label": "General admission period for Master's and other non-Bachelor programmes – summer semester 2027", "detail": "8 January – 31 March 2027 (Bachelor's: 8 January – 5 February 2027)", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"}
+    ],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "You are registered as a continuing student only once your fees have been received in the university's account within the period.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/registering-as-a-continuing-student/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Tuition is charged if your fee-free period (official programme length plus two semesters) has ended, if you must pay because of your nationality, or if you are a non-degree student. EU/EEA citizens, holders of 'Daueraufenthalt EU', non-EU citizens whose residence permit is for a purpose other than 'Studierender', and students from Least Developed Countries are among those exempt.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/university-fees/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Fee waiver and reimbursement applications must be submitted online, within a set time frame, in the Student Portal under 'My applications'.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/university-fees/"}
+    ],
+    "commonMistakes": [
+      "Reusing last semester's payment reference number: it changes every semester.",
+      "Paying on the last day. The money must reach AAU's account by the deadline, and a bank transfer can take several days.",
+      "Assuming re-registration at one Austrian university covers your others."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/study/support/term-dates-and-deadlines/", "title": "Term dates and deadlines (Internet Archive snapshot of 30 Jul 2026; live site served a bot check)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/registering-as-a-continuing-student/", "title": "Registering as a continuing student (snapshot of 10 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/university-fees/", "title": "University fees (snapshot of 10 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/", "title": "New starter checklist (snapshot of 30 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["student-id", "university-email", "course-registration", "tuition-fee-rules-and-refund", "residence-permit-renewal", "enrolment-confirmation"]
+  },
+  {
+    "slug": "student-id",
+    "title": "Your AAU.card (student ID)",
+    "category": "UNIVERSITY",
+    "summary": "The AAU.card is your student ID and service card. It shows your name, date of birth, matriculation number and photo. Each semester, after paying your fees, you print the new validity date onto it.",
+    "whoNeedsIt": "All AAU students.",
+    "audience": ["ALL"],
+    "whenToComplete": "The card is issued at enrolment. Update its validity every semester, about one week after paying your fees.",
+    "steps": [
+      "Upload a suitable passport photo during online registration. It is printed on the card.",
+      "Collect the AAU.card during the admission process at the Admissions and Examinations Office.",
+      "About one week after paying your ÖH/tuition fees, print the validity period onto the card at the wall-mounted ID printer (Verlängerungsdrucker) in front of the Admissions Office.",
+      "For 24/7 library access, register in the student portal under 'Settings > 24/7-library' at least one day before first use. Accounts are activated at midnight.",
+      "To print, copy or scan, load credit onto your print/copy account first."
+    ],
+    "documents": ["Passport photo (uploaded during online registration)"],
+    "whereToApply": "Admissions and Examinations Office, Universitätsstraße 65-67, room Z.1.39a",
+    "costs": null,
+    "processingTime": "Issued during enrolment. The validity can be printed about one week after payment.",
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The AAU.card opens university buildings and rooms you have access rights to, gives 24/7 library access after registration, and is needed for printing, copying and scanning.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/starting/aau-card/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Since January 2024, students registered with their AAU.card get a EUR 1.50 discount on hot lunches and hot snacks in the Mensa canteen and the Mensa café in the Aula.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/starting/aau-card/"}
+    ],
+    "commonMistakes": [
+      "Forgetting to print the new semester's validity onto the card.",
+      "Trying to use the 24/7 library on the same day you register for it. Activation happens overnight."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/study/studying-at-aau/starting/aau-card/", "title": "AAU card (snapshot of 11 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/", "title": "New starter checklist (snapshot of 30 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["university-registration", "student-discounts"]
+  },
+  {
+    "slug": "university-email",
+    "title": "Your university e-mail (@edu.aau.at) and campus account",
+    "category": "UNIVERSITY",
+    "summary": "AAU students get an e-mail address at edu.aau.at. Fee payment details, graduation notices and other official messages go there, so check it regularly. You log in with your campus username and password.",
+    "whoNeedsIt": "All AAU students.",
+    "audience": ["ALL"],
+    "whenToComplete": "As soon as your account is activated during online registration.",
+    "steps": [
+      "Activate your user account using the link in the e-mail you get after online registration, and choose your username and password.",
+      "Read your mail through the AAU webmail (https://www.aau.at/webmail) or an e-mail client. Your login is your @edu.aau.at address and your campus password.",
+      "Find your account details, including eduroam Wi-Fi access data, on your profile page ('Visitenkarte') in the student portal.",
+      "For account or e-mail problems, contact the ZID IT Service Desk."
+    ],
+    "documents": [],
+    "whereToApply": "ZID IT Service Desk, room S.0.51; +43 463 2700 9666; hotline@aau.at",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Fee payment details are sent to your university e-mail address after admission.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "About four weeks after you finish your programme, you get an e-mail at your edu.aau.at address saying your certificates of completion are ready.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/completing/certificates-of-completion/"},
+      {"kind": "RECOMMENDATION", "text": "Never give your campus password to third-party apps or websites, including AustriaStart.", "sourceUrl": null}
+    ],
+    "commonMistakes": [
+      "Only checking a private inbox and missing fee or exam e-mails sent to @edu.aau.at.",
+      "Sharing the campus password, which also gives access to the student portal and eduroam."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/study/studying-at-aau/completing/certificates-of-completion/", "title": "Certificates of completion (snapshot of 15 Jun 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/", "title": "New starter checklist (snapshot of 30 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/blog/info-for-study-beginners-usi-24-hour-library-studo-and-what-is-this-student-portal/", "title": "Information for first-year students: USI, 24-hour library, Studo… and what is this student portal? (snapshot of 16 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/university/organisation/administration-and-management/zid/", "title": "Central computing services (ZID) (snapshot of 8 May 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["university-registration", "student-support-services"]
+  },
+  {
+    "slug": "course-registration",
+    "title": "Registering for courses (LV-Anmeldung)",
+    "category": "UNIVERSITY",
+    "summary": "You register for courses (Lehrveranstaltungen, LVs) in the student portal under Services > 'LV Anmeldung'. Registration opens in early September for winter and early February for summer, but only once your fees have been credited.",
+    "whoNeedsIt": "All degree students each semester.",
+    "audience": ["ALL"],
+    "whenToComplete": "From early September (winter semester) and early February (summer semester).",
+    "steps": [
+      "Make sure your ÖH/tuition fee has arrived. Registration only works about five business days after payment.",
+      "Check your curriculum and the course list for your programme. The lists are public on campus.aau.at, and there is a separate list of courses taught in English.",
+      "Log in to the student portal (campus.aau.at). In the left menu, open 'Services' and then 'LV Anmeldung', and register for the courses you want.",
+      "Registered courses and all their dates then appear in your portal calendar.",
+      "First-year students: the Welcome Days count as a course (course list entry 'Welcome Days (Orientierungslehrveranstaltung)')."
+    ],
+    "documents": [],
+    "whereToApply": "Student portal: https://campus.aau.at/ (or the Student Cockpit: https://student-cockpit.aau.at/)",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "UNIVERSITY", "label": "Course registration opens", "detail": "Early September (winter semester) and early February (summer semester). Exact dates and per-course deadlines are set per course.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/"}
+    ],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "You can only register once the ÖH fee and/or tuition fee shows as received in the university's account, about five business days after payment.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/"}
+    ],
+    "commonMistakes": [
+      "Paying fees late and then finding courses already full.",
+      "Taking courses that are not in your curriculum without checking whether they count."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/", "title": "New starter checklist (snapshot of 30 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/international/international-profile/degree-programmes-in-english/", "title": "Degree Programmes taught in English (snapshot of 18 May 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://campus.aau.at/studien/lvliste.jsp?stpkey=685", "title": "Lehrveranstaltungsliste – example public course list (fetched live)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["university-registration", "exam-registration", "ects-requirements"]
+  },
+  {
+    "slug": "exam-registration",
+    "title": "Registering for exams and the rules on retakes",
+    "category": "UNIVERSITY",
+    "summary": "You register for examinations through the electronic examination book in the Student Portal. A failed exam can be retaken three times (four attempts in total). Some retakes must be held before an examination board.",
+    "whoNeedsIt": "All degree students.",
+    "audience": ["ALL"],
+    "whenToComplete": "Before each exam date. Retakes before a board need an application at least two weeks before the exam.",
+    "steps": [
+      "Check upcoming exam dates in the public list of available exams on campus.aau.at.",
+      "Register for the exam through the electronic examination book in the Student Portal.",
+      "For a retake that must be held before a board, fill in the 'Application for Admission to Re-take an Examination before an Examination Board' form and submit it to your Programme Director at least two weeks before the exam. Bring the approved copy to the exam.",
+      "If you need alternative exam arrangements because of a disability, apply when you register, in writing to the Office of Academic Affairs.",
+      "If you think a failed exam was seriously mishandled, you can apply to have it annulled within 14 days of getting your result."
+    ],
+    "documents": ["Approved board-retake application (only for board retakes)"],
+    "whereToApply": "Student Portal (electronic examination book). Office of Academic Affairs: +43 463 1006, stud_re@aau.at",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "UNIVERSITY", "label": "Board retake application", "detail": "Submit to the Programme Director at least two weeks before the exam date.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/examinations/"},
+      {"kind": "LEGAL", "label": "Application to annul a failed exam", "detail": "Within 14 days of receiving the result (§ 79 para. 1 Universities Act 2002).", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/examinations/"},
+      {"kind": "LEGAL", "label": "Retaking a passed exam", "detail": "Allowed once, within 12 months of passing. The most recent grade counts, even if it is worse.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/examinations/"}
+    ],
+    "conditions": [
+      {"kind": "LEGAL_REQUIREMENT", "text": "A failed exam can be retaken three times, so four attempts in total (§ 77 para. 2 UG). If you fail all attempts, your admission to every programme where that course is compulsory is annulled, and you cannot be re-admitted to those programmes at AAU.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/examinations/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "For single-act exams, the second retake is held before a board if you ask for it, and the third retake is always held before a board. Courses with continuous assessment have no board exams; a failed course is repeated in full.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/examinations/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "StEOP (introductory and orientation period) exams can be retaken three times. Failing the fourth attempt annuls your admission to that programme at AAU.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/examinations/"}
+    ],
+    "commonMistakes": [
+      "Turning up to a board retake without the approved application. The attempt is then not assessed.",
+      "Retaking a passed exam to improve the grade without realising a worse result replaces the old one."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/examinations/", "title": "Examinations (snapshot of 11 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/electronic-examination-book/", "title": "Electronic examination book (snapshot of 16 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["course-registration", "ects-requirements", "transcript-of-records"]
+  },
+  {
+    "slug": "ects-requirements",
+    "title": "ECTS you need: minimum academic performance, exam activity and residence-permit proof",
+    "category": "UNIVERSITY",
+    "summary": "Bachelor's students admitted from winter 2022/23 must earn 16 ECTS in their first four semesters or lose their admission. Separately, 16 ECTS (or 8 semester hours) per academic year makes you 'exam-active', which matters for grants. Third-country students also need proof of study success to renew their residence permit.",
+    "whoNeedsIt": "All degree students. It is especially important for new Bachelor's students and for third-country nationals with a student residence permit.",
+    "audience": ["ALL", "THIRD_COUNTRY"],
+    "whenToComplete": "Track it every semester. The minimum-performance deadline is 31 October or 31 March at the end of your fourth semester.",
+    "steps": [
+      "Look up the total ECTS of your programme in the official curriculum. The German version published in the university bulletin (Mitteilungsblatt) is the legally binding one. AAU Bachelor's programmes typically have 180 ECTS over 6 semesters, and Master's programmes 120 ECTS over 4 semesters (check your own programme page).",
+      "New Bachelor's students: earn at least 16 ECTS within your first four semesters.",
+      "Aim for at least 16 ECTS (or 8 semester hours) in each programme per academic year to count as exam-active. This is needed for academic-excellence scholarships, Studienbeihilfe and family allowance.",
+      "Third-country nationals: check what study success your residence authority will ask for at renewal (see the residence-permit-renewal guide), and get the official confirmation from AAU in time."
+    ],
+    "documents": ["Proof of study success / transcript from AAU (for residence-permit renewal)"],
+    "whereToApply": "Admissions and Examinations Office (questions on minimum academic performance)",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Minimum academic performance (Bachelor's, admitted from WS 2022/23)", "detail": "16 ECTS within the first four semesters (§ 59a UG). The deadline is 31 October (winter admission) or 31 March (summer admission) at the latest.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/minimum-academic-performance/"}
+    ],
+    "conditions": [
+      {"kind": "LEGAL_REQUIREMENT", "text": "If you do not reach 16 ECTS within four semesters, your admission to that Bachelor's programme expires and you cannot continue it at that university for the next two years.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/minimum-academic-performance/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "You count as exam-active (prüfungsaktiv) with at least 16 ECTS or 8 semester hours per registered programme in one academic year. Programmes are counted separately.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/minimum-academic-performance/"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "A student residence permit can be renewed only with proof of study success issued by the university under study-law rules (§ 64 Abs 2 NAG). Thresholds and exceptions are covered in the residence-permit-renewal guide.", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=64"}
+    ],
+    "commonMistakes": [
+      "Mixing up the one-off 16 ECTS minimum (first four semesters) with the yearly 16 ECTS exam-activity threshold.",
+      "Adding up ECTS from different programmes. They are counted per programme.",
+      "Leaving the proof of study success for your permit renewal until the last week."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/minimum-academic-performance/", "title": "Minimum Academic Performance (snapshot of 17 Apr 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=64", "title": "§ 64 NAG (version in force from 07.08.2026)", "publisher": "RIS – Bundeskanzleramt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/studien/master-informatics/", "title": "Master Informatics – fact box (example programme ECTS)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["residence-permit-renewal", "proof-of-study-success", "transcript-of-records", "exam-registration", "studienbeihilfe"]
+  },
+  {
+    "slug": "transcript-of-records",
+    "title": "Grades, enrolment confirmations and transcripts",
+    "category": "UNIVERSITY",
+    "summary": "You can check your grades and print enrolment confirmations (Studienblatt, Studienbestätigung) in the student portal. We could not confirm on an official AAU page whether a transcript of records or proof of study success can be downloaded yourself, so ask the Admissions and Examinations Office.",
+    "whoNeedsIt": "Students who need proof of grades or enrolment for authorities, scholarships, employers or residence-permit renewal.",
+    "audience": ["ALL"],
+    "whenToComplete": "Before you apply for anything that needs proof, such as a permit renewal, scholarship or job application.",
+    "steps": [
+      "Log in to the student portal (campus.aau.at) to see your grades and your electronic examination book.",
+      "Download or print the Studienblatt and Studienbestätigung (enrolment confirmations). They are available about five working days after your fees are credited.",
+      "For an official transcript or proof of study success, ask the Admissions and Examinations Office (studienabteilung@aau.at) or check the portal. The exact document name and self-service option are not verified.",
+      "After graduating, the conferral notification, degree certificate and diploma supplement are ready about four weeks after completion. You get an e-mail at your edu.aau.at address."
+    ],
+    "documents": [],
+    "whereToApply": "Student portal; Admissions and Examinations Office, room Z.1.39a, studienabteilung@aau.at",
+    "costs": null,
+    "processingTime": "Enrolment confirmations: about five working days after payment. Certificates of completion: about four weeks after finishing.",
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The student portal shows two kinds of enrolment confirmation (Studienblatt and Studienbestätigung), which you can print and submit to authorities.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Only you can collect your conferral notification in person after signing for it.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/completing/certificates-of-completion/"}
+    ],
+    "commonMistakes": [
+      "Submitting an enrolment confirmation when the authority wants proof of study success (grades and ECTS).",
+      "Requesting documents too late before a permit renewal."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/", "title": "New starter checklist (snapshot of 30 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/blog/info-for-study-beginners-usi-24-hour-library-studo-and-what-is-this-student-portal/", "title": "What is this student portal? (snapshot of 16 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/study/studying-at-aau/completing/certificates-of-completion/", "title": "Certificates of completion (snapshot of 15 Jun 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedSlugs": ["ects-requirements", "residence-permit-renewal", "proof-of-study-success", "enrolment-confirmation"]
+  },
+  {
+    "slug": "course-recognition",
+    "title": "Getting exams recognised (Anerkennung)",
+    "category": "UNIVERSITY",
+    "summary": "Exams passed at AAU or at another university can be recognised for your current programme. You apply in the electronic examination book where one exists, otherwise on paper. Your Programme Director decides.",
+    "whoNeedsIt": "Students who change programme, transfer from another university or studied abroad.",
+    "audience": ["ALL"],
+    "whenToComplete": "As soon as you know which earlier exams should count. Applications through the electronic examination book are possible at any time.",
+    "steps": [
+      "In the electronic examination book, open 'Aktionen' and choose 'Anerkennungen' to see existing recognitions.",
+      "Choose 'Neuen Anerkennungsantrag erstellen'. Select the exam to be recognised and the curriculum item it should replace.",
+      "Finish with 'Aktionen anzeigen' and then 'Anerkennung beantragen'. The application goes to the Admissions and Examinations Office automatically.",
+      "For external exams, bring the original certificates and a copy to the Admissions and Examinations Office. Certificates with a digital official signature must be submitted electronically.",
+      "If your programme has no electronic examination book, submit a paper application to the Admissions and Examinations Office.",
+      "The office contacts you when the decision is ready to collect."
+    ],
+    "documents": ["Original certificates and a copy (external exams)", "Electronic originals for digitally signed certificates"],
+    "whereToApply": "Electronic examination book; Admissions and Examinations Office, room Z.1.39a, +43 463 2700 9111, studabt@aau.at",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The Programme Director decides whether results can be recognised and for which examination subject.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/recognition-of-examinations/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Recognising a foreign degree (nostrification) and validating prior learning are separate procedures.", "sourceUrl": "https://www.aau.at/en/study/support/term-dates-and-deadlines/"}
+    ],
+    "commonMistakes": [
+      "Sending only copies of external certificates. The originals must be shown.",
+      "Printing out a digitally signed certificate instead of submitting the electronic file."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/recognition-of-examinations/", "title": "Recognition of examinations and other academic achievements (snapshot of 15 Mar 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/electronic-examination-book/", "title": "Electronic examination book (snapshot of 16 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["exam-registration", "ects-requirements"]
+  },
+  {
+    "slug": "scholarships-at-aau",
+    "title": "Scholarships, grants and fee waivers at AAU",
+    "category": "UNIVERSITY",
+    "summary": "AAU lists scholarships for academic excellence, support grants, the Studienbeihilfe grant (Austrians and equally treated persons only), programme-specific grants and a tuition-fee reimbursement for students from third countries. Fee waivers are applied for in the Student Portal.",
+    "whoNeedsIt": "Students looking for funding. Third-country students paying tuition should check the reimbursement scheme and the waiver grounds.",
+    "audience": ["ALL", "THIRD_COUNTRY", "UKRAINE"],
+    "whenToComplete": "Check each scheme's call. Studienbeihilfe: 20 September – 15 December (winter) and 20 February – 15 May (summer).",
+    "steps": [
+      "Open AAU's 'Scholarships & grants' page and look at the general grants, the Bachelor's/Master's/doctoral grants, grants for stays abroad, grants for working students and 'Funding for students from third countries'.",
+      "For fee waivers (for example illness, childcare, disability, Least Developed Country nationality, mobility programmes), apply online in the Student Portal under 'My applications' within the time frame.",
+      "For Studienbeihilfe, check your eligibility. It is restricted to Austrian citizens and foreign or stateless persons with the same legal standing. Apply through stipendium.at during the application period.",
+      "International students can also ask the Welcome Center about AAU's grant for German language courses."
+    ],
+    "documents": ["Evidence required by each scheme (for example a medical letter or disability certificate for waivers)"],
+    "whereToApply": "Student Portal ('My applications'); Stipendienstelle Klagenfurt, Nautilusweg 11 (Studienbeihilfe)",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "UNIVERSITY", "label": "Studienbeihilfe application period", "detail": "20 September – 15 December (winter semester); 20 February – 15 May (summer semester).", "sourceUrl": "https://www.aau.at/en/study/student-life/scholarships-grants/studienbeihilfe-grants/"}
+    ],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "To get Studienbeihilfe you must be eligible, show study success, not exceed the intended programme length by more than one semester, and have started the programme before age 33.", "sourceUrl": "https://www.aau.at/en/study/student-life/scholarships-grants/studienbeihilfe-grants/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Students with Ukrainian citizenship had their tuition fees waived for the winter semester 2025/2026. A waiver for later semesters was not stated on the fetched page.", "sourceUrl": "https://www.aau.at/en/international/studying-in-klagenfurt/support-for-students-from-the-ukraine/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Exam activity (16 ECTS or 8 semester hours per academic year) is needed for academic-excellence scholarships, Studienbeihilfe and family allowance.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/minimum-academic-performance/"}
+    ],
+    "commonMistakes": [
+      "Missing the fixed waiver application window in the Student Portal.",
+      "Assuming Studienbeihilfe is open to all international students."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/study/student-life/scholarships-grants/", "title": "Scholarships & grants (snapshot of 13 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/study/student-life/scholarships-grants/studienbeihilfe-grants/", "title": "Studienbeihilfe grants (snapshot of 18 Apr 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/study/studying-at-aau/during-your-programme/university-fees/", "title": "University fees – waivers (snapshot of 10 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/international/studying-in-klagenfurt/support-for-students-from-the-ukraine/", "title": "Support for students from the Ukraine (snapshot of 11 Sep 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["studienbeihilfe", "scholarships", "tuition-fee-rules-and-refund", "university-emergency-assistance"]
+  },
+  {
+    "slug": "student-support-services",
+    "title": "Where to get help at AAU: Welcome Center, International Office, counselling",
+    "category": "UNIVERSITY",
+    "summary": "The Welcome Center is the main contact for international degree students (entry and residence, accommodation, German). The International Office handles mobility. AAU also offers study guidance, tutoring and mentoring, peer mentors, psychological student counselling and a student ombudsman.",
+    "whoNeedsIt": "Any student who needs advice. The Welcome Center is specifically for international students.",
+    "audience": ["ALL", "THIRD_COUNTRY", "UKRAINE"],
+    "whenToComplete": "Any time. Sign up for the Welcome Center's information mailing at the start of your studies.",
+    "steps": [
+      "International students: contact the Welcome Center (O.1.21, East Wing, 1st floor; welcome.students@aau.at) about residence, health insurance, accommodation and German courses.",
+      "Exchange or mobility questions: contact the International Office (internationales@aau.at; Mon–Thu 09:00–11:00 and by appointment).",
+      "Questions on your exam book, courses or credits: contact Tutoring & Mentoring, your ÖH study representatives or your Programme Director.",
+      "Personal problems, learning or concentration difficulties: use the Psychological Student Counselling service (linked from AAU's starting pages).",
+      "Conflicts about studies, teaching or exams that you could not resolve elsewhere: contact the Student Ombudsman.",
+      "IT problems: ZID IT Service Desk, +43 463 2700 9666, hotline@aau.at."
+    ],
+    "documents": [],
+    "whereToApply": "Universitätsstraße 65-67, 9020 Klagenfurt am Wörthersee (main campus)",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Welcome Center office hours: July–September by appointment only. From 5 October 2026: Mon–Thu 09:00–11:00 and by appointment.", "sourceUrl": "https://www.aau.at/en/international/studying-in-klagenfurt/welcome-center-for-international-students/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "International peer mentors (students in higher semesters) help with arriving at university, the campus system, your curriculum and choosing courses.", "sourceUrl": "https://www.aau.at/en/international/studying-in-klagenfurt/welcome-center-for-international-students/"}
+    ],
+    "commonMistakes": [
+      "Asking the International Office about degree-student residence matters. The Welcome Center is the dedicated contact for that."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/international/studying-in-klagenfurt/welcome-center-for-international-students/", "title": "Welcome Center for international students (snapshot of 10 Oct 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/university/organisation/administration-and-management/international-office/", "title": "International Office (snapshot of 13 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/study/student-life/offices-and-services/", "title": "Offices and services (snapshot of 19 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/study/support/student-guidance-service/", "title": "Student Guidance Service (snapshot of 30 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["oeh-student-representation", "residence-permit-renewal", "finding-accommodation", "ua-education"]
+  },
+  {
+    "slug": "oeh-student-representation",
+    "title": "ÖH Klagenfurt: your student union",
+    "category": "UNIVERSITY",
+    "summary": "The ÖH (Austrian Students' Union) at AAU represents students and runs the ServiceCenter, a housing officer, study representatives and an international students department (ESN) with a buddy system. Your ÖH fee (EUR 26.20 per semester, incl. insurance) is part of re-registration.",
+    "whoNeedsIt": "All students. Membership comes automatically with the ÖH fee.",
+    "audience": ["ALL"],
+    "whenToComplete": "Any time. The ÖH Info Days take place at the start of the admission period.",
+    "steps": [
+      "Visit the ÖH ServiceCenter for general study questions, course scripts, thesis printing and binding, and the cafeteria bonus form.",
+      "Contact your study representatives (Studienvertretung) about your programme.",
+      "International students: the ÖH department for international students (ESN) offers academic advice, a buddy system, events and help with authorities and social issues.",
+      "Housing questions: oeh.wohnen@aau.at, or the ÖH housing mailing list (via the AAU digital notice board)."
+    ],
+    "documents": [],
+    "whereToApply": "ÖH Klagenfurt, Universitätsstraße 65-67, 9020 Klagenfurt am Wörthersee; secretariat room O.1.07",
+    "costs": "The ÖH fee incl. insurance is EUR 26.20 per semester, paid with re-registration.",
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "ÖH ServiceCenter hours: Mon–Wed 09:00–12:00 and 13:00–16:00; Thu 09:00–11:00 and 13:00–18:00. It is closed on course-free days and during the semester break.", "sourceUrl": "https://www.oeh-klagenfurt.at/en/https-www-oeh-klagenfurt-at-en-servicecenter/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Outside the admission period you can call the student union directly on +43 463 2700 8800.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/new-starter-checklists/"}
+    ],
+    "commonMistakes": [],
+    "sources": [
+      {"url": "https://www.oeh-klagenfurt.at/en/", "title": "ÖH Uni Klagenfurt – Home", "publisher": "ÖH Uni Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.oeh-klagenfurt.at/en/https-www-oeh-klagenfurt-at-en-servicecenter/", "title": "ServiceCenter", "publisher": "ÖH Uni Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.oeh-klagenfurt.at/referat-fuer-internationale-studierende-esn/", "title": "Referat für internationale Studierende (ESN) (snapshot of 12 Jul 2026)", "publisher": "ÖH Uni Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["student-support-services", "oeh-social-support", "finding-accommodation", "student-discounts"]
+  },
+  {
+    "slug": "finding-accommodation",
+    "title": "Finding accommodation in Klagenfurt",
+    "category": "EVERYDAY",
+    "summary": "AAU warns that the Klagenfurt housing market is very tight, with a shortage of about 250 student-dormitory places, and admission does not guarantee a dorm place. Use the ÖH housing guide and mailing list, OeAD student housing, dorm operators and property portals, and watch out for scams.",
+    "whoNeedsIt": "Students who need a room or flat in Klagenfurt.",
+    "audience": ["ALL"],
+    "whenToComplete": "As early as possible. After moving in, register your address (Meldezettel) within three days.",
+    "steps": [
+      "Read the ÖH Klagenfurt housing guide and sign up for the ÖH accommodation mailing list (listing 'Student accommodation / Unterkünfte für Studierende' on AAU's digital notice board).",
+      "Apply to student residences. AAU lists Home4students Nautilusweg (Nautilusweg 11), Concordia (Hubertusstraße 5), Klagenfurt Student Village (Universitätsstraße 68), Waaggasse (Waaggasse 13/15) and Mozartheim (Mozartstraße 61).",
+      "International students can also apply through OeAD student housing (oeadstudenthousing.at).",
+      "Search property portals such as willhaben.at, wg-gesucht.de, immowelt.at, immobilienscout24.at and wohnnet.at.",
+      "Never pay a deposit or rent before you have seen the place and checked the landlord (see the AK warning on online rental fraud).",
+      "After moving in, register your residence at the Meldeamt within three days."
+    ],
+    "documents": ["Passport/ID", "Proof of enrolment (often requested by dorms)"],
+    "whereToApply": "ÖH housing officer: oeh.wohnen@aau.at; the dorm operators directly",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Register your new address", "detail": "Within three days of moving in.", "sourceUrl": "https://www.klagenfurt.at/stadtservice/persoenliche-dokumente/meldeservice"}
+    ],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "A positive admission letter does not mean you will get a dormitory place.", "sourceUrl": "https://www.aau.at/en/university/campus/accommodation/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The ÖH mailing list is an information service only. You contact landlords yourself.", "sourceUrl": "https://www.aau.at/en/university/campus/accommodation/"}
+    ],
+    "commonMistakes": [
+      "Sending money to 'landlords' abroad who cannot show the flat. This is a typical scam pattern.",
+      "Waiting until admission before looking for housing."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/university/campus/accommodation/", "title": "Accommodation (snapshot of 30 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.klagenfurt.at/stadtservice/persoenliche-dokumente/meldeservice", "title": "Meldeservice", "publisher": "Magistrat der Landeshauptstadt Klagenfurt am Wörthersee", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["rental-contracts", "meldezettel", "oeh-student-representation", "rental-contract-proof-of-accommodation"]
+  },
+  {
+    "slug": "rental-contracts",
+    "title": "Rental contracts, deposits and tenant help in Klagenfurt",
+    "category": "EVERYDAY",
+    "summary": "In Austria a lease can be binding as soon as both sides agree on the flat and the rent. Get every promise in writing, check fixed-term and notice rules, and know that a landlord may keep the deposit only for real damage. Klagenfurt has a free tenancy arbitration board (Schlichtungsstelle), and AK Kärnten advises on tenancy law.",
+    "whoNeedsIt": "Anyone renting or sub-renting a room or flat.",
+    "audience": ["ALL"],
+    "whenToComplete": "Before you sign a rental offer (Mietanbot) or contract, and when you move out.",
+    "steps": [
+      "Read the contract and any rental offer carefully before signing. A signed binding offer that the landlord accepts already forms a contract.",
+      "Get all oral promises (parking, cellar, laundry room, garden) confirmed in writing.",
+      "Make sure the contract states the landlord's name and address, the exact flat incl. extras and inventory, its condition and defects, the start date, the length and the rent. List all costs (deposit, fees, transfer payments) in writing.",
+      "For fixed-term contracts, ask for an exit clause that lets you terminate with one month's notice.",
+      "At move-out, document the condition of the flat. Normal wear and tear is not a reason to keep the deposit.",
+      "For disputes, contact AK Kärnten tenancy advice or file a written application with the Klagenfurt Schlichtungsstelle."
+    ],
+    "documents": ["Rental contract", "Handover record / photos of the flat's condition"],
+    "whereToApply": "Schlichtungsstelle (Abteilung Zivilrecht), Theaterplatz 3, 9010 Klagenfurt, zivilrecht@klagenfurt.at; AK Kärnten tenancy advice 050 477-2001, mietrecht@akktn.at",
+    "costs": "Proceedings at the Schlichtungsstelle are free (AK). Residential leases signed from 11 November 2017 are exempt from the contract fee (Vertragsgebühr).",
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Objection to a Schlichtungsstelle decision", "detail": "The Bezirksgericht Klagenfurt can be asked to decide within four weeks.", "sourceUrl": "https://www.klagenfurt.at/stadtservice/wohnen-mieten/schlichtungsstelle-fuer-miet-wohnrechtsangelegenheiten"}
+    ],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Fixed-term leases of flats in multi-unit buildings must run at least 3 years (5 if the landlord is a business). The tenant may terminate early only after one year, to the end of a month, with 3 months' notice. One- and two-family houses have no minimum term.", "sourceUrl": "https://kaernten.arbeiterkammer.at/beratung/konsument/bauenundwohnen/miete/Mietvertrag.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The landlord may keep the deposit only for actual damage, not for normal wear such as faded paint, parquet scratches or drill holes. For real damage you pay only the item's remaining value.", "sourceUrl": "https://kaernten.arbeiterkammer.at/beratung/konsument/bauenundwohnen/miete/Wenn_der_Vermieter_die_Kaution_zurueckhaelt.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "You pay an estate agent's commission only if you commissioned the agent yourself. If the landlord hired the agent, you pay none.", "sourceUrl": "https://kaernten.arbeiterkammer.at/beratung/konsument/bauenundwohnen/miete/Maklerprovision.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The Schlichtungsstelle is an authority that comes before the district court for tenancy matters in Klagenfurt. It is not a general advice service or a mediator. Opening hours: Mon–Thu 8:00–12:00.", "sourceUrl": "https://www.klagenfurt.at/stadtservice/wohnen-mieten/schlichtungsstelle-fuer-miet-wohnrechtsangelegenheiten"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "No official source we fetched states a fixed maximum deposit amount. Do not rely on rules of thumb.", "sourceUrl": "https://kaernten.arbeiterkammer.at/beratung/konsument/bauenundwohnen/miete/index.html"}
+    ],
+    "commonMistakes": [
+      "Signing a 'non-binding' rental offer that is in fact binding.",
+      "Relying on oral promises from the landlord.",
+      "Accepting deposit deductions for normal wear and tear."
+    ],
+    "sources": [
+      {"url": "https://kaernten.arbeiterkammer.at/beratung/konsument/bauenundwohnen/miete/Mietvertrag.html", "title": "Mietvertrag", "publisher": "Arbeiterkammer Kärnten", "accessed": "2026-11-27"},
+      {"url": "https://kaernten.arbeiterkammer.at/beratung/konsument/bauenundwohnen/miete/Wenn_der_Vermieter_die_Kaution_zurueckhaelt.html", "title": "Wenn der Vermieter die Kaution zurückhält", "publisher": "Arbeiterkammer Kärnten", "accessed": "2026-11-27"},
+      {"url": "https://kaernten.arbeiterkammer.at/beratung/konsument/bauenundwohnen/miete/Maklerprovision.html", "title": "Maklerprovision: Wann Sie zahlen müssen", "publisher": "Arbeiterkammer Kärnten", "accessed": "2026-11-27"},
+      {"url": "https://www.klagenfurt.at/stadtservice/wohnen-mieten/schlichtungsstelle-fuer-miet-wohnrechtsangelegenheiten", "title": "Schlichtungsstelle für Miet- & Wohnrechtsangelegenheiten", "publisher": "Magistrat der Landeshauptstadt Klagenfurt am Wörthersee", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["finding-accommodation", "meldezettel", "rental-contract-proof-of-accommodation"]
+  },
+  {
+    "slug": "finding-doctors",
+    "title": "Seeing a doctor: e-card, family doctor, 1450 and emergencies",
+    "category": "EVERYDAY",
+    "summary": "For urgent but not life-threatening problems, call the 24/7 health hotline 1450. For a doctor at night, at weekends or for a home visit, call 141. In life-threatening emergencies, call 144 or go to the Zentrale Notaufnahme at Klinikum Klagenfurt. For routine care you need health insurance and usually your e-card.",
+    "whoNeedsIt": "Everyone living in Klagenfurt.",
+    "audience": ["ALL", "UKRAINE"],
+    "whenToComplete": "Sort out insurance and your e-card soon after arrival. Choose a family doctor before you get ill.",
+    "steps": [
+      "Make sure you have health insurance (see the health-insurance guide). ÖGK Kundenservice Klagenfurt (Kempfstraße 8) offers appointments on topics such as 'e-card mit Foto', co-insurance and self-insurance for students.",
+      "Find a family doctor (Allgemeinmedizin) with a health insurance contract (Kassenvertrag). We did not verify an official online doctor search for Carinthia, so ask ÖGK.",
+      "Unsure how urgent it is? Call 1450 (no area code, 24/7). The team tells you what to do and forwards life-threatening calls to the ambulance.",
+      "At night, at weekends or for a home visit, call 141 (Ärztefunkdienst).",
+      "In life-threatening situations (stroke, heart attack, severe bleeding, breathing problems), call 144.",
+      "To find a night or emergency pharmacy, use the Apothekenindex for Carinthia (apothekenindex.at)."
+    ],
+    "documents": ["e-card (or proof of insurance)", "Photo ID"],
+    "whereToApply": "ÖGK Kundenservice Klagenfurt, Kempfstraße 8, 9020 Klagenfurt",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Klinikum Klagenfurt emergency departments: Zentrale Notaufnahme (accidents and unclear emergencies) +43 463 538-34001; ELKI ambulance for children, adolescents, women and pregnant women +43 463 538-39500; psychiatry +43 463 538-35210.", "sourceUrl": "https://www.klinikum-klagenfurt.at/abteilungen-ambulanzen/ambulanzen/notfall-ambulanzen/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Displaced persons from Ukraine without registration are also legally resident and may use the healthcare system by showing a Ukrainian passport or other proof of nationality. Treatment, prescriptions and referrals are possible even without a social insurance number.", "sourceUrl": "https://ukraine-info.ktn.gv.at/EN/registrierung-vertriebene"}
+    ],
+    "commonMistakes": [
+      "Going to the hospital emergency department for minor problems instead of calling 1450 or 141 first.",
+      "Waiting until you are ill to sort out health insurance."
+    ],
+    "sources": [
+      {"url": "https://www.klinikum-klagenfurt.at/was-tun-im-notfall/", "title": "Was tun im Notfall?", "publisher": "KABEG Klinikum Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.klinikum-klagenfurt.at/abteilungen-ambulanzen/ambulanzen/notfall-ambulanzen/", "title": "Notfall-Ambulanz Klinikum Klagenfurt", "publisher": "KABEG Klinikum Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.oegk.at/cdscontent/?contentid=10007.882970&portal=oegkportal", "title": "Kundenservice Klagenfurt", "publisher": "Österreichische Gesundheitskasse", "accessed": "2026-11-27"},
+      {"url": "https://ukraine-info.ktn.gv.at/EN/registrierung-vertriebene", "title": "Registration of displaced persons from Ukraine", "publisher": "Amt der Kärntner Landesregierung", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedSlugs": ["health-insurance", "e-card", "emergency-numbers", "ua-healthcare"]
+  },
+  {
+    "slug": "public-transport-klagenfurt",
+    "title": "Getting around Klagenfurt by bus, train and bike",
+    "category": "EVERYDAY",
+    "summary": "City buses are run by KMG (Klagenfurt Mobil GmbH). Bus line C goes to the stop 'Universität', and the nearest train stop is Klagenfurt West. For travel across Carinthia there is the Kärnten Ticket (Kärntner Linien), and nextbike offers a STUDIbike student rate. Check prices with the operators.",
+    "whoNeedsIt": "Students commuting to campus or travelling in Carinthia.",
+    "audience": ["ALL"],
+    "whenToComplete": "At the start of the semester.",
+    "steps": [
+      "Plan bus trips with KMG. AAU described the network from September 2023 as three main lines (A, B, C) every 10 minutes and secondary lines 1–9 every 20 minutes, running until about 23:30 (about 01:30 on Fri, Sat and before public holidays). Check the current timetable.",
+      "To reach campus, take line C to 'Universität', or walk from Klagenfurt West train station through the park and across the Lendkanal.",
+      "For regular travel across Carinthia, compare the Kärnten Ticket (Kärntner Linien) with the nationwide KlimaTicket Ö, which is cheaper for people under 26.",
+      "For bike rental, check nextbike's STUDIbike special rate for students. One station is right at the university."
+    ],
+    "documents": ["Student ID / proof of age for discounted tickets"],
+    "whereToApply": null,
+    "costs": "Current prices were not verified on an official operator page. Check kaerntner-linien.at, klimaticket.at and stw.at/KMG.",
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Parking at the university costs money 24/7. Students can buy a long-term parking permit.", "sourceUrl": "https://www.aau.at/en/blog/information-for-study-beginners-how-to-get-to-the-university-and-how-to-find-your-way-around-campus/"}
+    ],
+    "commonMistakes": [
+      "Relying on the ticket prices in AAU's 2023 article. They may have changed."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/blog/information-for-study-beginners-how-to-get-to-the-university-and-how-to-find-your-way-around-campus/", "title": "Information for first-year students: How to get to the University of Klagenfurt (2023 article; snapshot of 18 Apr 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedSlugs": ["student-transport-ticket-carinthia", "student-discounts"]
+  },
+  {
+    "slug": "student-discounts",
+    "title": "Student discounts in Klagenfurt",
+    "category": "EVERYDAY",
+    "summary": "With the AAU.card you get EUR 1.50 off hot meals in the Mensa. The ÖH cafeteria bonus saves EUR 3 on one meal per day. Studo PRO is free for AAU students, and there are a STUDIbike rate, USI sports courses and discounted ÖH events.",
+    "whoNeedsIt": "All AAU students.",
+    "audience": ["ALL"],
+    "whenToComplete": "From the start of your studies.",
+    "steps": [
+      "Show your AAU.card in the Mensa canteen or the Mensa café in the Aula for EUR 1.50 off hot lunches and hot snacks.",
+      "Pick up the cafeteria bonus form at the ÖH ServiceCenter to save EUR 3 on one meal per day in the cafeteria.",
+      "Install Studo. The PRO version has been free for AAU students since 1 October 2022.",
+      "Book USI sports courses (over 250 courses) in the USI portal with your university account. Courses fill up fast.",
+      "Check the nextbike STUDIbike rate and youth/under-26 public transport tickets.",
+      "Look for discounted ÖH university parties and events."
+    ],
+    "documents": ["AAU.card (valid for the current semester)"],
+    "whereToApply": null,
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The Mensa discount requires registration as an AAU student with your AAU.card.", "sourceUrl": "https://www.aau.at/en/study/studying-at-aau/starting/aau-card/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The ÖH cafeteria bonus gives EUR 3 off one meal per day. The form is available at the ServiceCenter.", "sourceUrl": "https://www.oeh-klagenfurt.at/en/https-www-oeh-klagenfurt-at-en-servicecenter/"}
+    ],
+    "commonMistakes": ["Not renewing the AAU.card validity, so discounts are refused."],
+    "sources": [
+      {"url": "https://www.aau.at/en/study/studying-at-aau/starting/aau-card/", "title": "AAU card (snapshot of 11 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.oeh-klagenfurt.at/en/https-www-oeh-klagenfurt-at-en-servicecenter/", "title": "ServiceCenter", "publisher": "ÖH Uni Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/blog/studo-pro-version-kostenlos-fuer-studierende-der-universitaet-klagenfurt/", "title": "Studo PRO-Version kostenlos für Studierende (snapshot of 12 Mar 2026)", "publisher": "Universität Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.aau.at/en/blog/info-for-study-beginners-usi-24-hour-library-studo-and-what-is-this-student-portal/", "title": "Information for first-year students: USI, 24-hour library, Studo (snapshot of 16 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["student-id", "public-transport-klagenfurt", "cultural-discounts", "student-transport-ticket-carinthia"]
+  },
+  {
+    "slug": "mobile-and-internet",
+    "title": "Mobile phone, internet and campus Wi-Fi",
+    "category": "EVERYDAY",
+    "summary": "On campus you can use eduroam with the access data on your student-portal profile page. For mobile and home internet contracts, compare offers. If you have a dispute with a provider, the RTR arbitration board helps for free after you have complained to the provider in writing.",
+    "whoNeedsIt": "Everyone who needs a phone number or internet access.",
+    "audience": ["ALL"],
+    "whenToComplete": "Soon after arrival. An Austrian number is useful for banks and authorities.",
+    "steps": [
+      "Campus Wi-Fi: connect to 'eduroam' (EAP method PEAP, phase 2 MSCHAPv2) using the username and password shown on your profile page ('Visitenkarte', tab 'Account') in the student portal.",
+      "Compare mobile and internet tariffs before signing. Check the minimum contract term, notice period and activation fees.",
+      "Prepaid SIM cards in Austria have to be registered with your identity. We did not verify the rules on an official page, so ask the provider what ID they accept.",
+      "If a provider dispute is not resolved: complain to the provider in writing, wait for the reply, then file an online application with the RTR Schlichtungsstelle within one year."
+    ],
+    "documents": ["Passport/ID", "Meldezettel and bank account (often required for contracts)"],
+    "whereToApply": "RTR Schlichtungsstelle (online form only): https://www.rtr.at/schlichtungsstelle",
+    "costs": "RTR arbitration is free. You only pay your own costs.",
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "RECOMMENDED", "label": "Object to an incorrect bill", "detail": "RTR recommends objecting within three months of receiving the bill.", "sourceUrl": "https://www.rtr.at/schlichtungsstelle"},
+      {"kind": "LEGAL", "label": "RTR arbitration application", "detail": "Within one year (according to RTR).", "sourceUrl": "https://www.rtr.at/schlichtungsstelle"}
+    ],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Applications cannot be filed by e-mail. Disputes under EUR 20 are usually not accepted.", "sourceUrl": "https://www.rtr.at/schlichtungsstelle"}
+    ],
+    "commonMistakes": [
+      "Signing a long minimum-term contract when you only stay for one semester.",
+      "Going to RTR before sending a written complaint to the provider."
+    ],
+    "sources": [
+      {"url": "https://www.aau.at/en/blog/info-for-study-beginners-usi-24-hour-library-studo-and-what-is-this-student-portal/", "title": "Get connected! – eduroam (snapshot of 16 Jul 2026)", "publisher": "University of Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.rtr.at/schlichtungsstelle", "title": "Schlichtungsstelle", "publisher": "RTR-GmbH", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedSlugs": ["bank-account", "student-discounts"]
+  },
+  {
+    "slug": "recycling-klagenfurt",
+    "title": "Separating waste in Klagenfurt",
+    "category": "EVERYDAY",
+    "summary": "Klagenfurt separates residual waste (black bin), light and metal packaging (yellow bin or yellow sack), organic waste (brown bin), paper (red bin) and white and coloured glass (public containers). Hazardous items, batteries and used cooking oil go to the Altstoffsammelstellen (collection centres).",
+    "whoNeedsIt": "Everyone living in Klagenfurt.",
+    "audience": ["ALL"],
+    "whenToComplete": "From your first day in your new home.",
+    "steps": [
+      "Black bin (Restmüll): items such as hygiene articles, nappies, ceramics, mirrors, vacuum bags, cold ash. No paper, glass, organic waste, electrical items, packaging, hazardous waste or cooking oil.",
+      "Yellow bin / yellow sack: empty light and metal packaging (plastic bottles, trays, foils, cans, tubes). Separate the different materials. Multi-family houses have a yellow bin; single-family homes get yellow sacks, delivered at year end, and extra sacks are available at the Bürgerservice.",
+      "Brown bin (Bioabfall): food and garden waste. Put dry, coarse material at the bottom to reduce smell and freezing.",
+      "Red bin (Altpapier): paper and cardboard.",
+      "Glass: there are over 120 public sites. Separate white and coloured glass, remove caps and corks, and only throw glass in between 07:00 and 19:00, not on Sundays or public holidays. Deposit bottles go back to shops.",
+      "Used cooking oil: collect it in the free 5-litre 'ÖLFRITZ' container from the Altstoffsammelstellen and swap full for empty there. Never pour oil down the drain.",
+      "Hazardous waste (paints, chemicals, old medicines), batteries, large foils and polystyrene go to the Altstoffsammelstellen.",
+      "Use the city's waste app ('Meine Müllapp') or the online collection calendar."
+    ],
+    "documents": [],
+    "whereToApply": "Abteilung Entsorgung, Paulitschgasse 13, 9010 Klagenfurt; +43 463 537-3419; entsorgung@klagenfurt.at",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Only empty packaging goes into the yellow bin/sack. Pressed or compacted waste and packaging with leftover contents do not.", "sourceUrl": "https://www.klagenfurt.at/stadtservice/abfall-abwasser/abfalltrennung"}
+    ],
+    "commonMistakes": [
+      "Putting deposit (Pfand) bottles into glass containers.",
+      "Mixing window glass, mirrors or ceramics into glass containers. They belong in residual waste."
+    ],
+    "sources": [
+      {"url": "https://www.klagenfurt.at/stadtservice/abfall-abwasser/abfalltrennung", "title": "Abfalltrennung", "publisher": "Magistrat der Landeshauptstadt Klagenfurt am Wörthersee", "accessed": "2026-11-27"},
+      {"url": "https://www.klagenfurt.at/stadtservice/abfall-abwasser", "title": "Abfall & Abwasser", "publisher": "Magistrat der Landeshauptstadt Klagenfurt am Wörthersee", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["finding-accommodation"]
+  },
+  {
+    "slug": "emergency-numbers",
+    "title": "Emergency numbers in Austria and Klagenfurt",
+    "category": "EVERYDAY",
+    "summary": "Emergency numbers are free from any phone: 112 (European emergency number), 122 (fire), 133 (police), 144 (ambulance), 140 (mountain rescue), 141 (doctor on call), 142 (crisis helpline), 147 (children and young people), 128 (gas leaks), 1450 (health hotline), and poison information 01 406 43 43.",
+    "whoNeedsIt": "Everyone.",
+    "audience": ["ALL", "UKRAINE"],
+    "whenToComplete": "Save these numbers now.",
+    "steps": [
+      "Life-threatening medical emergency: call 144, or 112.",
+      "Police: 133. Fire: 122.",
+      "Not sure how urgent it is: call 1450 (24/7, no area code).",
+      "Doctor at night, at weekends or for a home visit: 141.",
+      "Poisoning: 01 406 43 43 (+43 1 406 43 43).",
+      "Mental health crisis in the Klagenfurt district: the psychiatric emergency and crisis service +43 664 3007007, or the crisis helpline 142.",
+      "Deaf or hard-of-hearing people can use the DEC112 app to chat with an emergency centre."
+    ],
+    "documents": [],
+    "whereToApply": null,
+    "costs": "Free from any phone.",
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "112 also works on locked mobile phones without a PIN.", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/notrufnummern"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Sirens are tested every Saturday at 12:00 (15 seconds). A 3-minute steady tone means danger is approaching: switch on ORF radio, TV or orf.at. A 1-minute rising and falling tone means danger: seek shelter.", "sourceUrl": "https://ukraine-info.ktn.gv.at/EN"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Klinikum Klagenfurt Zentrale Notaufnahme (accidents and unclear emergencies): +43 463 538-34001, Feschnigstraße 11.", "sourceUrl": "https://www.klinikum-klagenfurt.at/abteilungen-ambulanzen/ambulanzen/notfall-ambulanzen/"}
+    ],
+    "commonMistakes": ["Calling 144 for non-urgent problems instead of 1450 or 141."],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/notrufnummern", "title": "Notrufnummern", "publisher": "oesterreich.gv.at (Bundesministerium)", "accessed": "2026-11-27"},
+      {"url": "https://www.klinikum-klagenfurt.at/was-tun-im-notfall/", "title": "Was tun im Notfall?", "publisher": "KABEG Klinikum Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://www.klinikum-klagenfurt.at/abteilungen-ambulanzen/ambulanzen/notfall-ambulanzen/", "title": "Notfall-Ambulanz Klinikum Klagenfurt", "publisher": "KABEG Klinikum Klagenfurt", "accessed": "2026-11-27"},
+      {"url": "https://ukraine-info.ktn.gv.at/EN", "title": "Ukraine-info – siren signals in Carinthia", "publisher": "Amt der Kärntner Landesregierung", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["finding-doctors", "health-insurance"]
+  }
+]

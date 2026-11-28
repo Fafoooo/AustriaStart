@@ -1,0 +1,878 @@
+[
+  {
+    "slug": "meldezettel",
+    "title": "Registering your address (Meldezettel / Anmeldung)",
+    "category": "ADMIN",
+    "summary": "Anyone who moves into accommodation in Austria must register the address with the local registration authority within three days. Registration is free of charge.",
+    "whoNeedsIt": "Everyone who takes up accommodation in Austria (EU, third-country and Ukrainian students alike), except stays of three days or less.",
+    "audience": ["ALL"],
+    "whenToComplete": "Within three days of moving in. Registration is only possible after you have actually moved in.",
+    "steps": [
+      "Download the Meldezettel form from oesterreich.gv.at or pick it up at the registration office.",
+      "Fill it in completely and legibly. One form per person.",
+      "Have the accommodation provider (landlord, main tenant or dormitory) sign the form.",
+      "Submit it to the registration authority of your new address: in person, by post, through a messenger (with originals or certified copies), or online with ID Austria or EU Login. Fax and email are not permitted.",
+      "Keep the confirmation of registration (Meldebestätigung) you receive. You will need it for the residence authority, ÖGK, AMS and others."
+    ],
+    "documents": [
+      "Completed Meldezettel signed by the accommodation provider",
+      "Travel document (passport) for non-Austrian citizens",
+      "Official documents showing name, date and place of birth and nationality (e.g. passport, birth certificate)",
+      "If not registering in person: originals or certified copies of the documents"
+    ],
+    "whereToApply": "Registration authority of the new place of residence (Gemeindeamt / Magistrat). Klagenfurt am Wörthersee: Abteilung Bevölkerungswesen, Wahl- und Meldeamt, Kumpfgasse 20, 9010 Klagenfurt; tel. +43 463 537-4030; meldeamt@klagenfurt.at; walk-in hours Mon–Thu 8:00–15:00, Fri 8:00–12:00 (as listed on klagenfurt.at).",
+    "costs": "Registration itself is free (\"There are no fees or charges payable\"). A Meldebestätigung requested later or ZMR information can cost a small fee; Klagenfurt lists amounts such as EUR 3.30 per ZMR query, but the pairing of fees on that page is unclear.",
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Register within 3 days", "detail": "Registration must be made within three days of moving into the accommodation (Meldegesetz). The exemption applies only if you stay no longer than three days.", "sourceUrl": "https://www.oesterreich.gv.at/en/themen/persoenliche_dokumente_und_bestaetigungen/an__abmeldung_des_wohnsitzes/Seite.1180200"},
+      {"kind": "LEGAL", "label": "Deregister within 3 days before or after moving out", "detail": "Deregistration must be made within three days before or after giving up the accommodation. When you register a new main residence, the old one can be deregistered at the same time.", "sourceUrl": "https://www.oesterreich.gv.at/dam/jcr:d0c97509-1a04-4b5a-8626-8a5f9e6b4b39/Meldezettel_2023_ausfuellbar.pdf"}
+    ],
+    "conditions": [
+      {"kind": "LEGAL_REQUIREMENT", "text": "Anyone who takes up accommodation in a dwelling in Austria must register (Sections 1–13 MeldeG).", "sourceUrl": "https://www.oesterreich.gv.at/en/themen/persoenliche_dokumente_und_bestaetigungen/an__abmeldung_des_wohnsitzes/Seite.1180200"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "Failing to register or deregister is an administrative offence. The fine is up to EUR 726, or up to EUR 2,180 for a repeat offence.", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160203"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "Your main residence (Hauptwohnsitz) is where you have the centre of your life. If several addresses qualify, you name the one you are most closely connected to.", "sourceUrl": "https://www.oesterreich.gv.at/dam/jcr:d0c97509-1a04-4b5a-8626-8a5f9e6b4b39/Meldezettel_2023_ausfuellbar.pdf"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "EEA and Swiss citizens staying longer than three months must also apply for an Anmeldebescheinigung at the residence authority within four months of entry. This is separate from the Meldezettel.", "sourceUrl": "https://www.oesterreich.gv.at/dam/jcr:d0c97509-1a04-4b5a-8626-8a5f9e6b4b39/Meldezettel_2023_ausfuellbar.pdf"},
+      {"kind": "RECOMMENDATION", "text": "Check the form carefully before you sign. You are responsible for its content even if the office fills it in for you.", "sourceUrl": "https://www.oesterreich.gv.at/dam/jcr:d0c97509-1a04-4b5a-8626-8a5f9e6b4b39/Meldezettel_2023_ausfuellbar.pdf"}
+    ],
+    "commonMistakes": [
+      "Waiting until the residence-permit appointment to register. The 3-day deadline runs from moving in.",
+      "Submitting the form without the accommodation provider's signature.",
+      "Trying to register by email or fax, which is not permitted.",
+      "Registering before actually moving in.",
+      "Forgetting to deregister or re-register after moving, so official letters, the residence card or the Ausweis für Vertriebene go to the old address."
+    ],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/en/themen/persoenliche_dokumente_und_bestaetigungen/an__abmeldung_des_wohnsitzes/Seite.1180200", "title": "Registration of a new principal residence or other residence", "publisher": "oesterreich.gv.at (BMI content)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160203", "title": "Checkliste Studierende – Meldepflicht (Drittstaatsangehörige)", "publisher": "oesterreich.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/dam/jcr:d0c97509-1a04-4b5a-8626-8a5f9e6b4b39/Meldezettel_2023_ausfuellbar.pdf", "title": "Meldezettel (fillable form, with information sheet)", "publisher": "oesterreich.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.klagenfurt.at/stadtservice/persoenliche-dokumente/meldeservice", "title": "Meldeservice", "publisher": "Magistrat der Landeshauptstadt Klagenfurt am Wörthersee", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["change-of-address", "residence-permit-renewal", "health-insurance", "ua-registration-documents"]
+  },
+  {
+    "slug": "residence-permit-renewal",
+    "title": "Renewing your student residence permit (Aufenthaltsbewilligung – Student)",
+    "category": "ADMIN",
+    "summary": "The student permit is usually issued for one year and must be renewed in person in Austria before it expires. Renewal requires proof of study success, generally 16 ECTS or 8 semester hours per study year.",
+    "whoNeedsIt": "Third-country nationals holding an Aufenthaltsbewilligung – Student who continue studying in Austria.",
+    "audience": ["THIRD_COUNTRY"],
+    "whenToComplete": "No earlier than three months before your current permit expires and in any case before it expires.",
+    "steps": [
+      "Check the expiry date on your residence card and note the date three months before it. That is the earliest day you can apply.",
+      "Klagenfurt residents: from 4 January 2027, the NAG office accepts applications only with a prior appointment. Request one by email to nag@klagenfurt.at (one email per person; requests are accepted from 1 December 2026 and handled in order of arrival). Residents of Klagenfurt-Land go to the Bezirkshauptmannschaft Klagenfurt-Land.",
+      "Get your study documents from the university: proof of study success (Studienerfolgsnachweis), the current Studienblatt and the confirmation of continued study (Fortsetzungsbestätigung).",
+      "Gather the general documents: passport, photo, proof of health insurance and proof of financial means.",
+      "File the application in person at the competent residence authority and pay the fee.",
+      "If you need to travel while the application is pending, you can ask for a confirmation of timely filing in your passport (valid up to three months; fee payable)."
+    ],
+    "documents": [
+      "Application form (available on the BMI website in German or English)",
+      "Valid passport",
+      "Photo (45 x 35 mm, no older than six months)",
+      "Proof of study success (Studienerfolgsnachweis): 16 ECTS or 8 semester hours per study year; for doctoral students, a supervisor's confirmation of progress",
+      "Current Studienblatt and confirmation of continued study (Fortsetzungsbestätigung)",
+      "Proof of health insurance covering all risks",
+      "Proof of financial means (2026: EUR 722.58 per month up to age 24, EUR 1,308.39 from age 24)",
+      "Current credit-agency self-disclosure (e.g. KSV 1870), listed by OeAD for extensions",
+      "For the one-time 12-month job-search extension: written proof that you completed your studies"
+    ],
+    "whereToApply": "Niederlassungs- und Aufenthaltsbehörde responsible for your place of residence. Klagenfurt am Wörthersee: Magistrat Klagenfurt, Niederlassung und Aufenthalt (NAG), Kumpfgasse 20, 9010 Klagenfurt; tel. +43 463 537-4040; nag@klagenfurt.at. Klagenfurt-Land: Bezirkshauptmannschaft Klagenfurt-Land.",
+    "costs": "Application fee EUR 218 (non-refundable). A fee also applies to the confirmation of timely filing in the passport (amount not stated). A separate card fee was not found on the official pages checked.",
+    "processingTime": "Not stated for renewals on the pages checked. For student permits, oesterreich.gv.at says the authority must decide without delay and at the latest within 90 days (statutory maximum as stated on that page). OeAD says the period can extend by another 90 days if more documents are requested.",
+    "deadlines": [
+      {"kind": "LEGAL", "label": "File before expiry, not earlier than 3 months before", "detail": "Renewal applications must be filed before the permit expires and no earlier than three months before expiry (§ 24 NAG). If you file after expiry, the application counts as a first application and you lose continuous residence, unless an unforeseeable or unavoidable event prevented timely filing and you file within two weeks after it ends.", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=24"},
+      {"kind": "UNIVERSITY", "label": "Study success counted per completed study year", "detail": "Proof is 16 ECTS or 8 semester hours per study year (OeAD). The relevant study year depends on your permit's expiry date, so check which one your residence authority will assess.", "sourceUrl": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm"},
+      {"kind": "PROCESSING", "label": "Decision within 90 days (student permits)", "detail": "The authority must decide without delay and at the latest within 90 days. While a timely renewal is pending you remain lawfully in Austria.", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"}
+    ],
+    "conditions": [
+      {"kind": "LEGAL_REQUIREMENT", "text": "Renewal for study purposes is permitted only with a proof of study success issued by the university under study-law rules (§ 64 Abs 2 NAG).", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=64"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "If study success is missing for reasons outside your control that were unavoidable or unforeseeable, the permit can still be renewed (§ 64 Abs 2 NAG).", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=64"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The usual proof is 8 semester hours or 16 ECTS per study year. Doctoral students can submit a supervisor's confirmation of positive progress. In a double degree, the proof for the main programme counts.", "sourceUrl": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "Renewal must be filed in person at the competent domestic residence authority. While a timely application is pending, you remain lawfully in Austria (§ 24 NAG).", "sourceUrl": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/3/1/Seite.120223"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "After graduating, you can renew the permit once for 12 months to look for work or start a business (§ 64 Abs 4 NAG).", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=64"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Klagenfurt: from 4 January 2027, applications (including extensions) are accepted only with a prior appointment requested by email to nag@klagenfurt.at from 1 December 2026.", "sourceUrl": "https://www.klagenfurt.at/stadtservice/niederlassung-aufenthalt"},
+      {"kind": "RECOMMENDATION", "text": "Request your appointment and university documents early. Missing the expiry date turns the renewal into a first application.", "sourceUrl": null}
+    ],
+    "commonMistakes": [
+      "Applying after the permit has expired.",
+      "Applying more than three months before expiry.",
+      "Counting exams that are not part of your curriculum, or not reaching 16 ECTS in the relevant study year.",
+      "Sending several people's appointment requests in one email to the Klagenfurt NAG office, which is not accepted.",
+      "Leaving Austria while the renewal is pending without the confirmation of timely filing in the passport."
+    ],
+    "sources": [
+      {"url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=24", "title": "§ 24 NAG – Verlängerungsverfahren", "publisher": "RIS (Bundeskanzleramt)", "accessed": "2026-11-27"},
+      {"url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=64", "title": "§ 64 NAG – Studierende", "publisher": "RIS (Bundeskanzleramt)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121", "title": "Aufenthaltsbewilligung – Student", "publisher": "oesterreich.gv.at (BMI content, updated 03.08.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/3/1/Seite.120223", "title": "General information on applications for the renewal of residence permits", "publisher": "oesterreich.gv.at (updated 07.08.2026)", "accessed": "2026-11-27"},
+      {"url": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm", "title": "Aufenthaltsbewilligung Student (kein Mobilitätsprogramm)", "publisher": "OeAD", "accessed": "2026-11-27"},
+      {"url": "https://www.migration.gv.at/en/types-of-immigration/temporary-residence/", "title": "Temporary residence", "publisher": "migration.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.klagenfurt.at/stadtservice/niederlassung-aufenthalt", "title": "Niederlassung & Aufenthalt", "publisher": "Magistrat der Landeshauptstadt Klagenfurt am Wörthersee", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["meldezettel", "health-insurance", "residence-permit-card-collection", "working-while-studying"]
+  },
+  {
+    "slug": "residence-permit-first-application-in-austria",
+    "title": "Applying for a student permit from inside Austria",
+    "category": "ADMIN",
+    "summary": "First applications are normally filed abroad, but student-permit applicants may file in Austria after lawful entry and during lawful stay. Filing in Austria does not extend your visa-free or visa-based stay.",
+    "whoNeedsIt": "Third-country nationals already lawfully in Austria (e.g. visa-free nationals, or holders of a visa issued for another purpose) who want a first Aufenthaltsbewilligung – Student. Not needed if your permit was already approved abroad and you entered on a Visa D to collect it (see residence-permit-card-collection).",
+    "audience": ["THIRD_COUNTRY"],
+    "whenToComplete": "While your stay is still lawful. You must leave Austria if your visa-free period or visa expires before the decision.",
+    "steps": [
+      "Confirm that your current stay is lawful and how long it lasts (visa-free period or visa validity).",
+      "Register your address (Meldezettel) within three days of moving in.",
+      "Get your admission confirmation (Zulassungsbescheid) from the university.",
+      "Gather the documents for a first application and file in person at the residence authority for your place of residence. Some offices require an appointment.",
+      "Pay the application fee.",
+      "If your lawful stay ends before the decision, leave Austria and wait for the decision abroad."
+    ],
+    "documents": [
+      "Application form",
+      "Valid passport",
+      "Photo (45 x 35 mm, no older than six months)",
+      "Proof of health insurance covering all risks",
+      "Proof of secure livelihood (social assistance and Ausgleichszulage do not count); a Haftungserklärung (sponsor's liability declaration) is permitted",
+      "Admission confirmation from the university",
+      "Possibly a criminal record extract from your home country and other documents requested by the authority"
+    ],
+    "whereToApply": "Niederlassungs- und Aufenthaltsbehörde for your place of residence. Klagenfurt am Wörthersee: Magistrat Klagenfurt, Niederlassung und Aufenthalt (NAG), Kumpfgasse 20; appointment required from 4 January 2027 (request by email to nag@klagenfurt.at from 1 December 2026).",
+    "costs": "Application fee EUR 218.",
+    "processingTime": "Without delay and at the latest within 90 days (as stated on oesterreich.gv.at for student permits).",
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Apply during lawful stay", "detail": "In-country filing is allowed only after lawful entry and during lawful stay (§ 21 Abs 2 Z 6 NAG). It does not give you a right to stay beyond your visa-free or visa period (§ 21 Abs 6 NAG). Your personal deadline depends on your entry status.", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=21"},
+      {"kind": "PROCESSING", "label": "Decision within 90 days", "detail": "Statutory maximum as stated on oesterreich.gv.at for student permits.", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"}
+    ],
+    "conditions": [
+      {"kind": "LEGAL_REQUIREMENT", "text": "First applications must generally be filed abroad and the decision awaited abroad (§ 21 Abs 1 NAG). Student-permit applicants are an exception and may file in Austria after lawful entry and during lawful stay (§ 21 Abs 2 Z 6 NAG, version in force since 07.08.2026).", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=21"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "An in-country application does not let you wait for the outcome if your visa-free time or visa has expired; you must then leave the country.", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Proof of local accommodation (ortsübliche Unterkunft) is not a requirement for the student permit according to oesterreich.gv.at; OeAD lists accommodation for at least three months among first-application documents (see README conflicts).", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"},
+      {"kind": "RECOMMENDATION", "text": "Ask the residence authority or an advisory service (e.g. the university international office) before relying on in-country filing. Individual circumstances matter.", "sourceUrl": null}
+    ],
+    "commonMistakes": [
+      "Assuming that filing in Austria lets you stay until the decision.",
+      "Filing after the visa-free period or visa has already expired.",
+      "Confusing a Visa D issued to collect an approved permit with filing a new application in Austria."
+    ],
+    "sources": [
+      {"url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=21", "title": "§ 21 NAG – Verfahren bei Erstanträgen", "publisher": "RIS (Bundeskanzleramt)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121", "title": "Aufenthaltsbewilligung – Student", "publisher": "oesterreich.gv.at (BMI content, updated 03.08.2026)", "accessed": "2026-11-27"},
+      {"url": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm", "title": "Aufenthaltsbewilligung Student (kein Mobilitätsprogramm)", "publisher": "OeAD", "accessed": "2026-11-27"},
+      {"url": "https://www.klagenfurt.at/stadtservice/niederlassung-aufenthalt", "title": "Niederlassung & Aufenthalt", "publisher": "Magistrat der Landeshauptstadt Klagenfurt am Wörthersee", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["residence-permit-card-collection", "residence-permit-renewal", "meldezettel", "health-insurance"]
+  },
+  {
+    "slug": "residence-permit-card-collection",
+    "title": "Collecting your residence permit card",
+    "category": "ADMIN",
+    "summary": "After a first application approved abroad, you enter with a Visa D and collect the permit card in person at the residence authority. Collection details for renewals were not found on official pages.",
+    "whoNeedsIt": "Third-country students whose Aufenthaltsbewilligung – Student has been approved.",
+    "audience": ["THIRD_COUNTRY"],
+    "whenToComplete": "First application approved abroad: apply for the Visa D within three months of the representation being notified, and collect the permit within six months of that notification in total.",
+    "steps": [
+      "After approval, apply for the Visa D at the Austrian representation within three months of it being notified of the approval.",
+      "Enter Austria and register your address (Meldezettel) within three days of moving in.",
+      "Complete your university enrolment.",
+      "If you took out ÖGK student self-insurance, get the insurance confirmation from the ÖGK.",
+      "Collect the card in person at the residence authority."
+    ],
+    "documents": [
+      "Passport",
+      "Confirmation of registration (Meldezettel)",
+      "Confirmation of final university enrolment",
+      "ÖGK insurance confirmation if you took out student self-insurance"
+    ],
+    "whereToApply": "The residence authority that handled your application. Klagenfurt am Wörthersee: Magistrat Klagenfurt, Niederlassung und Aufenthalt (NAG), Kumpfgasse 20, 9010 Klagenfurt; nag@klagenfurt.at. Collection hours or appointment rules for collection were not verified.",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Visa D within 3 months, collection within 6 months", "detail": "After a positive decision, the visa must be applied for within three months of notification and the permit collected within a further three months, i.e. six months in total. This applies to first applications filed abroad.", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"}
+    ],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Collect the permit at the residence authority after entering Austria, bringing your Meldezettel and confirmation of final enrolment. Self-insured students must also present the ÖGK insurance confirmation.", "sourceUrl": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The Visa D issued for collection is valid for four months.", "sourceUrl": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm"},
+      {"kind": "RECOMMENDATION", "text": "Ask the Klagenfurt NAG office (nag@klagenfurt.at) whether collection needs an appointment, and how renewed cards are handed over.", "sourceUrl": null}
+    ],
+    "commonMistakes": [
+      "Coming to collect the card without a Meldezettel.",
+      "Letting the six-month collection window pass.",
+      "Arriving without the ÖGK confirmation when self-insured."
+    ],
+    "sources": [
+      {"url": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm", "title": "Aufenthaltsbewilligung Student (kein Mobilitätsprogramm)", "publisher": "OeAD", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121", "title": "Aufenthaltsbewilligung – Student", "publisher": "oesterreich.gv.at (BMI content, updated 03.08.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.klagenfurt.at/stadtservice/niederlassung-aufenthalt", "title": "Niederlassung & Aufenthalt", "publisher": "Magistrat der Landeshauptstadt Klagenfurt am Wörthersee", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedSlugs": ["residence-permit-first-application-in-austria", "residence-permit-renewal", "meldezettel", "health-insurance"]
+  },
+  {
+    "slug": "health-insurance",
+    "title": "Health insurance for students (ÖGK self-insurance, e-card, EHIC)",
+    "category": "ADMIN",
+    "summary": "Students without statutory health insurance can take out ÖGK student self-insurance at EUR 78.84 per month (2026). EU/EEA students insured at home can generally use their EHIC.",
+    "whoNeedsIt": "Regular students at Austrian higher education institutions who are not otherwise insured (third-country and EU students). Third-country students need all-risk health insurance for the residence permit.",
+    "audience": ["ALL"],
+    "whenToComplete": "As soon as you need cover. Apply within six weeks after a previous statutory insurance ends so that the new cover starts seamlessly.",
+    "steps": [
+      "Check whether you are already covered: statutory insurance from a job, co-insurance through a family member, or (EU/EEA/Swiss) an EHIC from your home insurer.",
+      "If not, get the ÖGK application form for student self-insurance (oegk.at/sv16-ap or a regional ÖGK customer service).",
+      "Submit the application in writing to the ÖGK in the province where you habitually live (Carinthia for Klagenfurt) with the required documents.",
+      "Set up direct debit. Contributions are due in advance on the first of each month.",
+      "Send the enrolment or continuation confirmation for each new semester to the ÖGK. Report changes within a week.",
+      "Use your e-card at the doctor. It is issued free of charge."
+    ],
+    "documents": [
+      "ÖGK application for student self-insurance",
+      "Confirmation of enrolment or continuation for the current semester",
+      "Copy of the confirmation of study listing all study programmes and their duration",
+      "Copy of the current registration form (Meldezettel)",
+      "Proof of any health insurance periods in the last 12 months",
+      "If applicable: university notice about a pre-study course; German course confirmation if a supplementary German exam is required",
+      "Foreign students: copy of passport or identity card"
+    ],
+    "whereToApply": "Österreichische Gesundheitskasse (ÖGK) in the province of your habitual residence (for Klagenfurt: ÖGK Kärnten; specific customer service address not verified).",
+    "costs": "EUR 78.84 per month (2026, student self-insurance). The e-card is free; an e-card service fee of EUR 25 for 2026 is collected through employers (co-insured relatives do not pay).",
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Apply within 6 weeks after previous insurance ends", "detail": "If you apply within six weeks after a statutory insurance (or dependant cover) ends, self-insurance starts the day after it ended. Otherwise it starts the day after you apply.", "sourceUrl": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714"},
+      {"kind": "LEGAL", "label": "Monthly contribution due on the 1st", "detail": "Contributions are paid in advance on the first day of each calendar month. If two months are unpaid, the insurance can end (after at least six months of cover).", "sourceUrl": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714"},
+      {"kind": "LEGAL", "label": "Report changes within one week", "detail": "Report starting a job, income changes or moving your habitual residence within a week.", "sourceUrl": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714"}
+    ],
+    "conditions": [
+      {"kind": "LEGAL_REQUIREMENT", "text": "You must be a regular (ordentliche/r) student at an Austrian higher education institution, not subject to statutory health insurance, with habitual residence in Austria, the EU/EEA, Switzerland or a contracting state.", "sourceUrl": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "Not available if your income exceeds the StudFG § 49(3) limit, you have changed study programmes more than twice, you exceeded the study duration by more than four semesters without important reasons, or you already completed a degree (with exceptions). Income from employment up to EUR 551.10 per month (2026) is not counted. oesterreich.gv.at states the income limit as EUR 15,000 per calendar year.", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/4/1/Seite.160809"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Student self-insurance covers benefits in kind (doctor, hospital, medication, aids) but no cash benefits such as sickness or maternity benefit.", "sourceUrl": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "Third-country students need health insurance covering all risks for the student residence permit.", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "EU students: the EHIC is accepted as proof of health insurance for the Anmeldebescheinigung. It covers medically necessary care on the same terms as locals but not non-acute check-ups. OeAD recommends additional travel health insurance.", "sourceUrl": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/anmeldebescheinigung-studentin"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Contracted doctors and hospitals must accept the EHIC. If it is refused, ask for a detailed invoice.", "sourceUrl": "https://www.oesterreich.gv.at/themen/reisen_und_freizeit/3/1/Seite.2960210.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Co-insurance with parents, grandparents, step-parents or a spouse is possible up to age 27 if there is no separate insurance.", "sourceUrl": "https://www.migration.gv.at/de/leben-und-arbeiten-in-oesterreich/studieren/"}
+    ],
+    "commonMistakes": [
+      "Applying more than six weeks after previous cover ended, which leaves a gap.",
+      "Not sending the semester continuation confirmation to the ÖGK.",
+      "Assuming an EHIC with asterisks instead of a validity date is valid.",
+      "Forgetting that a new job subject to insurance ends the self-insurance."
+    ],
+    "sources": [
+      {"url": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714", "title": "Self-insurance for students", "publisher": "Österreichische Gesundheitskasse (ÖGK)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/4/1/Seite.160809", "title": "Studentische Selbstversicherung", "publisher": "oesterreich.gv.at (updated 30.03.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/themen/gesundheit/elektronisches-gesundheitssystem/ecard/ecard", "title": "e-card", "publisher": "oesterreich.gv.at (updated 16.02.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/themen/reisen_und_freizeit/3/1/Seite.2960210.html", "title": "Arztbesuch in EU-Staaten", "publisher": "oesterreich.gv.at (updated 19.02.2026)", "accessed": "2026-11-27"},
+      {"url": "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/anmeldebescheinigung-studentin", "title": "Anmeldebescheinigung Student:in", "publisher": "OeAD", "accessed": "2026-11-27"},
+      {"url": "https://www.migration.gv.at/de/leben-und-arbeiten-in-oesterreich/studieren/", "title": "Studieren in Österreich", "publisher": "migration.gv.at", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "CONFLICTING_SOURCES",
+    "relatedSlugs": ["social-insurance-number", "residence-permit-renewal", "meldezettel", "ua-healthcare"]
+  },
+  {
+    "slug": "social-insurance-number",
+    "title": "Getting your social insurance number (Versicherungsnummer)",
+    "category": "ADMIN",
+    "summary": "Your 10-digit social insurance number is assigned by the social insurance when you first come into contact with it, for example through a job or an application for self-insurance or co-insurance. It appears on your e-card.",
+    "whoNeedsIt": "Everyone who works, is self-insured or co-insured in Austria.",
+    "audience": ["ALL"],
+    "whenToComplete": "Automatically when your employer registers you, or when you apply for self-insurance or co-insurance.",
+    "steps": [
+      "If you start a job: your employer requests the number from the ÖGK when registering you.",
+      "If you apply for student self-insurance or co-insurance: the number is requested as part of that application.",
+      "Provide your birth certificate or passport (and a marriage certificate if applicable).",
+      "Check that the birth data are correct. The number can only be changed for obvious typos or with a birth certificate issued before your first contact with the ÖGK."
+    ],
+    "documents": [
+      "Birth certificate or passport",
+      "Marriage certificate, if applicable"
+    ],
+    "whereToApply": "Österreichische Gesundheitskasse (ÖGK); general enquiries: +43 5 0766-6400, vsnr-allgemein@oegk.at.",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The number is requested by the employer when you start your first job in Austria, or when you apply for co-insurance or voluntary insurance. The ÖGK page does not describe a stand-alone application without one of these situations.", "sourceUrl": "https://www.oegk.at/cdscontent/?contentid=10007.870557"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Marginally employed persons, Werkunternehmer and family members of an insured person should register with the competent social insurance institution to receive a number and an e-card.", "sourceUrl": "https://www.oesterreich.gv.at/themen/bauen_und_wohnen/umzug/2/1/Seite.180659.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "There is always only one valid number per person. The date part may differ from your birth date; this is not an error.", "sourceUrl": "https://www.oegk.at/cdscontent/?contentid=10007.870557"}
+    ],
+    "commonMistakes": [
+      "Giving different birth-date spellings or transliterations to different offices, which can create duplicate numbers.",
+      "Not reporting a name change to the ÖGK."
+    ],
+    "sources": [
+      {"url": "https://www.oegk.at/cdscontent/?contentid=10007.870557", "title": "Versicherungsnummer", "publisher": "Österreichische Gesundheitskasse (ÖGK)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/themen/bauen_und_wohnen/umzug/2/1/Seite.180659.html", "title": "Checkliste Sozialversicherung und weitere soziale Leistungen in Österreich für Drittstaatsangehörige", "publisher": "oesterreich.gv.at (updated 12.01.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/themen/gesundheit/elektronisches-gesundheitssystem/ecard/ecard", "title": "e-card", "publisher": "oesterreich.gv.at (updated 16.02.2026)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["health-insurance", "working-while-studying", "finanzonline-tax-id"]
+  },
+  {
+    "slug": "bank-account",
+    "title": "Opening a bank account",
+    "category": "ADMIN",
+    "summary": "Consumers have a legally guaranteed right to open a payment account at an Austrian bank, including a basic account (Basiskonto). Fee caps and refusal rules could not be confirmed on a fetched official page.",
+    "whoNeedsIt": "Anyone who needs to receive wages, pay rent or ÖGK contributions by direct debit.",
+    "audience": ["ALL"],
+    "whenToComplete": "No legal deadline. In practice, before your first salary or the first ÖGK direct debit.",
+    "steps": [
+      "Choose a bank and ask which documents it needs for identification.",
+      "If a bank refuses you a basic account, contact the Financial Market Authority (FMA) or the Ombudsstelle für Zahlungsprobleme for advice."
+    ],
+    "documents": [
+      "Valid passport or ID (exact requirements set by the bank, not verified)"
+    ],
+    "whereToApply": "Any Austrian credit institution of your choice.",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Consumers have a legally guaranteed right to open a payment account at an Austrian credit institution of their choice and use the main payment services.", "sourceUrl": "https://www.konsumentenfragen.at/konsumentenfragen/Konto_und_Zahlungsverkehr/KontoundZahlungsverkehr/Allgemeines_zum_Zahlungskonto.html"},
+      {"kind": "RECOMMENDATION", "text": "Compare account fees. Some banks offer student accounts, but terms are commercial, not legal rules.", "sourceUrl": null}
+    ],
+    "commonMistakes": [
+      "Assuming a bank can refuse an account without reason. A basic account is a legal right, subject to limited exceptions."
+    ],
+    "sources": [
+      {"url": "https://www.konsumentenfragen.at/konsumentenfragen/Konto_und_Zahlungsverkehr/KontoundZahlungsverkehr/Allgemeines_zum_Zahlungskonto.html", "title": "Allgemeines zum Zahlungskonto", "publisher": "konsumentenfragen.at (Sozialministerium)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedSlugs": ["working-while-studying", "health-insurance"]
+  },
+  {
+    "slug": "finanzonline-tax-id",
+    "title": "FinanzOnline access and getting tax money back (Arbeitnehmerveranlagung)",
+    "category": "ADMIN",
+    "summary": "FinanzOnline is the tax office's online portal, where you can see your wage statements and file the employee tax assessment. ID Austria is the standard login and will be the only one from 2029 at the latest.",
+    "whoNeedsIt": "Students who work in Austria and want to file an employee tax assessment (often to get withheld tax back) or view their Lohnzettel.",
+    "audience": ["ALL"],
+    "whenToComplete": "After the calendar year ends and once your employer has sent the Lohnzettel (by end of February). You can file for up to five years back.",
+    "steps": [
+      "Get access: log in with ID Austria, or use alternative FinanzOnline credentials and set up 2-factor authentication online. People from states without an eIDAS-compliant e-ID may in some cases get credentials via video identification.",
+      "If you register access at the Finanzamt in person, book an appointment first.",
+      "Wait until all annual wage statements (Lohnzettel L16) have been transmitted, at the latest by end of February of the following year.",
+      "File the Arbeitnehmerveranlagung via FinanzOnline, by post with form L 1 (original forms only), or in person at your Finanzamt.",
+      "Keep receipts for seven years. You do not attach them, but the Finanzamt may ask for them."
+    ],
+    "documents": [
+      "ID Austria or FinanzOnline credentials",
+      "Form L 1 (if filing on paper), plus L 1k / L 1i / L 1ab where applicable",
+      "Receipts for deductions (keep; do not attach)"
+    ],
+    "whereToApply": "FinanzOnline (finanzonline.bmf.gv.at) or your Finanzamt (Finanzamt Österreich). The Klagenfurt service centre address was not verified.",
+    "costs": null,
+    "processingTime": "Not stated. The Finanzamt processes requests in order of receipt and can only finish after all wage statements have arrived.",
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Five years to file", "detail": "You can request an employee tax assessment for five years; for example, 2025 can be filed until end of December 2030.", "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/verfahren-beim-finanzamt.html"},
+      {"kind": "LEGAL", "label": "Employer sends Lohnzettel by end of February", "detail": "Employers must transmit the annual Lohnzettel electronically by end of February of the following year (paper exception: end of January). They are not required to send it earlier.", "sourceUrl": "https://www.bmf.gv.at/themen/steuern/fristen-verfahren/fristen-faelligkeiten.html"}
+    ],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "At the latest from 2029, access to FinanzOnline will only be possible with ID Austria.", "sourceUrl": "https://www.bmf.gv.at/public/informationen/fon-zugangsinformationen.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "A trusted person can represent you free of charge in FinanzOnline (form FON-UV1); you then need no own access.", "sourceUrl": "https://www.bmf.gv.at/public/informationen/fon-zugangsinformationen.html"}
+    ],
+    "commonMistakes": [
+      "Filing before all Lohnzettel are transmitted, which delays the assessment.",
+      "Sending photocopies of form L 1. Only original forms are accepted.",
+      "Throwing away receipts. They must be kept for seven years."
+    ],
+    "sources": [
+      {"url": "https://www.bmf.gv.at/public/informationen/fon-zugangsinformationen.html", "title": "Zugang zu FinanzOnline", "publisher": "Bundesministerium für Finanzen (BMF)", "accessed": "2026-11-27"},
+      {"url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/verfahren-beim-finanzamt.html", "title": "Das Verfahren beim Finanzamt", "publisher": "Bundesministerium für Finanzen (BMF)", "accessed": "2026-11-27"},
+      {"url": "https://www.bmf.gv.at/themen/steuern/fristen-verfahren/fristen-faelligkeiten.html", "title": "Fristen & Fälligkeiten", "publisher": "Bundesministerium für Finanzen (BMF)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedSlugs": ["working-while-studying", "social-insurance-number"]
+  },
+  {
+    "slug": "change-of-address",
+    "title": "Moving within Austria: re-registering your address",
+    "category": "ADMIN",
+    "summary": "When you move, register at the new address within three days; registering a new main residence can deregister the old one at the same time. Also tell the ÖGK and, for Ukrainians, keep the registration current so the BFA can deliver your card.",
+    "whoNeedsIt": "Everyone who moves to a new address in Austria.",
+    "audience": ["ALL"],
+    "whenToComplete": "Within three days of moving into the new accommodation; deregistration within three days before or after moving out.",
+    "steps": [
+      "Fill in a new Meldezettel with the new address, signed by the new accommodation provider.",
+      "Submit it to the registration office of the new municipality (in person, by post, by messenger or online with ID Austria / EU Login). Deregistration of the old main residence can be done at the same time.",
+      "If your old main residence becomes a secondary residence, re-register it before or together with the new main residence.",
+      "If you are ÖGK self-insured, report the move to the ÖGK within a week.",
+      "Displaced persons from Ukraine: keep your registration current so the BFA can send your new Ausweis für Vertriebene."
+    ],
+    "documents": [
+      "New Meldezettel signed by the accommodation provider",
+      "Passport (travel document)"
+    ],
+    "whereToApply": "Registration office of the new place of residence. Klagenfurt: Wahl- und Meldeamt, Kumpfgasse 20, 9010 Klagenfurt; +43 463 537-4030; meldeamt@klagenfurt.at.",
+    "costs": "Registration and deregistration are free.",
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Register at new address within 3 days", "detail": "Within three days of moving in (MeldeG).", "sourceUrl": "https://www.oesterreich.gv.at/en/themen/persoenliche_dokumente_und_bestaetigungen/an__abmeldung_des_wohnsitzes/Seite.1180200"},
+      {"kind": "LEGAL", "label": "Deregister within 3 days before/after moving out", "detail": "Applies if you only deregister. Normally done together with the new registration.", "sourceUrl": "https://www.oesterreich.gv.at/dam/jcr:d0c97509-1a04-4b5a-8626-8a5f9e6b4b39/Meldezettel_2023_ausfuellbar.pdf"},
+      {"kind": "LEGAL", "label": "Tell the ÖGK within a week (self-insured students)", "detail": "Self-insured students must report a move of habitual residence within a week.", "sourceUrl": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714"}
+    ],
+    "conditions": [
+      {"kind": "LEGAL_REQUIREMENT", "text": "Failing to register or deregister is an administrative offence (fine up to EUR 726; up to EUR 2,180 for repeat offences).", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160203"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The BFA asks displaced persons from Ukraine to notify the registration office immediately of any change of residence so the ID card can be delivered.", "sourceUrl": "https://www.bfa.gv.at/401/files/ukraine/2026_08/infoblatt-verlaengerung_en_bf_20260805.pdf"},
+      {"kind": "RECOMMENDATION", "text": "Also update your address with your university, bank, employer and AMS. Official letters (RSa/RSb) go to your registered address.", "sourceUrl": null}
+    ],
+    "commonMistakes": [
+      "Moving without re-registering, so official letters and ID cards go to the old address.",
+      "Forgetting to tell the ÖGK."
+    ],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/en/themen/persoenliche_dokumente_und_bestaetigungen/an__abmeldung_des_wohnsitzes/Seite.1180200", "title": "Registration of a new principal residence or other residence", "publisher": "oesterreich.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/dam/jcr:d0c97509-1a04-4b5a-8626-8a5f9e6b4b39/Meldezettel_2023_ausfuellbar.pdf", "title": "Meldezettel (with information sheet)", "publisher": "oesterreich.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160203", "title": "Checkliste Studierende – Meldepflicht (Drittstaatsangehörige)", "publisher": "oesterreich.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.klagenfurt.at/stadtservice/persoenliche-dokumente/meldeservice", "title": "Meldeservice", "publisher": "Magistrat der Landeshauptstadt Klagenfurt am Wörthersee", "accessed": "2026-11-27"},
+      {"url": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714", "title": "Self-insurance for students", "publisher": "Österreichische Gesundheitskasse (ÖGK)", "accessed": "2026-11-27"},
+      {"url": "https://www.bfa.gv.at/401/files/ukraine/2026_08/infoblatt-verlaengerung_en_bf_20260805.pdf", "title": "Information leaflet: Extension of residence rights for displaced persons from Ukraine", "publisher": "Bundesamt für Fremdenwesen und Asyl (BFA)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["meldezettel", "understanding-official-letters", "health-insurance", "ua-temporary-protection"]
+  },
+  {
+    "slug": "understanding-official-letters",
+    "title": "Official letters: RSa, RSb and picking up deposited mail",
+    "category": "ADMIN",
+    "summary": "Authorities send important documents by registered letter (RSa blue, RSb white). If you are not home, the letter is deposited at the post office and counts as delivered from the first day of the pickup period, even if you never collect it.",
+    "whoNeedsIt": "Everyone. Decisions on residence permits, fines and court documents often arrive this way.",
+    "audience": ["ALL"],
+    "whenToComplete": "Collect deposited letters as soon as possible within the pickup period stated on the notice (at least two weeks).",
+    "steps": [
+      "Check your mailbox for a yellow/white notice of deposit (Verständigung über die Hinterlegung).",
+      "Note the pickup period on the notice and the post office named.",
+      "Collect the letter with photo ID. For an RSa letter, only you or someone with a postal power of attorney can collect it.",
+      "Read the letter immediately. Deadlines (e.g. for appeals) may already be running from the first day of the pickup period.",
+      "If you were away and could not learn of the delivery in time, contact the sender authority immediately."
+    ],
+    "documents": [
+      "Notice of deposit",
+      "Photo ID; postal power of attorney if collecting for someone else"
+    ],
+    "whereToApply": "The post office (Postfiliale) named on the notice.",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Pickup period at least 2 weeks", "detail": "A deposited document must be kept for collection for at least two weeks, starting on the first day it is available (§ 17 ZustG). The exact dates are on the notice.", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005522&Paragraf=17"},
+      {"kind": "LEGAL", "label": "Deemed delivered on first day of pickup period", "detail": "Deposited documents count as delivered from the first day of the pickup period. Deadlines in the letter (e.g. a 14-day appeal period) run from then, not from when you collect it. Exception: if you were temporarily absent and could not learn of the delivery in time, delivery takes effect the day after you return, if that falls within the pickup period.", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005522&Paragraf=17"}
+    ],
+    "conditions": [
+      {"kind": "LEGAL_REQUIREMENT", "text": "An RSa letter (blue) must be delivered to the recipient personally or to someone with postal power of attorney. Otherwise it is deposited at the nearest post office.", "sourceUrl": "https://www.oesterreich.gv.at/de/lexicon/R/Seite.991271"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "An RSb letter (white) can also be handed to a substitute recipient: an adult living in the same flat, an authorised person, or your employer or co-workers if willing. Substitute delivery is invalid if you were away and did not learn of it in time.", "sourceUrl": "https://www.oesterreich.gv.at/lexicon/R/Seite.991272.html"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "Delivery remains valid even if the notice of deposit was damaged or removed (§ 17(4) ZustG).", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005522&Paragraf=17"},
+      {"kind": "RECOMMENDATION", "text": "If you travel for longer, arrange a postal power of attorney or let the authority know. Keep your registered address current.", "sourceUrl": null}
+    ],
+    "commonMistakes": [
+      "Thinking a letter does not count if you never picked it up.",
+      "Counting appeal deadlines from the day of collection instead of the first day of the pickup period.",
+      "Sending a flatmate to collect an RSa letter without a power of attorney."
+    ],
+    "sources": [
+      {"url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005522&Paragraf=17", "title": "§ 17 Zustellgesetz – Hinterlegung", "publisher": "RIS (Bundeskanzleramt)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/de/lexicon/R/Seite.991271", "title": "RSa-Brief", "publisher": "oesterreich.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/lexicon/R/Seite.991272.html", "title": "RSb-Brief", "publisher": "oesterreich.gv.at", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["change-of-address", "residence-permit-renewal", "ua-temporary-protection"]
+  },
+  {
+    "slug": "working-while-studying",
+    "title": "Working while studying (third-country students)",
+    "category": "EMPLOYMENT",
+    "summary": "Third-country students need a work permit (Beschäftigungsbewilligung) for any job, including marginal employment. The employer applies to the AMS, and up to 20 hours per week can be approved without a labour market test.",
+    "whoNeedsIt": "Students with an Aufenthaltsbewilligung – Student who want to take a job. EU/EEA students are not covered by this permit requirement on the pages checked; Ukrainian displaced persons see ua-employment.",
+    "audience": ["THIRD_COUNTRY"],
+    "whenToComplete": "Before you start work. The permit must be granted before the job begins.",
+    "steps": [
+      "Find an employer and agree the job and hours.",
+      "The employer applies for the Beschäftigungsbewilligung at the AMS office responsible for the workplace (online form).",
+      "Give the employer copies of your residence permit, current proof of study, passport and Meldezettel.",
+      "Start work only after the permit is granted.",
+      "For compulsory internships required by your curriculum, no permit is needed, but the employer must notify the AMS at least three weeks before the start."
+    ],
+    "documents": [
+      "AMS application (filed by the employer)",
+      "Valid residence permit (Aufenthaltsbewilligung)",
+      "Current proof of study (Studiennachweis)",
+      "Passport",
+      "Meldezettel"
+    ],
+    "whereToApply": "The employer applies at the AMS office (Geschäftsstelle) responsible for the place of work. For jobs in Klagenfurt: AMS Klagenfurt (exact office details not verified).",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Permit before starting work", "detail": "Employment without a permit is not allowed. This also applies to marginal (geringfügige) employment.", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160224"},
+      {"kind": "LEGAL", "label": "Compulsory internship: notify AMS 3 weeks ahead", "detail": "For internships required by the study programme, the employer must notify the AMS at least three weeks before the start; the AMS issues a confirmation.", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160224"}
+    ],
+    "conditions": [
+      {"kind": "LEGAL_REQUIREMENT", "text": "Third-country students are subject to the Ausländerbeschäftigungsgesetz and need a Beschäftigungsbewilligung for any employment, including marginal employment.", "sourceUrl": "https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160224"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "Up to 20 hours per week can be approved without a labour market test. Above 20 hours, approval requires that the job cannot be filled by registered job seekers.", "sourceUrl": "https://www.ams.at/unternehmen/service-zur-personalsuche/beschaeftigung-auslaendischer-arbeitskraefte/beschaeftigung-auslaendischer-schuelerinnen-und-schueler--studen"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "Employment must not impair studying as the exclusive purpose of residence (§ 64 Abs 3 NAG).", "sourceUrl": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=64"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Earnings above the marginal earnings threshold (EUR 551.10 per month in 2026) make you compulsorily insured and end ÖGK student self-insurance.", "sourceUrl": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714"},
+      {"kind": "RECOMMENDATION", "text": "Keep your study progress in mind: working must not prevent the 16 ECTS per year needed to renew your permit.", "sourceUrl": null}
+    ],
+    "commonMistakes": [
+      "Starting a mini-job before the permit is granted.",
+      "Thinking marginal employment needs no permit.",
+      "Assuming the student can apply. The employer applies."
+    ],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160224", "title": "Studieren und Arbeiten für Drittstaatsangehörige", "publisher": "oesterreich.gv.at (updated 01.01.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.ams.at/unternehmen/service-zur-personalsuche/beschaeftigung-auslaendischer-arbeitskraefte/beschaeftigung-auslaendischer-schuelerinnen-und-schueler--studen", "title": "Beschäftigung ausländischer Schüler & Studenten", "publisher": "Arbeitsmarktservice (AMS)", "accessed": "2026-11-27"},
+      {"url": "https://www.migration.gv.at/en/types-of-immigration/temporary-residence/", "title": "Temporary residence", "publisher": "migration.gv.at", "accessed": "2026-11-27"},
+      {"url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=64", "title": "§ 64 NAG – Studierende", "publisher": "RIS (Bundeskanzleramt)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["residence-permit-renewal", "social-insurance-number", "finanzonline-tax-id", "health-insurance"]
+  },
+  {
+    "slug": "ua-temporary-protection",
+    "title": "Temporary protection for displaced persons from Ukraine (Ausweis für Vertriebene)",
+    "category": "UKRAINE",
+    "summary": "The temporary right of residence for displaced persons from Ukraine is automatically extended until 4 March 2028. The BFA sends new cards automatically; no application is needed.",
+    "whoNeedsIt": "Displaced persons from Ukraine in Austria with the 'blue card' (Ausweis für Vertriebene), including students.",
+    "audience": ["UKRAINE"],
+    "whenToComplete": "No action needed for the extension. Keep your address registration (Meldezettel) up to date at all times.",
+    "steps": [
+      "Do nothing to apply. The right of residence is extended automatically to 4 March 2028.",
+      "Make sure you are registered at the address where you actually live. The new card is sent there by registered letter.",
+      "If you are not home, collect the letter at the post office within the period on the notice. Afterwards it goes back to the BFA, and you must book an appointment with the BFA to collect it.",
+      "If your data on the new card are wrong, or you plan to leave Austria for good, contact the competent BFA unit (www.bfa.gv.at/kontakt). If you leave, return your card.",
+      "If you want a longer-term status, check whether you meet the requirements for switching to the Rot-Weiß-Rot – Karte plus."
+    ],
+    "documents": [
+      "Ausweis für Vertriebene",
+      "Passport",
+      "Valid Meldezettel at your actual address"
+    ],
+    "whereToApply": "No application for the extension. Questions: Bundesamt für Fremdenwesen und Asyl (BFA), competent organisational unit (www.bfa.gv.at/kontakt). Switch to Rot-Weiß-Rot – Karte plus: residence authority (Klagenfurt: Magistrat Klagenfurt, NAG office).",
+    "costs": "No cost for the extension. Rot-Weiß-Rot – Karte plus application: EUR 218.",
+    "processingTime": "Card delivery can take several weeks (BMI).",
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Right of residence valid until 4 March 2028", "detail": "The temporary right of residence, previously valid to 4 March 2027, is automatically extended to 4 March 2028. It continues after 4 March 2027 regardless of the date printed on your card. It can end earlier if safe return becomes possible, you move your life to another country, or an exclusion ground applies.", "sourceUrl": "https://www.bfa.gv.at/401/files/ukraine/2026_08/infoblatt-verlaengerung_en_bf_20260805.pdf"},
+      {"kind": "PROCESSING", "label": "Post office pickup period", "detail": "The new card is sent by registered letter. If deposited at the post office, collect it within the period stated on the notice; after that it is returned to the BFA.", "sourceUrl": "https://www.bfa.gv.at/401/files/ukraine/2026_08/faq-verlaengerung_de_bf_20260805.pdf"}
+    ],
+    "conditions": [
+      {"kind": "LEGAL_REQUIREMENT", "text": "Covered: Ukrainian nationals who lived in Ukraine and fled on or after 24 February 2022; Ukrainian nationals with protection status in Ukraine before that date; third-country nationals with asylum or comparable protection in Ukraine, and certain family members. Third-country nationals with only a Ukrainian residence permit are not covered.", "sourceUrl": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "New rule: protection is granted only to people who have met their Ukrainian military obligations; proof may be required. People who already held displaced-person status in Austria on 4 August 2026 and kept it continuously fall under the exemption for existing holders.", "sourceUrl": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "You can re-enter Austria with an expired card after 4 March 2027, because the right of residence continues regardless of the card's date.", "sourceUrl": "https://www.bfa.gv.at/401/files/ukraine/2026_08/faq-verlaengerung_de_bf_20260805.pdf"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "With the card and passport you can travel visa-free within Schengen for tourism for up to 90 days in any 180-day period.", "sourceUrl": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Switch to Rot-Weiß-Rot – Karte plus: requires at least 12 months of full insured employment in Austria within the last 24 months, secure livelihood (2026: EUR 1,308.39 net per month for a single person), German A1 or higher, no Grundversorgung, all-risk health cover and legal accommodation.", "sourceUrl": "https://www.bmi.gv.at/Ukraine/Informationen_zum_Umstieg_auf_eine_Rot-_Weiss_Rot_Karte_plus.aspx"}
+    ],
+    "commonMistakes": [
+      "Applying for an extension that is automatic.",
+      "Not re-registering after a move, so the new card cannot be delivered.",
+      "Missing the post office pickup period for the registered letter.",
+      "Relying on older pages that still say 4 March 2026 or 4 March 2027."
+    ],
+    "sources": [
+      {"url": "https://www.bfa.gv.at/401/files/ukraine/2026_08/infoblatt-verlaengerung_en_bf_20260805.pdf", "title": "Information leaflet: Extension of residence rights for displaced persons from Ukraine", "publisher": "Bundesamt für Fremdenwesen und Asyl (BFA)", "accessed": "2026-11-27"},
+      {"url": "https://www.bfa.gv.at/401/files/ukraine/2026_08/faq-verlaengerung_de_bf_20260805.pdf", "title": "Fragen und Antworten: Verlängerung des Aufenthaltsrechts für Vertriebene aus der Ukraine", "publisher": "Bundesamt für Fremdenwesen und Asyl (BFA)", "accessed": "2026-11-27"},
+      {"url": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html", "title": "Ukraine: Erfassung und Aufenthalt", "publisher": "Bundesministerium für Inneres (updated 29.10.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.bmi.gv.at/Ukraine/Informationen_zum_Umstieg_auf_eine_Rot-_Weiss_Rot_Karte_plus.aspx", "title": "Informationen zum Umstieg auf eine Rot-Weiß-Rot – Karte plus", "publisher": "Bundesministerium für Inneres (updated 13.03.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/Informationen-f%C3%BCr-ukrainische-Staatsangeh%C3%B6rige", "title": "Information for Ukrainian citizens", "publisher": "oesterreich.gv.at (updated 19.10.2026)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["ua-registration-documents", "change-of-address", "ua-employment", "understanding-official-letters"]
+  },
+  {
+    "slug": "ua-registration-documents",
+    "title": "Registration as a displaced person and the Meldezettel",
+    "category": "UKRAINE",
+    "summary": "To get the Ausweis für Vertriebene you register with the police at a registration point; an asylum application is not needed. You must also register your address within three days.",
+    "whoNeedsIt": "Displaced persons from Ukraine who are not yet registered, or who need to update documents.",
+    "audience": ["UKRAINE"],
+    "whenToComplete": "Police registration as soon as possible after arrival; address registration within three days of moving in.",
+    "steps": [
+      "Register your address (Meldezettel) within three days of moving into private accommodation. A bilingual German/Ukrainian form is available on bmi.gv.at. In organised Grundversorgung quarters, the provider starts the registration.",
+      "Go to a police registration point. In Carinthia: Klagenfurt, Ebenthaler Straße 6 (Fremdenpolizei), 9020 Klagenfurt, tel. 059 133 2599 200, Mon and Fri 08:00–14:00; or Villach, Bahnhofplatz 2, Wed 09:00–15:00.",
+      "Bring your passport and any civil-status documents. Your data, photo and (from age 14) fingerprints are recorded, and you sign a form.",
+      "The BFA sends the Ausweis für Vertriebene to your registered address. This can take several weeks.",
+      "If your name changes, notify the BFA so a new card can be issued."
+    ],
+    "documents": [
+      "Passport (if available)",
+      "Birth or marriage certificates and other civil-status documents (if available)",
+      "Other ID such as ID card, driving licence or residence permit (if available)",
+      "Meldezettel signed by the host or landlord",
+      "If you previously had protection in another EU/European country: proof that it ended (e.g. deregistration confirmation)",
+      "Proof of fulfilled Ukrainian military obligations may be required"
+    ],
+    "whereToApply": "Police registration points (Erfassungsstellen). Klagenfurt: Ebenthaler Straße 6 (Fremdenpolizei), 9020 Klagenfurt; tel. 059 133 2599 200; Mon and Fri 08:00–14:00. Address registration: Meldeamt Klagenfurt, Kumpfgasse 20.",
+    "costs": "Address registration is free.",
+    "processingTime": "Card delivery can take several weeks (BMI).",
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Register address within 3 days", "detail": "If you stay more than three days, register your main residence within three days of moving in.", "sourceUrl": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html"}
+    ],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "An asylum application is not required. If you already applied for asylum, it is not processed while your displaced-person right applies.", "sourceUrl": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "You can register even without all documents. The BFA contacts you if more data are needed.", "sourceUrl": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "The card is only delivered if you are registered at the address where you actually live.", "sourceUrl": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "If you held protection in another EU/European country, you can still register in Austria but must prove that protection there ended and you receive no benefits there.", "sourceUrl": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html"}
+    ],
+    "commonMistakes": [
+      "Not registering the address, so the card cannot be delivered.",
+      "Thinking you need to apply for asylum."
+    ],
+    "sources": [
+      {"url": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html", "title": "Ukraine: Erfassung und Aufenthalt", "publisher": "Bundesministerium für Inneres (updated 29.10.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.bmi.gv.at/ukraine/sonstige_fragen.html", "title": "Ukraine: Sonstige Fragen", "publisher": "Bundesministerium für Inneres (updated 06.08.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/Informationen-f%C3%BCr-ukrainische-Staatsangeh%C3%B6rige", "title": "Information for Ukrainian citizens", "publisher": "oesterreich.gv.at (updated 19.10.2026)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["ua-temporary-protection", "meldezettel", "ua-accommodation-assistance"]
+  },
+  {
+    "slug": "ua-healthcare",
+    "title": "Health insurance for displaced persons from Ukraine",
+    "category": "UKRAINE",
+    "summary": "The automatic health insurance for displaced persons from Ukraine ended on 31 May 2025. You now need cover through a job, co-insurance, Grundversorgung (if in need) or self-insurance.",
+    "whoNeedsIt": "All holders of the Ausweis für Vertriebene.",
+    "audience": ["UKRAINE"],
+    "whenToComplete": "Now, if you have no cover. Self-insurance applied for within six weeks after previous insurance ends follows on without a gap.",
+    "steps": [
+      "Check whether you are insured through a job (above the marginal threshold) or as a co-insured family member.",
+      "If you are in need, apply for Grundversorgung; recipients are health-insured through it.",
+      "Students: check whether you qualify for ÖGK student self-insurance (EUR 78.84 per month in 2026); otherwise ask the ÖGK about general self-insurance.",
+      "In an emergency on arrival, register with the police immediately and apply for Grundversorgung, since costs may otherwise be billed to you."
+    ],
+    "documents": [
+      "Ausweis für Vertriebene",
+      "Meldezettel",
+      "Passport",
+      "For student self-insurance: enrolment confirmation and the documents listed in health-insurance"
+    ],
+    "whereToApply": "Österreichische Gesundheitskasse (ÖGK) for self-insurance; Grundversorgung in Carinthia: Amt der Kärntner Landesregierung, Hasnerstraße 8, 9020 Klagenfurt (abt3.grundversorgung@ktn.gv.at).",
+    "costs": "ÖGK student self-insurance EUR 78.84 per month (2026). Other self-insurance rates not verified.",
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Automatic insurance ended 31 May 2025", "detail": "The compulsory insurance for displaced persons expired on 31 May 2025, with a six-week tolerance period.", "sourceUrl": "https://www.bmi.gv.at/ukraine/sonstige_fragen.html"},
+      {"kind": "LEGAL", "label": "Self-insurance within 6 weeks after previous insurance", "detail": "If you apply within six weeks after previous statutory insurance ends, self-insurance starts the day after; otherwise from the day after the application.", "sourceUrl": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714"}
+    ],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Options for cover are employment-based compulsory insurance, self-insurance, co-insurance through a family member, or Grundversorgung if you are in need.", "sourceUrl": "https://www.bmi.gv.at/ukraine/sonstige_fragen.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "General self-insurance has a six-month waiting period unless you had qualifying prior insurance in Austria, the EU/EEA or a state with an agreement (BBU).", "sourceUrl": "https://www.bbu.gv.at/ukraine-info-faq-deutsch"}
+    ],
+    "commonMistakes": [
+      "Assuming the old automatic insurance still applies.",
+      "Waiting too long after a job ends to apply for self-insurance."
+    ],
+    "sources": [
+      {"url": "https://www.bmi.gv.at/ukraine/sonstige_fragen.html", "title": "Ukraine: Sonstige Fragen", "publisher": "Bundesministerium für Inneres (updated 06.08.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/Informationen-f%C3%BCr-ukrainische-Staatsangeh%C3%B6rige", "title": "Information for Ukrainian citizens", "publisher": "oesterreich.gv.at (updated 19.10.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.bbu.gv.at/ukraine-info-faq-deutsch", "title": "Ukraine neu. Info/FAQ Deutsch", "publisher": "Bundesagentur für Betreuungs- und Unterstützungsleistungen (BBU)", "accessed": "2026-11-27"},
+      {"url": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.751795&version=1629965714", "title": "Self-insurance for students", "publisher": "Österreichische Gesundheitskasse (ÖGK)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["health-insurance", "ua-accommodation-assistance", "ua-employment"]
+  },
+  {
+    "slug": "ua-accommodation-assistance",
+    "title": "Basic care (Grundversorgung) and accommodation support",
+    "category": "UKRAINE",
+    "summary": "Displaced persons in need can apply for Grundversorgung, which covers accommodation, food, care and health insurance. In Carinthia, applications go directly to the provincial government in Klagenfurt.",
+    "whoNeedsIt": "Displaced persons from Ukraine without sufficient means, in organised or private accommodation.",
+    "audience": ["UKRAINE"],
+    "whenToComplete": "When you need support. Police registration and address registration come first.",
+    "steps": [
+      "Register with the police as a displaced person and register your address within three days.",
+      "Apply for Grundversorgung at the Carinthian provincial government (Hasnerstraße 8, Klagenfurt), for both organised and private accommodation.",
+      "Report any income to the Landesgrundversorgungsstelle. Income is offset against support.",
+      "Registering with the AMS is recommended."
+    ],
+    "documents": [
+      "Ausweis für Vertriebene or proof of registration",
+      "Meldezettel",
+      "Passport",
+      "For private accommodation: rental or accommodation agreement (2022 Land Kärnten guidance; current list not verified)"
+    ],
+    "whereToApply": "Amt der Kärntner Landesregierung, Grundversorgung, Hasnerstraße 8, 9020 Klagenfurt am Wörthersee; Mon–Fri 08:00–12:00; abt3.grundversorgung@ktn.gv.at; tel. 050 536 13199 or 050 536 13197 (as listed by BBU).",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "If you are in need, you can apply for Grundversorgung at the office of your federal state; private accommodation is also possible. Your application is reviewed.", "sourceUrl": "https://www.bmi.gv.at/ukraine/sonstige_fragen.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Grundversorgung covers accommodation, food, social, medical and psychological care and goods such as clothing. It is coordinated by the BBU.", "sourceUrl": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/Informationen-f%C3%BCr-ukrainische-Staatsangeh%C3%B6rige"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Income must be reported and is offset against support. Allowances are EUR 110 per person and EUR 80 per additional family member, plus a 65/35 rule (BBU).", "sourceUrl": "https://www.bbu.gv.at/ukraine-info-faq-deutsch"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Receiving Grundversorgung excludes switching to the Rot-Weiß-Rot – Karte plus.", "sourceUrl": "https://www.bmi.gv.at/Ukraine/Informationen_zum_Umstieg_auf_eine_Rot-_Weiss_Rot_Karte_plus.aspx"}
+    ],
+    "commonMistakes": [
+      "Not reporting income from a job.",
+      "Using older Carinthian contacts (Abteilung 13) from 2022 press releases."
+    ],
+    "sources": [
+      {"url": "https://www.bbu.gv.at/ukraine-info-faq-deutsch", "title": "Ukraine neu. Info/FAQ Deutsch", "publisher": "Bundesagentur für Betreuungs- und Unterstützungsleistungen (BBU)", "accessed": "2026-11-27"},
+      {"url": "https://www.bmi.gv.at/ukraine/sonstige_fragen.html", "title": "Ukraine: Sonstige Fragen", "publisher": "Bundesministerium für Inneres (updated 06.08.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/Informationen-f%C3%BCr-ukrainische-Staatsangeh%C3%B6rige", "title": "Information for Ukrainian citizens", "publisher": "oesterreich.gv.at (updated 19.10.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.bmi.gv.at/Ukraine/Informationen_zum_Umstieg_auf_eine_Rot-_Weiss_Rot_Karte_plus.aspx", "title": "Informationen zum Umstieg auf eine Rot-Weiß-Rot – Karte plus", "publisher": "Bundesministerium für Inneres", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedSlugs": ["ua-registration-documents", "ua-healthcare", "ua-support-organizations"]
+  },
+  {
+    "slug": "ua-employment",
+    "title": "Working with the Ausweis für Vertriebene",
+    "category": "UKRAINE",
+    "summary": "According to the BMI, BBU and oesterreich.gv.at, holders of the Ausweis für Vertriebene can work without a work permit. An older AMS page still mentions a Beschäftigungsbewilligung.",
+    "whoNeedsIt": "Displaced persons from Ukraine who want to work, including students.",
+    "audience": ["UKRAINE"],
+    "whenToComplete": "Any time while you hold displaced-person status.",
+    "steps": [
+      "Bring your Ausweis für Vertriebene to the AMS if you want job placement support.",
+      "Make sure your employer registers you with social insurance.",
+      "If you receive Grundversorgung, report your income.",
+      "After 12 months of insured employment within 24 months, check whether you can switch to the Rot-Weiß-Rot – Karte plus."
+    ],
+    "documents": [
+      "Ausweis für Vertriebene",
+      "Passport",
+      "Meldezettel"
+    ],
+    "whereToApply": "AMS office for your place of residence (Klagenfurt office details not verified).",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Holders of the Ausweis für Vertriebene can work without a Beschäftigungsbewilligung.", "sourceUrl": "https://www.bmi.gv.at/ukraine/sonstige_fragen.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Holders have free access to the labour market (BBU).", "sourceUrl": "https://www.bbu.gv.at/ukraine-info-faq-deutsch"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "AMS page (updated 09.10.2025) still describes access 'durch eine Beschäftigungsbewilligung' and validity to 4 March 2027. This appears outdated.", "sourceUrl": "https://www.ams.at/arbeitsuchende/topicliste/blaue-karte"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Only insured employment in Austria counts towards the Rot-Weiß-Rot – Karte plus; remote work for a Ukrainian employer does not.", "sourceUrl": "https://www.bmi.gv.at/Ukraine/Informationen_zum_Umstieg_auf_eine_Rot-_Weiss_Rot_Karte_plus.aspx"}
+    ],
+    "commonMistakes": [
+      "Working without being registered with social insurance by the employer.",
+      "Not reporting income while receiving Grundversorgung."
+    ],
+    "sources": [
+      {"url": "https://www.bmi.gv.at/ukraine/sonstige_fragen.html", "title": "Ukraine: Sonstige Fragen", "publisher": "Bundesministerium für Inneres (updated 06.08.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.bbu.gv.at/ukraine-info-faq-deutsch", "title": "Ukraine neu. Info/FAQ Deutsch", "publisher": "Bundesagentur für Betreuungs- und Unterstützungsleistungen (BBU)", "accessed": "2026-11-27"},
+      {"url": "https://www.ams.at/arbeitsuchende/topicliste/blaue-karte", "title": "Blaue Karte: Ausweis für Vertriebene", "publisher": "Arbeitsmarktservice (AMS) (updated 09.10.2025)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/Informationen-f%C3%BCr-ukrainische-Staatsangeh%C3%B6rige", "title": "Information for Ukrainian citizens", "publisher": "oesterreich.gv.at (updated 19.10.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.bmi.gv.at/Ukraine/Informationen_zum_Umstieg_auf_eine_Rot-_Weiss_Rot_Karte_plus.aspx", "title": "Informationen zum Umstieg auf eine Rot-Weiß-Rot – Karte plus", "publisher": "Bundesministerium für Inneres", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "CONFLICTING_SOURCES",
+    "relatedSlugs": ["ua-temporary-protection", "ua-healthcare", "social-insurance-number"]
+  },
+  {
+    "slug": "ua-education",
+    "title": "Studying and schooling for displaced persons from Ukraine",
+    "category": "UKRAINE",
+    "summary": "Ukrainian students were exempt from university tuition fees until the end of February 2026; whether this was extended could not be confirmed. Schooling is compulsory for children in Austria regardless of status.",
+    "whoNeedsIt": "Displaced Ukrainian students and families with school-age children.",
+    "audience": ["UKRAINE"],
+    "whenToComplete": "Before semester admission deadlines (university) and before the school year starts (children).",
+    "steps": [
+      "Ask your university (e.g. University of Klagenfurt) whether a tuition-fee exemption applies to you for the current semester.",
+      "For admission you need a school-leaving certificate or other proof of university entrance qualification and an ID or passport. Regular programmes require German at B2–C1; a preparatory language course is possible.",
+      "For recognition of Ukrainian qualifications, contact ENIC NARIC Austria (enic-naric@oead.at) or the ÖIF for financial support for recognition.",
+      "Enrol school-age children. Compulsory schooling lasts nine years from 1 September after the sixth birthday."
+    ],
+    "documents": [
+      "School-leaving certificate (proof of university entrance qualification)",
+      "Passport or ID",
+      "Ausweis für Vertriebene",
+      "German language certificate, if available"
+    ],
+    "whereToApply": "Your university's admission office; for schools, the local school or education directorate (Carinthian details not verified).",
+    "costs": "Without an exemption, third-country nationals normally pay EUR 726.72 per semester. Whether the Ukrainian exemption applies after February 2026 is unverified.",
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "UNIVERSITY", "label": "Tuition exemption until end of February 2026", "detail": "The BMFWF FAQ states Ukrainian students are exempt until end of February 2026, for regular (ordentliche) studies at public universities and teacher-training colleges only. No extension beyond that date was found.", "sourceUrl": "https://www.bmfwf.gv.at/eu-internationationales/ukraine/ukraine-faq.html"}
+    ],
+    "conditions": [
+      {"kind": "LEGAL_REQUIREMENT", "text": "Compulsory schooling lasts nine years, starting 1 September after the sixth birthday; children who turn five by 1 September must attend kindergarten for one year; education obligation until 18 (BBU).", "sourceUrl": "https://www.bbu.gv.at/ukraine-info-faq-deutsch"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Third-country nationals who studied in Ukraine but are not covered by displaced-person status must apply for a student visa from their home country.", "sourceUrl": "https://www.bmfwf.gv.at/eu-internationationales/ukraine/ukraine-faq.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Ukrainian university degrees are recognised under the Lisbon Recognition Convention. Regulated professions require nostrification.", "sourceUrl": "https://www.bmfwf.gv.at/eu-internationationales/ukraine/ukraine-faq.html"}
+    ],
+    "commonMistakes": [
+      "Assuming the tuition exemption still applies without checking with the university.",
+      "Relying on outdated scholarship information (Ernst Mach UKRAINE deadlines on the BMFWF FAQ are from 2023/24)."
+    ],
+    "sources": [
+      {"url": "https://www.bmfwf.gv.at/eu-internationationales/ukraine/ukraine-faq.html", "title": "Wichtige Fragen und Antworten für Studierende und Forschende", "publisher": "Bundesministerium für Frauen, Wissenschaft und Forschung (no update date; partly outdated)", "accessed": "2026-11-27"},
+      {"url": "https://www.bbu.gv.at/ukraine-info-faq-deutsch", "title": "Ukraine neu. Info/FAQ Deutsch", "publisher": "Bundesagentur für Betreuungs- und Unterstützungsleistungen (BBU)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/Informationen-f%C3%BCr-ukrainische-Staatsangeh%C3%B6rige", "title": "Information for Ukrainian citizens", "publisher": "oesterreich.gv.at (updated 19.10.2026)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedSlugs": ["ua-temporary-protection", "ua-family", "ua-support-organizations"]
+  },
+  {
+    "slug": "ua-family",
+    "title": "Family members and family benefits",
+    "category": "UKRAINE",
+    "summary": "Certain family members are covered by displaced-person status. From 1 July 2026 (retroactively), displaced persons can receive Familienbeihilfe and Kinderbetreuungsgeld if general requirements are met and they receive no basic care benefits.",
+    "whoNeedsIt": "Displaced persons from Ukraine with spouses, partners or children.",
+    "audience": ["UKRAINE"],
+    "whenToComplete": "When registering family members and when applying for family benefits.",
+    "steps": [
+      "Register each family member with the police and at the registration office (one Meldezettel per person).",
+      "Check whether you meet the general requirements for Familienbeihilfe and Kinderbetreuungsgeld and whether you receive basic care benefits.",
+      "Apply for family benefits at the competent authority (application route not verified)."
+    ],
+    "documents": [
+      "Birth and marriage certificates",
+      "Ausweis für Vertriebene for each family member",
+      "Meldezettel for each family member"
+    ],
+    "whereToApply": null,
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [
+      {"kind": "LEGAL", "label": "Entitlement from 1 July 2026", "detail": "Familienbeihilfe and Kinderbetreuungsgeld are available retroactively from 1 July 2026 under the amended Familienlastenausgleichsgesetz, if general requirements are met and no basic care benefits are received.", "sourceUrl": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/Informationen-f%C3%BCr-ukrainische-Staatsangeh%C3%B6rige"}
+    ],
+    "conditions": [
+      {"kind": "LEGAL_REQUIREMENT", "text": "Family members are covered if they lived with you in Ukraine before 24 February 2022: spouse or registered partner, unmarried minor children, and other close dependent relatives (rules for third-country nationals with protection in Ukraine).", "sourceUrl": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html"},
+      {"kind": "LEGAL_REQUIREMENT", "text": "The previous requirement of employment or AMS registration for Familienbeihilfe no longer applies from July 2026. Parents living with a child with a significant disability are exempt from the basic-care condition.", "sourceUrl": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/Informationen-f%C3%BCr-ukrainische-Staatsangeh%C3%B6rige"}
+    ],
+    "commonMistakes": [
+      "Relying on the old rule that required employment or AMS registration."
+    ],
+    "sources": [
+      {"url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/Informationen-f%C3%BCr-ukrainische-Staatsangeh%C3%B6rige", "title": "Information for Ukrainian citizens", "publisher": "oesterreich.gv.at (updated 19.10.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.bmi.gv.at/ukraine/erfassung_und_aufenthalt.html", "title": "Ukraine: Erfassung und Aufenthalt", "publisher": "Bundesministerium für Inneres (updated 29.10.2026)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedSlugs": ["ua-registration-documents", "ua-education", "ua-accommodation-assistance"]
+  },
+  {
+    "slug": "ua-support-organizations",
+    "title": "Support organisations and Ukrainian-language resources",
+    "category": "UKRAINE",
+    "summary": "Official hotlines with Ukrainian-speaking staff are run by the ÖIF and the BBU. The ÖIF also offers free German courses (A1–C1) for holders of the Ausweis für Vertriebene.",
+    "whoNeedsIt": "Displaced persons from Ukraine looking for advice, German courses or counselling.",
+    "audience": ["UKRAINE"],
+    "whenToComplete": "Any time.",
+    "steps": [
+      "For integration, German courses and recognition support: contact the ÖIF (Ukrainian-speaking hotline).",
+      "For basic care and general advice: contact the BBU hotline (Ukrainian and Russian).",
+      "To register for an ÖIF German course, bring your Ausweis für Vertriebene and Meldezettel to the ÖIF Integrationszentrum in your federal state.",
+      "For students: ÖH Ukraine info (ukraine@oeh.ac.at)."
+    ],
+    "documents": [
+      "Ausweis für Vertriebene",
+      "Meldezettel",
+      "e-card or social insurance number (for ÖIF advisory appointments; can be submitted later)"
+    ],
+    "whereToApply": "ÖIF: hotline +43 1 715 10 51-120 (Mon–Fri 8:00–18:00, Ukrainian-speaking; also WhatsApp), ukrainehilfe@integrationsfonds.at; ÖIF Integrationshotline 050 46 80, info@integration.at. BBU: +43 1 2676 870 9460 (Ukrainian and Russian), office@bbu.gv.at. ÖIF Carinthia office address not verified.",
+    "costs": "ÖIF German courses are free.",
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {"kind": "OFFICIAL_GUIDANCE", "text": "With the Ausweis für Vertriebene you can take free ÖIF German courses at A1–C1 (minimum age 15), ending in a recognised certificate from A2.", "sourceUrl": "https://www.integration.at/themen/ukraine/"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "The ÖIF info hotline has Ukrainian-speaking staff; the BBU hotline offers Ukrainian and Russian.", "sourceUrl": "https://www.bmi.gv.at/ukraine/sonstige_fragen.html"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Semi-official and NGO support listed by oesterreich.gv.at: Caritas, Diakonie, Austrian Red Cross, UNHCR, ÖH Ukraine info (ukraine@oeh.ac.at).", "sourceUrl": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/Informationen-f%C3%BCr-ukrainische-Staatsangeh%C3%B6rige"},
+      {"kind": "OFFICIAL_GUIDANCE", "text": "Women's helpline (24/7): 0800 222 555; police emergency: 133 (BBU).", "sourceUrl": "https://www.bbu.gv.at/ukraine-info-faq-deutsch"}
+    ],
+    "commonMistakes": [
+      "Using outdated hotline numbers from 2022 flyers."
+    ],
+    "sources": [
+      {"url": "https://www.bmi.gv.at/ukraine/sonstige_fragen.html", "title": "Ukraine: Sonstige Fragen", "publisher": "Bundesministerium für Inneres (updated 06.08.2026)", "accessed": "2026-11-27"},
+      {"url": "https://www.integration.at/themen/ukraine/", "title": "Ukraine: Infos für Vertriebene in Österreich", "publisher": "Österreichischer Integrationsfonds (ÖIF)", "accessed": "2026-11-27"},
+      {"url": "https://www.bbu.gv.at/ukraine-info-faq-deutsch", "title": "Ukraine neu. Info/FAQ Deutsch", "publisher": "Bundesagentur für Betreuungs- und Unterstützungsleistungen (BBU)", "accessed": "2026-11-27"},
+      {"url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/aufenthalt/Informationen-f%C3%BCr-ukrainische-Staatsangeh%C3%B6rige", "title": "Information for Ukrainian citizens", "publisher": "oesterreich.gv.at (updated 19.10.2026)", "accessed": "2026-11-27"}
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": ["ua-accommodation-assistance", "ua-education", "ua-employment"]
+  }
+]

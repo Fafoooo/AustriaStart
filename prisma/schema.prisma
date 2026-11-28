@@ -1,0 +1,375 @@
+// AustriaStart data model.
+// SQLite for local development / hackathon demo. Switch `provider` to "postgresql"
+// (e.g. Neon) for deployment — see docs/DEPLOYMENT.md.
+// List/object fields are stored as JSON strings (portable across SQLite/Postgres);
+// see src/lib/json.ts for typed helpers.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────── Identity ─────────────
+
+model User {
+  id                      String    @id @default(cuid())
+  email                   String    @unique
+  passwordHash            String
+  name                    String
+  role                    String    @default("STUDENT") // STUDENT | ADMIN
+  emailVerifiedAt         DateTime?
+  universityEmailVerified Boolean   @default(false)
+  isDemo                  Boolean   @default(false)
+  createdAt               DateTime  @default(now())
+
+  sessions      Session[]
+  tokens        EmailToken[]
+  profile       StudentProfile?
+  connection    UniversityConnection?
+  courses       Course[]
+  transcripts   TranscriptUpload[]
+  tasks         ChecklistTask[]
+  conversations Conversation[]
+  auditLogs     AuditLog[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model EmailToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  purpose   String    @default("VERIFY_EMAIL")
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Development outbox: used when no email provider is configured.
+model DevEmail {
+  id        String   @id @default(cuid())
+  to        String
+  subject   String
+  body      String
+  createdAt DateTime @default(now())
+}
+
+// ───────────── University & student ─────────────
+
+model University {
+  id                String    @id @default(cuid())
+  slug              String    @unique
+  name              String
+  shortName         String
+  city              String
+  region            String
+  website           String?
+  studentEmailDomains String  // JSON string[]
+  portalName        String?
+  portalUrl         String?
+  integrationStatus String    @default("NOT_AVAILABLE") // VERIFIED | UNVERIFIED | NOT_AVAILABLE
+  integrationNotes  String?
+  sources           String    @default("[]") // JSON Source[]
+  programs          Program[]
+  profiles          StudentProfile[]
+}
+
+model Program {
+  id           String   @id @default(cuid())
+  universityId String
+  name         String
+  degree       String
+  ectsTotal    Int?
+  semesters    Int?
+  sourceUrl    String?
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  profiles     StudentProfile[]
+}
+
+model StudentProfile {
+  id                   String    @id @default(cuid())
+  userId               String    @unique
+  universityId         String?
+  programId            String?
+  citizenshipGroup     String    @default("THIRD_COUNTRY") // EU | THIRD_COUNTRY | UKRAINE
+  citizenship          String?   // free text country, optional
+  city                 String    @default("Klagenfurt")
+  currentSemester      Int?
+  studyStart           String?   // e.g. "2024W"
+  residenceStatus      String    @default("UNKNOWN") // EU_REGISTRATION | STUDENT_PERMIT | PERMIT_PENDING | TEMPORARY_PROTECTION | OTHER | UNKNOWN
+  permitExpiry         DateTime?
+  arrivedAt            DateTime?
+  hasMeldezettel       Boolean   @default(false)
+  hasHealthInsurance   Boolean   @default(false)
+  hasBankAccount       Boolean   @default(false)
+  employment           String    @default("NONE") // NONE | MARGINAL | PART_TIME | FULL_TIME | FREELANCE | REMOTE_FOREIGN
+  financialDifficulty  Boolean   @default(false)
+  consideringFreelance Boolean   @default(false)
+  onboardingCompleted  Boolean   @default(false)
+  updatedAt            DateTime  @updatedAt
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  university           University? @relation(fields: [universityId], references: [id])
+  program              Program?    @relation(fields: [programId], references: [id])
+}
+
+model UniversityConnection {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  mode        String   @default("NOT_CONNECTED") // NOT_CONNECTED | DEMO | TRANSCRIPT | MANUAL | OFFICIAL
+  connectedAt DateTime?
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Course {
+  id           String   @id @default(cuid())
+  userId       String
+  code         String?
+  title        String
+  ects         Float
+  grade        Int?     // Austrian scale 1 (best) – 5 (fail); null = pass/fail or not graded yet
+  status       String   @default("COMPLETED") // COMPLETED | IN_PROGRESS | PLANNED
+  semester     String   // e.g. "2025W", "2026S"
+  recognized   Boolean  @default(false) // credited via Anerkennung
+  source       String   @default("MANUAL") // MANUAL | TRANSCRIPT | DEMO | OFFICIAL
+  examDate     DateTime?
+  isDemo       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TranscriptUpload {
+  id         String   @id @default(cuid())
+  userId     String
+  filename   String
+  storedName String
+  size       Int
+  status     String   @default("UPLOADED") // UPLOADED | EXTRACTED | IMPORTED
+  extracted  String?  // JSON of AI-extracted rows awaiting confirmation
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ChecklistTask {
+  id           String    @id @default(cuid())
+  userId       String
+  key          String
+  title        String
+  description  String
+  priority     String    @default("MEDIUM") // HIGH | MEDIUM | LOW
+  guideSlug    String?
+  documentSlugs String   @default("[]")
+  deadlineKind String?   // LEGAL | UNIVERSITY | RECOMMENDED | PROCESSING
+  deadlineText String?
+  dueDate      DateTime?
+  sourceUrl    String?
+  status       String    @default("OPEN") // OPEN | DONE
+  notes        String?
+  completedAt  DateTime?
+  createdAt    DateTime  @default(now())
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key])
+}
+
+// ───────────── Knowledge base ─────────────
+
+model Guide {
+  id                 String    @id @default(cuid())
+  slug               String    @unique
+  title              String
+  category           String    // ADMIN | UNIVERSITY | EMPLOYMENT | EVERYDAY | UKRAINE
+  summary            String
+  whoNeedsIt         String
+  audience           String    @default("[\"ALL\"]")
+  whenToComplete     String
+  steps              String    @default("[]")
+  documents          String    @default("[]")
+  whereToApply       String?
+  costs              String?
+  processingTime     String?
+  deadlines          String    @default("[]")
+  conditions         String    @default("[]")
+  commonMistakes     String    @default("[]")
+  relatedSlugs       String    @default("[]")
+  sources            String    @default("[]")
+  verificationStatus String    @default("NEEDS_VERIFICATION")
+  lastVerifiedAt     DateTime?
+  needsReview        Boolean   @default(false)
+  isDemo             Boolean   @default(false)
+  updatedAt          DateTime  @updatedAt
+}
+
+model Document {
+  id                  String    @id @default(cuid())
+  slug                String    @unique
+  name                String
+  whatItIs            String
+  whyNeeded           String
+  whoNeedsIt          String
+  whenRequired        String
+  whereToObtain       String
+  howToComplete       String
+  howToSubmit         String
+  supportingDocuments String    @default("[]")
+  costs               String?
+  processingTime      String?
+  authority           String?
+  deadlines           String    @default("[]")
+  sources             String    @default("[]")
+  relatedGuideSlugs   String    @default("[]")
+  verificationStatus  String    @default("NEEDS_VERIFICATION")
+  lastVerifiedAt      DateTime?
+  needsReview         Boolean   @default(false)
+  isDemo              Boolean   @default(false)
+  updatedAt           DateTime  @updatedAt
+}
+
+model Benefit {
+  id                 String    @id @default(cuid())
+  slug               String    @unique
+  name               String
+  category           String    // TAX | WORK | SELF_EMPLOYMENT | FINANCIAL_SUPPORT | DISCOUNT
+  provides           String
+  whoMayQualify      String
+  conditions         String    @default("[]")
+  amounts            String?
+  howToApply         String
+  documents          String    @default("[]")
+  deadlines          String    @default("[]")
+  triggers           String    @default("{}")
+  exclusions         String    @default("[]")
+  sources            String    @default("[]")
+  verificationStatus String    @default("NEEDS_VERIFICATION")
+  lastVerifiedAt     DateTime?
+  needsReview        Boolean   @default(false)
+  isDemo             Boolean   @default(false)
+  updatedAt          DateTime  @updatedAt
+}
+
+model Place {
+  id                 String    @id @default(cuid())
+  slug               String    @unique
+  name               String
+  category           String
+  address            String?
+  phone              String?
+  email              String?
+  website            String?
+  openingHours       String?
+  services           String    @default("[]")
+  relevantFor        String    @default("[\"ALL\"]")
+  sourceUrl          String?
+  verificationStatus String    @default("NEEDS_VERIFICATION")
+  lastVerifiedAt     DateTime?
+  isDemo             Boolean   @default(false)
+}
+
+model ContentRevision {
+  id          String   @id @default(cuid())
+  contentType String   // GUIDE | DOCUMENT | BENEFIT | PLACE
+  slug        String
+  field       String
+  before      String?
+  after       String?
+  changeId    String?
+  actorId     String?
+  note        String?
+  createdAt   DateTime @default(now())
+}
+
+// ───────────── Assistant ─────────────
+
+model Conversation {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String
+  createdAt DateTime  @default(now())
+  messages  Message[]
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Message {
+  id             String   @id @default(cuid())
+  conversationId String
+  role           String   // user | assistant
+  content        String
+  sources        String   @default("[]")
+  mode           String?  // AI | RETRIEVAL_ONLY
+  flagged        Boolean  @default(false)
+  flagReason     String?
+  createdAt      DateTime @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+}
+
+// ───────────── Monitoring ─────────────
+
+model MonitoredSource {
+  id            String    @id @default(cuid())
+  name          String
+  url           String    @unique
+  organization  String
+  category      String
+  sourceType    String    @default("HTML") // HTML | RSS | SITEMAP | API
+  linkedContent String    @default("[]") // JSON [{type, slug}]
+  status        String    @default("ACTIVE") // ACTIVE | ERROR | PAUSED
+  lastCheckedAt DateTime?
+  lastSuccessAt DateTime?
+  lastError     String?
+  isDemo        Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  snapshots     SourceSnapshot[]
+  changes       DetectedChange[]
+}
+
+model SourceSnapshot {
+  id          String   @id @default(cuid())
+  sourceId    String
+  contentHash String
+  text        String
+  httpStatus  Int?
+  isDemo      Boolean  @default(false)
+  fetchedAt   DateTime @default(now())
+  source      MonitoredSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+}
+
+model DetectedChange {
+  id                 String    @id @default(cuid())
+  sourceId           String
+  previousSnapshotId String?
+  newSnapshotId      String
+  diff               String    // JSON [{type: "added"|"removed", text}]
+  significance       String    // MATERIAL | MINOR
+  analysis           String?   // JSON ChangeAnalysis
+  analysisMode       String?   // AI | HEURISTIC
+  proposedEdits      String    @default("[]") // JSON [{contentType, slug, field, newValue}]
+  status             String    @default("PENDING") // PENDING | APPROVED | REJECTED | NEEDS_VERIFICATION
+  reviewerId         String?
+  reviewNote         String?
+  reviewedAt         DateTime?
+  isDemo             Boolean   @default(false)
+  createdAt          DateTime  @default(now())
+  source             MonitoredSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  details    String?
+  createdAt  DateTime @default(now())
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+}

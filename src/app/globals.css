@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/*
+ * AustriaStart design tokens.
+ * Warm paper + ink, one restrained Austrian red accent, and semantic colours
+ * that carry fixed meaning everywhere (legal / university / recommended / estimate, verified / needs verification, DEMO DATA).
+ */
+:root {
+  --paper: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #efece5;
+  --ink: #1b1d1f;
+  --muted: #5b5f66;
+  --line: #e2ded4;
+  --accent: #a8232b;
+  --accent-soft: #f6e3e2;
+  --accent-ink: #ffffff;
+
+  --legal: #1f4e79;
+  --legal-soft: #e3ecf5;
+  --uni: #5a3d8a;
+  --uni-soft: #ece6f5;
+  --recommend: #2f5d50;
+  --recommend-soft: #e2efe9;
+  --estimate: #7a5a12;
+  --estimate-soft: #f5ecd6;
+
+  --ok: #2f6b4a;
+  --ok-soft: #e1f0e7;
+  --warn: #8a5a00;
+  --warn-soft: #fbeed3;
+  --danger: #a8232b;
+  --danger-soft: #f8e1e0;
+
+  --demo: #6b2fa0;
+  --demo-soft: #f1e6fa;
+  --focus: #1f4e79;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121416;
+    --surface: #1a1d20;
+    --surface-2: #22262a;
+    --ink: #ecebe6;
+    --muted: #a5a9af;
+    --line: #2e3237;
+    --accent: #e0636a;
+    --accent-soft: #3a2224;
+    --accent-ink: #1a0b0c;
+
+    --legal: #8db8e3;
+    --legal-soft: #1c2a38;
+    --uni: #c0a6ea;
+    --uni-soft: #2a2238;
+    --recommend: #8cc7b3;
+    --recommend-soft: #1b2c27;
+    --estimate: #e2c072;
+    --estimate-soft: #33291a;
+
+    --ok: #85c9a2;
+    --ok-soft: #1b2c22;
+    --warn: #eac06a;
+    --warn-soft: #33291a;
+    --danger: #ef8a8f;
+    --danger-soft: #3a2224;
+
+    --demo: #d1a8f5;
+    --demo-soft: #2c2036;
+    --focus: #8db8e3;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-legal: var(--legal);
+  --color-legal-soft: var(--legal-soft);
+  --color-uni: var(--uni);
+  --color-uni-soft: var(--uni-soft);
+  --color-recommend: var(--recommend);
+  --color-recommend-soft: var(--recommend-soft);
+  --color-estimate: var(--estimate);
+  --color-estimate-soft: var(--estimate-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-demo: var(--demo);
+  --color-demo-soft: var(--demo-soft);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-display-face), Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Long German compound words must wrap instead of overflowing. */
+.prose-text,
+p,
+li,
+td,
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.prose-text {
+  max-width: 70ch;
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.45s ease-out both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Form controls */
+.field {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+}
+.field:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}

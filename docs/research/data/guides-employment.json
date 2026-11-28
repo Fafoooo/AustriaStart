@@ -1,0 +1,670 @@
+[
+  {
+    "slug": "finding-student-jobs",
+    "title": "Finding a student job in Klagenfurt / Carinthia",
+    "category": "EMPLOYMENT",
+    "summary": "Where to search for jobs (AMS 'alle jobs'), and what third-country students must clarify before starting (work permit applied for by the employer).",
+    "whoNeedsIt": "Students looking for part-time, marginal or holiday jobs.",
+    "audience": [
+      "ALL"
+    ],
+    "whenToComplete": "Before accepting an offer – third-country students may only start once the work permit is issued.",
+    "steps": [
+      "Search AMS 'alle jobs' (jobs.ams.at), filter for part-time/marginal jobs in Carinthia.",
+      "Check the applicable collective agreement (kollektivvertrag.at) for minimum pay in the sector.",
+      "Third-country students: tell the employer they must apply for a Beschäftigungsbewilligung at the AMS before you start – also for marginal jobs. Up to 20 hours/week no labour-market test applies.",
+      "Mandatory internships in your curriculum need no permit, but the employer must notify the AMS in advance (lead time differs between sources: 3 weeks per oesterreich.gv.at, 2 weeks per USP).",
+      "Before starting: ask for a written contract or Dienstzettel and confirmation of social insurance registration."
+    ],
+    "documents": [
+      "CV",
+      "Residence permit (third-country)",
+      "Student enrolment confirmation"
+    ],
+    "whereToApply": "AMS alle jobs: https://jobs.ams.at/public/emps/ ; work permit: employer applies at AMS.",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [
+      {
+        "kind": "LEGAL",
+        "label": "Mandatory internship notification",
+        "detail": "Employer notifies AMS before start: 3 weeks (oesterreich.gv.at, 01.01.2026) vs 2 weeks (USP, 01.01.2025) – conflicting.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160224.html"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Third-country students need a Beschäftigungsbewilligung for any employment incl. marginal employment; the employer applies at AMS.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160224.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Up to 20 hours/week permits can be granted without labour-market test; above 20 hours only if no registered job seeker is available.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160224.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Working without permit can lead to residence-law consequences (ÖH, semi-official).",
+        "sourceUrl": "https://www.oeh.ac.at/wp-content/uploads/shop/Erwerbstaetigkeit_auslaendische_Studierende_web.pdf"
+      }
+    ],
+    "commonMistakes": [
+      "Starting work before the employer has the Beschäftigungsbewilligung",
+      "Assuming marginal jobs need no permit",
+      "Accepting pay below the collective agreement"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ams.at/arbeitsuchende/topicliste/geringfuegigkeitsgrenze",
+        "title": "Geringfügigkeitsgrenze",
+        "publisher": "Arbeitsmarktservice (AMS)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oesterreich.gv.at/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160224.html",
+        "title": "Studieren und Arbeiten für Drittstaatsangehörige",
+        "publisher": "oesterreich.gv.at (Bundeskanzleramt)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-auslaendische-beschaeftigte/berechtigungen-zur-beschaeftigung-fuer-arbeitgeber/beschaeftigungsbewilligung-schueler-studierende-studienabsolventen.html",
+        "title": "Beschäftigungsbewilligung – Schüler und Studierende",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oeh.ac.at/wp-content/uploads/shop/Erwerbstaetigkeit_auslaendische_Studierende_web.pdf",
+        "title": "Erwerbstätigkeit für ausländische Studierende (Stand 1. Februar 2026)",
+        "publisher": "Österreichische Hochschüler_innenschaft (ÖH) – semi-official",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://wien.arbeiterkammer.at/beratung/arbeitundrecht/arbeitsvertraege/So_viel_Lohn_steht_mir_zu.html",
+        "title": "So viel Lohn steht mir zu",
+        "publisher": "Arbeiterkammer Wien",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "CONFLICTING_SOURCES",
+    "relatedSlugs": [
+      "employment-contracts",
+      "social-insurance-for-employees",
+      "working-while-studying"
+    ]
+  },
+  {
+    "slug": "employment-contracts",
+    "title": "Employment contracts and the Dienstzettel",
+    "category": "EMPLOYMENT",
+    "summary": "An employment contract can be oral; if it is not written or incomplete, the employer must give a Dienstzettel with the key terms. Probation is limited to one month by law.",
+    "whoNeedsIt": "Anyone starting a job in Austria.",
+    "audience": [
+      "ALL"
+    ],
+    "whenToComplete": "At the start of employment.",
+    "steps": [
+      "Ask for a written contract; if none, the employer must issue a Dienstzettel as soon as possible after the start (not needed for employment of max. one month).",
+      "Check that it contains: names/addresses, start (and end), notice rules, workplace, job classification, tasks, base pay and other components incl. special payments, pay date, leave, normal working hours, collective agreement, pension/severance fund, probation period.",
+      "Check your pay against the collective agreement (kollektivvertrag.at); there is no statutory minimum wage.",
+      "Clarify whether it is a Dienstvertrag, freier Dienstvertrag or Werkvertrag – this changes social insurance, tax and (for third-country nationals) permit requirements."
+    ],
+    "documents": [
+      "Contract or Dienstzettel"
+    ],
+    "whereToApply": null,
+    "costs": "Written contracts and Dienstzettel are free of fees (gebührenfrei).",
+    "processingTime": null,
+    "deadlines": [
+      {
+        "kind": "LEGAL",
+        "label": "Dienstzettel",
+        "detail": "As soon as possible after the employment starts (if no complete written contract).",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/dienstvertrag-dienstzettel.html"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Dienstzettel obligation and mandatory contents per § 2 AVRAG.",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/dienstvertrag-dienstzettel.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Probation period is limited by law to one month; during probation either side can end employment at any time without reason.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/jobsuche/Seite.171420.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Minimum pay comes from the applicable collective agreement; underpayment can be claimed within a certain time limit.",
+        "sourceUrl": "https://wien.arbeiterkammer.at/beratung/arbeitundrecht/arbeitsvertraege/So_viel_Lohn_steht_mir_zu.html"
+      }
+    ],
+    "commonMistakes": [
+      "Signing a 'Werkvertrag' for work that is really employment (fixed hours, employer's equipment)",
+      "Not checking the collective agreement classification",
+      "Not keeping a copy of the Dienstzettel"
+    ],
+    "sources": [
+      {
+        "url": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/dienstvertrag-dienstzettel.html",
+        "title": "Dienstvertrag und Dienstzettel",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/jobsuche/Seite.171420.html",
+        "title": "Antritt einer neuen Arbeitsstelle",
+        "publisher": "oesterreich.gv.at (Bundeskanzleramt)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://wien.arbeiterkammer.at/beratung/arbeitundrecht/arbeitsvertraege/So_viel_Lohn_steht_mir_zu.html",
+        "title": "So viel Lohn steht mir zu",
+        "publisher": "Arbeiterkammer Wien",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oeh.ac.at/wp-content/uploads/shop/Erwerbstaetigkeit_auslaendische_Studierende_web.pdf",
+        "title": "Erwerbstätigkeit für ausländische Studierende (Stand 1. Februar 2026)",
+        "publisher": "Österreichische Hochschüler_innenschaft (ÖH) – semi-official",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": [
+      "payroll-and-payslips",
+      "self-employment-basics",
+      "finding-student-jobs"
+    ]
+  },
+  {
+    "slug": "payroll-and-payslips",
+    "title": "Payroll and payslips",
+    "category": "EMPLOYMENT",
+    "summary": "Your pay is based on the collective agreement; the monthly payslip is a key document. Details of payslip contents were not verified on an official page.",
+    "whoNeedsIt": "Employees checking their monthly pay.",
+    "audience": [
+      "ALL"
+    ],
+    "whenToComplete": "Every month.",
+    "steps": [
+      "Compare gross pay with the collective agreement classification in your Dienstzettel.",
+      "Check whether special payments (holiday/Christmas pay) are due under your collective agreement or contract.",
+      "Keep payslips and the annual Lohnzettel – they are needed for the Arbeitnehmerveranlagung and residence permit renewals.",
+      "If something looks wrong, contact the Arbeiterkammer Kärnten (labour-law counselling)."
+    ],
+    "documents": [
+      "Monthly payslips",
+      "Annual Lohnzettel"
+    ],
+    "whereToApply": null,
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Special payments are regulated in the collective agreement; without one, only if agreed.",
+        "sourceUrl": "https://wien.arbeiterkammer.at/beratung/arbeitundrecht/arbeitsvertraege/So_viel_Lohn_steht_mir_zu.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Collective agreements or contracts may contain short deadlines to claim missing pay; do not wait too long (exact deadlines NEEDS_VERIFICATION).",
+        "sourceUrl": "https://wien.arbeiterkammer.at/beratung/arbeitundrecht/arbeitsvertraege/So_viel_Lohn_steht_mir_zu.html"
+      }
+    ],
+    "commonMistakes": [
+      "Not checking classification",
+      "Missing short claim deadlines in the collective agreement"
+    ],
+    "sources": [
+      {
+        "url": "https://wien.arbeiterkammer.at/beratung/arbeitundrecht/arbeitsvertraege/So_viel_Lohn_steht_mir_zu.html",
+        "title": "So viel Lohn steht mir zu",
+        "publisher": "Arbeiterkammer Wien",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/dienstvertrag-dienstzettel.html",
+        "title": "Dienstvertrag und Dienstzettel",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedSlugs": [
+      "employment-contracts",
+      "tax-returns"
+    ]
+  },
+  {
+    "slug": "social-insurance-for-employees",
+    "title": "Social insurance for employees (incl. marginal employment 2026)",
+    "category": "EMPLOYMENT",
+    "summary": "Below the Geringfügigkeitsgrenze (EUR 551.10/month in 2026, unchanged in 2027) you are only accident-insured and pay no employee contributions; you can opt into health and pension insurance for EUR 83.49/month (2026). Above it, full insurance applies.",
+    "whoNeedsIt": "Students with part-time or marginal jobs.",
+    "audience": [
+      "ALL"
+    ],
+    "whenToComplete": "When starting a job and whenever income changes.",
+    "steps": [
+      "Check whether your monthly pay (all jobs combined) is below EUR 551.10 (2026).",
+      "If marginal: you are accident-insured only. Consider the voluntary self-insurance (health + pension) for the reduced contribution of EUR 83.49/month (2026) – apply yourself at the health insurance carrier (ÖGK).",
+      "If several marginal jobs together exceed the limit, you become compulsorily insured in health and pension insurance; contributions may be billed the following year.",
+      "If a marginal job is combined with a fully insured job, the marginal income is subject to contributions too.",
+      "Freie Dienstnehmer above the limit: contributions withheld by the client and paid to ÖGK."
+    ],
+    "documents": [
+      "e-card / social insurance number",
+      "Payslips"
+    ],
+    "whereToApply": "Österreichische Gesundheitskasse (ÖGK) for self-insurance; employer registers employees.",
+    "costs": "Voluntary self-insurance for marginally employed: EUR 83.49 per month (2026, USP).",
+    "processingTime": null,
+    "deadlines": [],
+    "conditions": [
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Geringfügigkeitsgrenze 2026: EUR 551.10 per month (monthly limit only since 2017).",
+        "sourceUrl": "https://www.oesterreich.gv.at/lexicon/G/Seite.990119.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "2027: unchanged at EUR 551.10 per month.",
+        "sourceUrl": "https://www.usp.gv.at/aktuelles/newsliste/neuerungen-personalverrechnung-2027.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Marginally employed persons are accident-insured, not health- or pension-insured; no employee contributions and no wage tax on the marginal job alone.",
+        "sourceUrl": "https://www.ams.at/arbeitsuchende/topicliste/geringfuegigkeitsgrenze"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Combined income from several marginal jobs above the limit triggers compulsory health and pension insurance.",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/geringfuegig-beschaeftigte.html"
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting that several jobs are added together",
+      "Assuming marginal employment includes health insurance",
+      "Third-country students: assuming marginal jobs need no work permit"
+    ],
+    "sources": [
+      {
+        "url": "https://www.oesterreich.gv.at/lexicon/G/Seite.990119.html",
+        "title": "Lexikon: Geringfügigkeitsgrenze",
+        "publisher": "oesterreich.gv.at (Bundeskanzleramt)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.ams.at/arbeitsuchende/topicliste/geringfuegigkeitsgrenze",
+        "title": "Geringfügigkeitsgrenze",
+        "publisher": "Arbeitsmarktservice (AMS)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/geringfuegig-beschaeftigte.html",
+        "title": "Geringfügig Beschäftigte",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/dienstvertrag-freier-dienstvertrag-werkvertrag/anmerkungen-sozialversicherungspflicht.html",
+        "title": "Anmerkungen zur Sozialversicherungspflicht",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/aktuelles/newsliste/neuerungen-personalverrechnung-2027.html",
+        "title": "Neuerungen in der Personalverrechnung ab 2027",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": [
+      "tax-returns",
+      "finding-student-jobs",
+      "sv-rueckerstattung"
+    ]
+  },
+  {
+    "slug": "tax-returns",
+    "title": "Tax returns for employees (Arbeitnehmerveranlagung via FinanzOnline)",
+    "category": "EMPLOYMENT",
+    "summary": "File the L1 via FinanzOnline to get back overpaid wage tax, claim Werbungskosten and the SV-Rückerstattung. Voluntary filing up to 5 years back; mandatory filing in some cases with deadlines 30 April / 30 June.",
+    "whoNeedsIt": "Everyone who had employment income in Austria; mandatory for e.g. two simultaneous jobs or foreign employers without Austrian withholding.",
+    "audience": [
+      "ALL"
+    ],
+    "whenToComplete": "From January of the following year; voluntary up to the end of the fifth following year.",
+    "steps": [
+      "Get FinanzOnline access (e.g. via ID Austria).",
+      "Check pre-filled Lohnzettel data.",
+      "Fill in L1; add L1i for foreign income, L1k for children, L1ab for extraordinary burdens.",
+      "Enter Werbungskosten above EUR 132, Pendlerpauschale, unused telework allowance (2026 and earlier).",
+      "Submit and keep receipts for seven years.",
+      "If you don't file by end of June, an automatic assessment may happen if conditions are met – you can still file your own return within five years."
+    ],
+    "documents": [
+      "FinanzOnline access",
+      "Receipts",
+      "Foreign income documents (L17 where required)",
+      "IBAN"
+    ],
+    "whereToApply": "FinanzOnline (finanzonline.bmf.gv.at) or the tax office.",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [
+      {
+        "kind": "LEGAL",
+        "label": "Voluntary",
+        "detail": "End of the fifth year after the tax year (2025 → 31.12.2030).",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html"
+      },
+      {
+        "kind": "LEGAL",
+        "label": "Mandatory",
+        "detail": "30 April (paper) / 30 June (online) of the following year.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Mandatory assessment e.g. with other income > EUR 730, simultaneous wage incomes, or foreign employer not withholding Austrian wage tax.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Residents with employment income from a foreign employer not obliged to withhold Austrian wage tax must file (L 1i).",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/lohnsteuer-mit-auslandsbezug/einkuenfte-nichtselbststaendige-arbeit-mit-auslandsbezug.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Automatic assessment requires a credit of at least EUR 5 and only wage-tax income.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/antragslose-arbeitnehmerinnenveranlagung.html"
+      }
+    ],
+    "commonMistakes": [
+      "Confusing SV-Rückerstattung with wage-tax refund",
+      "Missing the mandatory deadline with two simultaneous jobs",
+      "Not reporting foreign employer income"
+    ],
+    "sources": [
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html",
+        "title": "Arbeitnehmerveranlagung Überblick",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/antragslose-arbeitnehmerinnenveranlagung.html",
+        "title": "Antragslose Arbeitnehmerveranlagung - einfach automatisch",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/absetzbetraege-niedrige-einkommen-negativsteuer.html",
+        "title": "Absetzbeträge bei niedrigen Einkünften (SV-Rückerstattung)",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/was-kann-ich-geltend-machen/werbungskosten/werbungskosten-ueberblick.html",
+        "title": "Werbungskosten Überblick",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/lohnsteuer-mit-auslandsbezug/einkuenfte-nichtselbststaendige-arbeit-mit-auslandsbezug.html",
+        "title": "Einkünfte aus nichtselbständiger Arbeit mit Auslandsbezug",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": [
+      "arbeitnehmerveranlagung",
+      "sv-rueckerstattung",
+      "work-related-expenses",
+      "remote-work"
+    ]
+  },
+  {
+    "slug": "remote-work",
+    "title": "Remote work and telework (incl. working for a foreign employer while living in Austria)",
+    "category": "EMPLOYMENT",
+    "summary": "Telework for an Austrian employer needs a written agreement; the tax-free telework allowance ends after 2026. Working remotely from Austria for a foreign employer raises tax and social insurance questions – generally Austrian obligations arise, but the outcome depends on treaties and the employer's country. Get individual advice.",
+    "whoNeedsIt": "Students working from home for an Austrian employer, or living in Austria and working remotely for a foreign company.",
+    "audience": [
+      "ALL"
+    ],
+    "whenToComplete": "Before starting the remote job.",
+    "steps": [
+      "Austrian employer: conclude a written telework agreement; clarify equipment and cost reimbursement.",
+      "Telework allowance: up to EUR 3/day for max. 100 days tax-free through 2026; abolished from 2027.",
+      "Foreign employer, tax: if the employer does not withhold Austrian wage tax, you must file an assessment (L 1i, possibly L 17); the double tax treaty decides which state may tax – generally the residence state for work physically done there.",
+      "Foreign employer, social insurance (EU/EEA/CH): if ≥ 25% of the work is done in the residence state, the residence state's law can apply; a framework agreement allows employer-state coverage for telework of 25% to < 50% (joint application, PD A1).",
+      "Foreign employer without Austrian establishment: per ÖGK, an employee working from an Austrian residence and not covered by a foreign system counts as employed in Austria – the EMPLOYEE is then obliged to register and pay contributions (§ 35 Abs 4 lit b, § 53 Abs 3 lit b ASVG).",
+      "Non-EU employers: depends on bilateral social security agreements – NEEDS_VERIFICATION per country.",
+      "Third-country students: clarify with AMS/residence authority whether remote employment for a foreign employer needs an Austrian work permit – NOT verified.",
+      "Get advice from ÖGK, the tax office or a tax adviser before signing."
+    ],
+    "documents": [
+      "Employment contract",
+      "Telework agreement",
+      "PD A1 (if applicable)",
+      "Foreign payslips / L 17"
+    ],
+    "whereToApply": "Tax: FinanzOnline; social insurance: ÖGK / Dachverband der Sozialversicherungsträger.",
+    "costs": null,
+    "processingTime": null,
+    "deadlines": [
+      {
+        "kind": "LEGAL",
+        "label": "Telework allowance abolition",
+        "detail": "Tax-free allowance ends after 2026.",
+        "sourceUrl": "https://www.usp.gv.at/aktuelles/newsliste/neuerungen-personalverrechnung-2027.html"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Telework requires a mutual written agreement (§ 2h AVRAG).",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/telearbeit.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Residents receiving employment income from a foreign employer not obliged to withhold Austrian wage tax must file an assessment.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/lohnsteuer-mit-auslandsbezug/einkuenfte-nichtselbststaendige-arbeit-mit-auslandsbezug.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Under EU coordination, ≥ 25% of activity in the residence state counts as a substantial part; framework agreement for 25% to < 50% telework.",
+        "sourceUrl": "https://www.sozialversicherung.at/cdscontent/?contentid=10007.889331&portal=svportal"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Employees of a foreign company without Austrian establishment working from an Austrian residence and not subject to a foreign system: the employee is obliged to register and pay contributions.",
+        "sourceUrl": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.794389&version=1740995229"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Residence state generally has the right to tax employment income; posting rules are not relevant for telework.",
+        "sourceUrl": "https://www.wko.at/steuern/homeoffice-ausland-lohnsteuer"
+      }
+    ],
+    "commonMistakes": [
+      "Assuming no Austrian tax because the employer is abroad",
+      "Not registering with social insurance when the foreign employer has no Austrian establishment",
+      "Assuming the tax office pays the telework allowance (it is paid by the employer)"
+    ],
+    "sources": [
+      {
+        "url": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/telearbeit.html",
+        "title": "Telearbeit",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/arbeitnehmerveranlagung/steuerliche-telearbeits-regelungen-telearbeitspauschale.html",
+        "title": "Steuerliche Telearbeits-Regelungen (Telearbeitspauschale)",
+        "publisher": "oesterreich.gv.at (Bundeskanzleramt)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/aktuelles/newsliste/neuerungen-personalverrechnung-2027.html",
+        "title": "Neuerungen in der Personalverrechnung ab 2027",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/lohnsteuer-mit-auslandsbezug/einkuenfte-nichtselbststaendige-arbeit-mit-auslandsbezug.html",
+        "title": "Einkünfte aus nichtselbständiger Arbeit mit Auslandsbezug",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.wko.at/steuern/homeoffice-ausland-lohnsteuer",
+        "title": "Homeoffice im Ausland – Lohnsteuer",
+        "publisher": "Wirtschaftskammer Österreich (WKO)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.sozialversicherung.at/cdscontent/?contentid=10007.889331&portal=svportal",
+        "title": "Grenzüberschreitende Telearbeit",
+        "publisher": "Dachverband der Sozialversicherungsträger",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.794389&version=1740995229",
+        "title": "Auslaufen der Krankenversicherung für Ukraine-Vertriebene per 31.05.2025 (FAQ, incl. remote work for foreign employer)",
+        "publisher": "Österreichische Gesundheitskasse (ÖGK)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION",
+    "relatedSlugs": [
+      "telearbeitspauschale",
+      "tax-returns",
+      "social-insurance-for-employees"
+    ]
+  },
+  {
+    "slug": "self-employment-basics",
+    "title": "Self-employment basics (Gewerbe, neue Selbständige, SVS, invoices)",
+    "category": "EMPLOYMENT",
+    "summary": "Self-employed work needs either a trade licence (Gewerbe) or falls under 'neue Selbständige'. Register with SVS when relevant, get a tax number, follow invoice and VAT small-business rules. Third-country students must clarify residence-law compatibility first.",
+    "whoNeedsIt": "Students considering freelance work or a Werkvertrag.",
+    "audience": [
+      "ALL"
+    ],
+    "whenToComplete": "Before starting the activity; SVS report within one month.",
+    "steps": [
+      "Check whether it is really a Werkvertrag (paid for a result, own equipment, several clients) and not disguised employment.",
+      "Third-country students: clarify with the residence authority/AMS and the ÖH whether self-employment is compatible with your permit.",
+      "Determine whether you need a trade licence (ask WKO Gründerservice); register via GISA/USP or at the Magistrat Klagenfurt – free of charge.",
+      "Neue Selbständige: report to SVS within one month; compulsory insurance above EUR 6,613.20 per year (2026).",
+      "Apply for a tax number at the tax office.",
+      "Invoicing: Kleinunternehmer (turnover ≤ EUR 55,000) charge no VAT; invoices up to EUR 400 gross may be simplified.",
+      "File the income tax return E1 by 30 April (paper) / 30 June (online)."
+    ],
+    "documents": [
+      "Passport / residence title",
+      "Meldezettel",
+      "Werkvertrag",
+      "Invoices",
+      "ID Austria"
+    ],
+    "whereToApply": "Gewerbebehörde (Magistrat Klagenfurt / Bezirkshauptmannschaft) or GISA online; SVS; tax office via FinanzOnline/USP.",
+    "costs": "Gewerbeanmeldung free (BMWET).",
+    "processingTime": null,
+    "deadlines": [
+      {
+        "kind": "LEGAL",
+        "label": "SVS report",
+        "detail": "Within one month after starting (neue Selbständige).",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/neue-selbststaendige.html"
+      },
+      {
+        "kind": "LEGAL",
+        "label": "E1 return",
+        "detail": "30 April / 30 June of the following year.",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/neue-selbststaendige.html"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "SVS insurance limit for neue Selbständige 2026: EUR 6,613.20/year; late reporting surcharge 9.3%.",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/neue-selbststaendige.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Kleinunternehmergrenze EUR 55,000 since 2025.",
+        "sourceUrl": "https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/weitere-steuertatbestaende-und-befreiungen/kleinunternehmen.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Gewerbe registration free; third-country nationals only under certain conditions.",
+        "sourceUrl": "https://www.bmwet.gv.at/Themen/Unternehmen/Gewerbe/Gewerbeanmeldung.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Misclassified Werkvertrag may be treated as freier Dienstvertrag, which needs a work permit for third-country nationals (ÖH, semi-official).",
+        "sourceUrl": "https://www.oeh.ac.at/wp-content/uploads/shop/Erwerbstaetigkeit_auslaendische_Studierende_web.pdf"
+      }
+    ],
+    "commonMistakes": [
+      "Not reporting to SVS within a month",
+      "Showing VAT on invoices as Kleinunternehmer",
+      "Using a Werkvertrag for fixed-hours work"
+    ],
+    "sources": [
+      {
+        "url": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/neue-selbststaendige.html",
+        "title": "Neue Selbständige",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/weitere-steuertatbestaende-und-befreiungen/kleinunternehmen.html",
+        "title": "Kleinunternehmen (Regelung seit 1. Jänner 2025)",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/rechnung.html",
+        "title": "Rechnung",
+        "publisher": "Unternehmensserviceportal (USP) / BMF",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.bmwet.gv.at/Themen/Unternehmen/Gewerbe/Gewerbeanmeldung.html",
+        "title": "Gewerbeanmeldung",
+        "publisher": "Bundesministerium für Wirtschaft, Energie und Tourismus (BMWET)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oeh.ac.at/wp-content/uploads/shop/Erwerbstaetigkeit_auslaendische_Studierende_web.pdf",
+        "title": "Erwerbstätigkeit für ausländische Studierende (Stand 1. Februar 2026)",
+        "publisher": "Österreichische Hochschüler_innenschaft (ÖH) – semi-official",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.ams.at/arbeitsuchende/aus-und-weiterbildung/so-foerdern-wir-ihre-aus--und-weiterbildung-/unternehmensgruendungs-programm",
+        "title": "Unternehmensgründungsprogramm",
+        "publisher": "Arbeitsmarktservice (AMS)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "relatedSlugs": [
+      "self-employment-registration",
+      "ams-unternehmensgruendungsprogramm",
+      "tax-returns"
+    ]
+  }
+]

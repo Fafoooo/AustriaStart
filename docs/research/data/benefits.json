@@ -1,0 +1,1011 @@
+[
+  {
+    "slug": "arbeitnehmerveranlagung",
+    "name": "Employee tax assessment / wage tax refund (Arbeitnehmerveranlagung)",
+    "category": "TAX",
+    "provides": "An after-the-fact assessment of the year's wage tax by the tax office (Finanzamt). It can lead to a refund of wage tax that was withheld, e.g. when income varied during the year, after a job change, or when deductible expenses are claimed. It is also the procedure through which SV-Rückerstattung (negative tax) and Werbungskosten are taken into account. The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "People in Austria who had income from employment (wage-tax income) in a calendar year. Voluntary filing needs no special reason. In some situations filing is mandatory (Pflichtveranlagung), e.g. two or more wage incomes at the same time in one year.",
+    "conditions": [
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Voluntary assessment (Antragsveranlagung): filing the L1 form counts as the application; it can be filed until the end of the fifth year after the assessment year (e.g. year 2025 until 31 December 2030).",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Automatic assessment (antragslose ANV): if no return for the previous year was filed by end of June of the following year, the tax office may assess automatically when the file suggests only wage-tax income, the result is a credit of at least EUR 5, and no further deductions are expected. You can waive it or replace it by filing your own return within the five-year window.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/antragslose-arbeitnehmerinnenveranlagung.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Mandatory assessment (Pflichtveranlagung) applies e.g. when other income exceeds EUR 730, when two or more wage incomes were received at the same time, or when total annual income exceeds EUR 14,769 (threshold for 2026; EUR 14,517 for 2025) and other listed conditions apply. Deadline for mandatory cases: 30 April of the following year, or 30 June for online filing.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "If you live in Austria and receive employment income from a foreign employer that is not obliged to withhold Austrian wage tax, an assessment must be carried out (report via form L 1i).",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/lohnsteuer-mit-auslandsbezug/einkuenfte-nichtselbststaendige-arbeit-mit-auslandsbezug.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "A credit can be offset against tax arrears; no payout happens without a known bank account.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/antragslose-arbeitnehmerinnenveranlagung.html"
+      },
+      {
+        "kind": "RECOMMENDATION",
+        "text": "Check every year whether filing makes sense even with a small part-time job; refunds are not guaranteed and depend on the individual case.",
+        "sourceUrl": null
+      }
+    ],
+    "amounts": null,
+    "howToApply": "File the Lohnsteuererklärung (form L1, plus L1i for foreign income, L1k for child-related items, L1ab for extraordinary burdens where relevant) electronically via FinanzOnline (finanzonline.bmf.gv.at; access e.g. with ID Austria), or on paper by post / in person at the tax office. When filing electronically, receipts are not attached but must be kept.",
+    "documents": [
+      "Lohnzettel data (transmitted by the employer to the tax office)",
+      "Receipts for deductible expenses (keep, do not attach when filing online)",
+      "Bank account details (IBAN) for the refund",
+      "FinanzOnline access (e.g. ID Austria)"
+    ],
+    "deadlines": [
+      {
+        "kind": "LEGAL",
+        "label": "Voluntary assessment",
+        "detail": "Until the end of the fifth year after the assessment year (e.g. tax year 2025: until 31.12.2030).",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html"
+      },
+      {
+        "kind": "LEGAL",
+        "label": "Mandatory assessment",
+        "detail": "30 April of the following year (paper) or 30 June (online).",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html"
+      },
+      {
+        "kind": "PROCESSING",
+        "label": "Automatic assessment trigger",
+        "detail": "If no return for the previous year is filed by end of June of the following year, an automatic assessment may follow (if the conditions are met).",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/antragslose-arbeitnehmerinnenveranlagung.html"
+      }
+    ],
+    "triggers": {
+      "employment": [
+        "PART_TIME",
+        "MARGINAL",
+        "FULL_TIME",
+        "REMOTE_FOREIGN"
+      ]
+    },
+    "exclusions": [],
+    "sources": [
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html",
+        "title": "Arbeitnehmerveranlagung Überblick",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/antragslose-arbeitnehmerinnenveranlagung.html",
+        "title": "Antragslose Arbeitnehmerveranlagung - einfach automatisch",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/lohnsteuer-mit-auslandsbezug/einkuenfte-nichtselbststaendige-arbeit-mit-auslandsbezug.html",
+        "title": "Einkünfte aus nichtselbständiger Arbeit mit Auslandsbezug",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "slug": "sv-rueckerstattung",
+    "name": "Social insurance refund / negative tax (SV-Rückerstattung, Negativsteuer)",
+    "category": "TAX",
+    "provides": "A partial refund of social insurance contributions for employees whose income is so low that their income tax is below zero. This is NOT a refund of wage tax (they paid no or little wage tax); it is a credit based on paid social insurance contributions, settled through the Arbeitnehmerveranlagung. The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "Employees with low income who are entitled to the Verkehrsabsetzbetrag and whose calculated income tax is below zero, and who actually paid social insurance contributions (e.g. part-time workers, interns). Per oesterreich.gv.at this mainly concerns part-time workers, apprentices, interns and marginally employed persons where contributions were paid.",
+    "conditions": [
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Refund is 55% of social insurance contributions, capped; applies only if income tax before the refund is below zero.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/absetzbetraege-niedrige-einkommen-negativsteuer.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Freie Dienstnehmer (freelance employees) generally have no entitlement to the negative tax.",
+        "sourceUrl": "https://www.oesterreich.gv.at/lexicon/N/Seite.991530.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "The Zuschlag zum Verkehrsabsetzbetrag (SV-Bonus) applies only for low annual income (2025: up to EUR 19,424, phasing out up to EUR 29,743) and is considered only within the assessment.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/absetzbetraege-niedrige-einkommen-negativsteuer.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Settlement is through the Arbeitnehmerveranlagung; oesterreich.gv.at notes that settlement and payout are often automatic now.",
+        "sourceUrl": "https://www.oesterreich.gv.at/lexicon/N/Seite.991530.html"
+      },
+      {
+        "kind": "RECOMMENDATION",
+        "text": "Marginally employed persons normally pay no employee social insurance contributions (see Geringfügigkeit) – then there is usually nothing to refund unless contributions were actually paid (e.g. several jobs combined above the limit).",
+        "sourceUrl": "https://www.oesterreich.gv.at/lexicon/G/Seite.990119.html"
+      }
+    ],
+    "amounts": "Up to 55% of SV contributions, max. EUR 487 (2025) / EUR 496 (2026); with Pendlerpauschale max. EUR 608 (2025) / EUR 750 (2026). SV-Bonus (Zuschlag): 2025 increases the maximum by up to EUR 790 (BMF); oesterreich.gv.at gives EUR 804 for 2026 (whether total or additional amount is not unambiguous on the page). Sources: BMF (2025 values), oesterreich.gv.at Lexikon (2026/2027 values).",
+    "howToApply": "Through the Arbeitnehmerveranlagung (form L1 via FinanzOnline), or via automatic assessment where applicable.",
+    "documents": [
+      "Lohnzettel (transmitted by employer)",
+      "FinanzOnline access",
+      "IBAN"
+    ],
+    "deadlines": [
+      {
+        "kind": "LEGAL",
+        "label": "Five-year window",
+        "detail": "Can be claimed via voluntary assessment until the end of the fifth year after the tax year.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html"
+      }
+    ],
+    "triggers": {
+      "employment": [
+        "PART_TIME",
+        "MARGINAL"
+      ]
+    },
+    "exclusions": [
+      {
+        "field": "employmentContractType",
+        "values": [
+          "FREIER_DIENSTVERTRAG"
+        ],
+        "reason": "Freie Dienstnehmer generally have no entitlement to Negativsteuer.",
+        "sourceUrl": "https://www.oesterreich.gv.at/lexicon/N/Seite.991530.html"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/absetzbetraege-niedrige-einkommen-negativsteuer.html",
+        "title": "Absetzbeträge bei niedrigen Einkünften (SV-Rückerstattung)",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oesterreich.gv.at/lexicon/N/Seite.991530.html",
+        "title": "Lexikon: Negativsteuer",
+        "publisher": "oesterreich.gv.at (Bundeskanzleramt)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html",
+        "title": "Arbeitnehmerveranlagung Überblick",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oesterreich.gv.at/lexicon/G/Seite.990119.html",
+        "title": "Lexikon: Geringfügigkeitsgrenze",
+        "publisher": "oesterreich.gv.at (Bundeskanzleramt)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "slug": "work-related-expenses",
+    "name": "Work-related expenses (Werbungskosten)",
+    "category": "TAX",
+    "provides": "Deduction of professionally motivated costs connected with employment, reducing taxable income in the Arbeitnehmerveranlagung. The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "Employees with wage-tax income whose work-related costs exceed the automatic Werbungskostenpauschale.",
+    "conditions": [
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Every active employee automatically gets a Werbungskostenpauschale of EUR 132 per year (already built into the wage-tax tables). Listed costs such as work equipment, training, computer, internet, phone, language courses only reduce tax if in total they exceed EUR 132 per year.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/was-kann-ich-geltend-machen/werbungskosten/werbungskosten-ueberblick.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Typical items listed by the BMF: work clothing, tools and equipment, home office room, training/further education/retraining (Aus- und Fortbildung, Umschulung), specialist literature, travel costs, computer, internet, phone, language courses, double household.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/was-kann-ich-geltend-machen/werbungskosten/werbungskosten-ueberblick.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "The Pendlerpauschale can be claimed via the employer (form L 34) or later in the assessment.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/was-kann-ich-geltend-machen/werbungskosten/werbungskosten-ueberblick.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Ergonomic furniture for a home workplace up to EUR 300 can be claimed if there were at least 26 telework days in the year (per oesterreich.gv.at, page updated 01.01.2026). USP states the 26-day requirement no longer applies from 2027 together with the Telearbeitspauschale – check the 2027 rules.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/arbeitnehmerveranlagung/steuerliche-telearbeits-regelungen-telearbeitspauschale.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Keep receipts for seven years; do not attach them to an online return.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/was-kann-ich-geltend-machen/werbungskosten/werbungskosten-ueberblick.html"
+      },
+      {
+        "kind": "RECOMMENDATION",
+        "text": "Whether costs of one's own degree studies count is NOT addressed on the BMF overview page – NEEDS_VERIFICATION before telling students their tuition or study costs are deductible.",
+        "sourceUrl": null
+      }
+    ],
+    "amounts": "Automatic Werbungskostenpauschale EUR 132 per year (BMF page, accessed 2026-11-27). Ergonomic furniture up to EUR 300 (oesterreich.gv.at, page updated 01.01.2026).",
+    "howToApply": "Enter the expenses in the L1 form of the Arbeitnehmerveranlagung (FinanzOnline).",
+    "documents": [
+      "Invoices / receipts (keep 7 years)",
+      "Travel log where relevant"
+    ],
+    "deadlines": [
+      {
+        "kind": "LEGAL",
+        "label": "Five-year window",
+        "detail": "Claim via voluntary assessment until the end of the fifth year after the tax year.",
+        "sourceUrl": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html"
+      }
+    ],
+    "triggers": {
+      "employment": [
+        "PART_TIME",
+        "FULL_TIME",
+        "REMOTE_FOREIGN"
+      ]
+    },
+    "exclusions": [],
+    "sources": [
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/was-kann-ich-geltend-machen/werbungskosten/werbungskosten-ueberblick.html",
+        "title": "Werbungskosten Überblick",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/arbeitnehmerveranlagung/steuerliche-telearbeits-regelungen-telearbeitspauschale.html",
+        "title": "Steuerliche Telearbeits-Regelungen (Telearbeitspauschale)",
+        "publisher": "oesterreich.gv.at (Bundeskanzleramt)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/verfahren-arbeitnehmerinnenveranlagung/arbeitnehmerinnenveranlagung.html",
+        "title": "Arbeitnehmerveranlagung Überblick",
+        "publisher": "Bundesministerium für Finanzen (BMF)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "slug": "telearbeitspauschale",
+    "name": "Telework allowance (Telearbeitspauschale, formerly Homeoffice-Pauschale)",
+    "category": "TAX",
+    "provides": "A tax- and contribution-free allowance that an EMPLOYER may pay to employees for telework days. The tax office does not pay this allowance and does not pay salary; if the employer pays less than the tax-free maximum, the difference can be claimed as Werbungskosten in the Arbeitnehmerveranlagung (until the end of 2026). Abolished from 2027. The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "Employees with a written telework agreement with their employer whose telework days are recorded on the Lohnzettel.",
+    "conditions": [
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "A mutual written telework agreement between employer and employee is required (can be concluded electronically). Employees have no right to telework and employers cannot order it unilaterally.",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/telearbeit.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Tax-free: up to EUR 3 per telework day for at most 100 telework days, i.e. up to EUR 300 per year (rule valid through 2026). Since 2025 telework may also take place at a self-chosen location such as a co-working space.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/arbeitnehmerveranlagung/steuerliche-telearbeits-regelungen-telearbeitspauschale.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "If the employer pays less than EUR 3/day, the difference is claimed as Werbungskosten in the Arbeitnehmerveranlagung, provided the telework days are recorded on the Lohnzettel and no tax-recognised Arbeitszimmer is claimed.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/arbeitnehmerveranlagung/steuerliche-telearbeits-regelungen-telearbeitspauschale.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "From 2027 the tax- and contribution-free Telearbeitspauschale is abolished (Budgetbegleitgesetz 2027-2028, BGBl. I Nr. 62/2026); the 26-day proof and recording of telework days on the payslip also no longer apply.",
+        "sourceUrl": "https://www.usp.gv.at/aktuelles/newsliste/neuerungen-personalverrechnung-2027.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Employers must generally provide necessary work equipment; if employees use their own, they are entitled to reasonable reimbursement (labour-law rule, separate from the tax allowance).",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/telearbeit.html"
+      }
+    ],
+    "amounts": "Tax-free up to EUR 3 per telework day, max. 100 days = EUR 300 per year (applies up to and including 2026). From 2027: no tax-free allowance (USP, updated 23.10.2026).",
+    "howToApply": "Nothing to apply for at the tax office: the employer pays the allowance via payroll. Any unused difference (2026 and earlier) is considered in the Arbeitnehmerveranlagung (FinanzOnline).",
+    "documents": [
+      "Written telework agreement",
+      "Lohnzettel showing telework days / allowance"
+    ],
+    "deadlines": [
+      {
+        "kind": "LEGAL",
+        "label": "Abolition",
+        "detail": "The tax-free allowance ends with tax year 2026; from 1 January 2027 it no longer exists.",
+        "sourceUrl": "https://www.usp.gv.at/aktuelles/newsliste/neuerungen-personalverrechnung-2027.html"
+      }
+    ],
+    "triggers": {
+      "employment": [
+        "PART_TIME",
+        "FULL_TIME"
+      ]
+    },
+    "exclusions": [],
+    "sources": [
+      {
+        "url": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/arbeitnehmerveranlagung/steuerliche-telearbeits-regelungen-telearbeitspauschale.html",
+        "title": "Steuerliche Telearbeits-Regelungen (Telearbeitspauschale)",
+        "publisher": "oesterreich.gv.at (Bundeskanzleramt)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/telearbeit.html",
+        "title": "Telearbeit",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/aktuelles/newsliste/neuerungen-personalverrechnung-2027.html",
+        "title": "Neuerungen in der Personalverrechnung ab 2027",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/aktuelles/gesetzliche-neuerungen/Bundesgesetzblatt/bbg-2027-28.html",
+        "title": "Veröffentlichung im Bundesgesetzblatt: Budgetbegleitgesetz 2027-2028",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "slug": "self-employment-registration",
+    "name": "Registering self-employment (Gewerbe / neue Selbständige, SVS, tax number, invoicing)",
+    "category": "SELF_EMPLOYMENT",
+    "provides": "Overview of the registrations and obligations when working as a self-employed person: trade licence (Gewerbe) or 'neue Selbständige' without trade licence, social insurance with SVS, tax number and income tax return, VAT small-business rule and invoice requirements. The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "People planning freelance or self-employed work (e.g. on a Werkvertrag). Third-country nationals: access to a trade licence is possible 'under certain conditions' (BMWET); the ÖH notes reciprocity requirements and that misclassified contracts can create residence-law problems. Students on a student residence permit must clarify with the residence authority/AMS first.",
+    "conditions": [
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Gewerbe: a trade licence is required for commercial activity; registration with the Gewerbebehörde (Bezirkshauptmannschaft or Magistrat – in Klagenfurt the Magistrat) is free of charge and possible online via GISA/USP. Regulated trades require proof of qualification. In general the trade may be exercised from the day of registration if all requirements are met.",
+        "sourceUrl": "https://www.bmwet.gv.at/Themen/Unternehmen/Gewerbe/Gewerbeanmeldung.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Gewerbe requirements include legal capacity (e.g. age 18) and no grounds for exclusion; Austrian/EU/EEA/Swiss citizenship, third-country nationals only under certain conditions.",
+        "sourceUrl": "https://www.bmwet.gv.at/Themen/Unternehmen/Gewerbe/Gewerbeanmeldung.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Neue Selbständige (income from self-employment without a trade licence, e.g. on a Werkvertrag): compulsory SVS insurance when annual income exceeds EUR 6,613.20 (2026). The activity must be reported to SVS within one month of starting; late reporting with retroactive insurance carries a 9.3% surcharge.",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/neue-selbststaendige.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "At first start of self-employment, apply for a tax number (Steuernummer) at the tax office; income tax return E1 by 30 April (paper) / 30 June (FinanzOnline) of the following year.",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/neue-selbststaendige.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "VAT Kleinunternehmerregelung since 2025: turnover limit EUR 55,000 in the current and previous year; up to 10% excess is tolerated for the rest of that year. Small businesses charge no VAT and cannot deduct input VAT; if an invoice shows VAT anyway, it is owed. Opting in to VAT via form U12 binds for five years.",
+        "sourceUrl": "https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/weitere-steuertatbestaende-und-befreiungen/kleinunternehmen.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Invoices up to EUR 400 gross (Kleinbetragsrechnung): recipient name/address, running number and UID may be omitted; gross amount and tax rate suffice. Above EUR 10,000 the recipient's UID must be stated in B2B cases.",
+        "sourceUrl": "https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/rechnung.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Third-country students: dependent employment requires a Beschäftigungsbewilligung; misclassifying dependent work as a Werkvertrag may lead to it being treated as a freier Dienstvertrag, which also needs a permit, with possible residence-law consequences.",
+        "sourceUrl": "https://www.oeh.ac.at/wp-content/uploads/shop/Erwerbstaetigkeit_auslaendische_Studierende_web.pdf"
+      },
+      {
+        "kind": "RECOMMENDATION",
+        "text": "Get advice from the WKO Gründerservice Kärnten, the ÖH or a tax adviser before signing a Werkvertrag; whether an activity needs a trade licence is decided case by case.",
+        "sourceUrl": "https://www.oeh.ac.at/wp-content/uploads/shop/Erwerbstaetigkeit_auslaendische_Studierende_web.pdf"
+      }
+    ],
+    "amounts": "SVS Versicherungsgrenze for neue Selbständige: EUR 6,613.20 per year (2026). Kleinunternehmergrenze: EUR 55,000 (since 2025). Kleinbetragsrechnung limit: EUR 400 gross (USP, updated 01.01.2026). Gewerbeanmeldung: free.",
+    "howToApply": "1) Gewerbe: register online via GISA/USP (ID Austria or EU Login) or at the Bezirkshauptmannschaft/Magistrat. Neue Selbständige: report to SVS within one month. 2) Apply for a tax number at the tax office (FinanzOnline/USP). 3) Issue compliant invoices and file the annual E1 return.",
+    "documents": [
+      "Passport / residence title",
+      "Meldezettel",
+      "Proof of qualification (regulated trades)",
+      "Contracts (Werkvertrag) and invoices",
+      "ID Austria for online procedures"
+    ],
+    "deadlines": [
+      {
+        "kind": "LEGAL",
+        "label": "SVS report (neue Selbständige)",
+        "detail": "Within one month of starting the activity.",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/neue-selbststaendige.html"
+      },
+      {
+        "kind": "LEGAL",
+        "label": "Income tax return E1",
+        "detail": "30 April (paper) / 30 June (online) of the following year.",
+        "sourceUrl": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/neue-selbststaendige.html"
+      }
+    ],
+    "triggers": {
+      "employment": [
+        "FREELANCE"
+      ],
+      "consideringFreelance": true
+    },
+    "exclusions": [],
+    "sources": [
+      {
+        "url": "https://www.bmwet.gv.at/Themen/Unternehmen/Gewerbe/Gewerbeanmeldung.html",
+        "title": "Gewerbeanmeldung",
+        "publisher": "Bundesministerium für Wirtschaft, Energie und Tourismus (BMWET)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/einstellung-mitarbeiter-und-arten-der-beschaeftigung/weitere-informationen-einstellen-von-personal/neue-selbststaendige.html",
+        "title": "Neue Selbständige",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/weitere-steuertatbestaende-und-befreiungen/kleinunternehmen.html",
+        "title": "Kleinunternehmen (Regelung seit 1. Jänner 2025)",
+        "publisher": "Unternehmensserviceportal (USP)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/rechnung.html",
+        "title": "Rechnung",
+        "publisher": "Unternehmensserviceportal (USP) / BMF",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oeh.ac.at/wp-content/uploads/shop/Erwerbstaetigkeit_auslaendische_Studierende_web.pdf",
+        "title": "Erwerbstätigkeit für ausländische Studierende (Stand 1. Februar 2026)",
+        "publisher": "Österreichische Hochschüler_innenschaft (ÖH) – semi-official",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "slug": "ams-unternehmensgruendungsprogramm",
+    "name": "AMS business start-up programme (Unternehmensgründungsprogramm, UGP)",
+    "category": "SELF_EMPLOYMENT",
+    "provides": "AMS support for unemployed people who want to start a business: clarification of the business idea, preparation (consulting and training paid by AMS), realisation and follow-up; livelihood is secured during the programme if all requirements are met. The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "People who are unemployed at the start of the preparation phase, with a concrete business idea and the professional qualification to found the business. Relevant for students mainly after graduation/if registered unemployed with AMS. Eligibility of third-country nationals on a student permit is NOT stated on the page.",
+    "conditions": [
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "You must be unemployed at the start of the preparation phase.",
+        "sourceUrl": "https://www.ams.at/arbeitsuchende/aus-und-weiterbildung/so-foerdern-wir-ihre-aus--und-weiterbildung-/unternehmensgruendungs-programm"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "A concrete business idea and the professional qualifications are required.",
+        "sourceUrl": "https://www.ams.at/arbeitsuchende/aus-und-weiterbildung/so-foerdern-wir-ihre-aus--und-weiterbildung-/unternehmensgruendungs-programm"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Four phases: Klärung, Vorbereitung, Realisierung, Nachbetreuung; usually 6 months. Regional variations exist (e.g. not offered in Upper Austria; restrictions in Tyrol).",
+        "sourceUrl": "https://www.ams.at/arbeitsuchende/aus-und-weiterbildung/so-foerdern-wir-ihre-aus--und-weiterbildung-/unternehmensgruendungs-programm"
+      },
+      {
+        "kind": "RECOMMENDATION",
+        "text": "Ask AMS Kärnten directly whether you qualify; residence status and benefit entitlement are decisive.",
+        "sourceUrl": null
+      }
+    ],
+    "amounts": null,
+    "howToApply": "Contact your regional AMS office (AMS Kärnten) for a personal consultation; there is no online application form on the page.",
+    "documents": [],
+    "deadlines": [],
+    "triggers": {
+      "employment": [
+        "NONE"
+      ],
+      "consideringFreelance": true
+    },
+    "exclusions": [],
+    "sources": [
+      {
+        "url": "https://www.ams.at/arbeitsuchende/aus-und-weiterbildung/so-foerdern-wir-ihre-aus--und-weiterbildung-/unternehmensgruendungs-programm",
+        "title": "Unternehmensgründungsprogramm",
+        "publisher": "Arbeitsmarktservice (AMS)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "slug": "studienbeihilfe",
+    "name": "Study grant (Studienbeihilfe)",
+    "category": "FINANCIAL_SUPPORT",
+    "provides": "Monthly means-tested state study grant from the Studienbeihilfenbehörde, depending on own and parents'/partner's income. The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "Austrian citizens and foreigners treated as equal (gleichgestellt, § 4 StudFG). EU/EEA: with right of permanent residence (5 years continuous lawful residence), as or child of a migrant worker, or with genuine connection to Austrian society. Third-country nationals and stateless persons: only with right of permanent residence, as family members of EU citizens who are migrant workers/self-employed, or family members of Austrian citizens. Convention refugees are treated like Austrians. A student residence permit alone does not make a third-country national eligible.",
+    "conditions": [
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Nationality/equal treatment under § 4 StudFG as described (stipendium.at). The rules change often; contact the Stipendienstelle for individual cases.",
+        "sourceUrl": "https://www.stipendium.at/studienfoerderung/studienbeihilfe/"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Studies must begin before the 33rd birthday (exceptions up to the 38th birthday for self-supporting students, students with children or disabilities, Master's students who began the Bachelor's before 33).",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/steuern_und_finanzen/unterstuetzungen_beihilfen_und_foerderungen/sonstige_beihilfen_und_foerderungen/7/studienbeihilfe.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Social need (own, parents', spouse's income) and study success (proof after two semesters at the latest).",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/steuern_und_finanzen/unterstuetzungen_beihilfen_und_foerderungen/sonstige_beihilfen_und_foerderungen/7/studienbeihilfe.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Zuverdienstgrenze: own income above EUR 17,677 per calendar year (2026; EUR 17,212 for 2025) reduces the grant; prorated for partial years.",
+        "sourceUrl": "https://www.stipendium.at/stipendien/studium-beruf"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Appeal (Vorstellung) against a decision within two weeks of service.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/steuern_und_finanzen/unterstuetzungen_beihilfen_und_foerderungen/sonstige_beihilfen_und_foerderungen/7/studienbeihilfe.html"
+      }
+    ],
+    "amounts": "Calculated individually. Studienjahr 2026/27 components (stipendium.at): Grundbetrag EUR 451/month; +EUR 336 (e.g. living away from home because commuting unreasonable, orphan, married, childcare obligation – granted once); +EUR 324 from age 24; +EUR 40 more from age 27; +EUR 161 per child; disability supplements EUR 240 or EUR 630; minimum payment EUR 5/month. oesterreich.gv.at still shows 2024 figures (max EUR 1,072/month) – outdated.",
+    "howToApply": "Apply online at stipendium.at (ID Austria or EU Login) or with a signed paper form. For Carinthian institutions (incl. University of Klagenfurt): Stipendienstelle Klagenfurt, Nautilusweg 11, 9020 Klagenfurt (consultations in German only; in-person consultations currently suspended due to renovation).",
+    "documents": [
+      "Application form",
+      "Proof of study success / Sammelzeugnis",
+      "Birth certificates (first application)",
+      "Income proofs (four years if claiming self-support)",
+      "Proof of equal status for non-Austrians (e.g. Daueraufenthaltskarte, proof of family relationship, refugee decision)"
+    ],
+    "deadlines": [
+      {
+        "kind": "LEGAL",
+        "label": "Winter semester application period",
+        "detail": "20 September – 15 December. Late applications possible, but payment only from the month of application.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/steuern_und_finanzen/unterstuetzungen_beihilfen_und_foerderungen/sonstige_beihilfen_und_foerderungen/7/studienbeihilfe.html"
+      },
+      {
+        "kind": "LEGAL",
+        "label": "Summer semester application period",
+        "detail": "20 February – 15 May.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/steuern_und_finanzen/unterstuetzungen_beihilfen_und_foerderungen/sonstige_beihilfen_und_foerderungen/7/studienbeihilfe.html"
+      },
+      {
+        "kind": "LEGAL",
+        "label": "Appeal (Vorstellung)",
+        "detail": "Within two weeks of service of the decision.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/steuern_und_finanzen/unterstuetzungen_beihilfen_und_foerderungen/sonstige_beihilfen_und_foerderungen/7/studienbeihilfe.html"
+      }
+    ],
+    "triggers": {
+      "financialDifficulty": true
+    },
+    "exclusions": [],
+    "sources": [
+      {
+        "url": "https://www.stipendium.at/studienfoerderung/studienbeihilfe/",
+        "title": "Studienbeihilfe",
+        "publisher": "Studienbeihilfenbehörde (stipendium.at)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oesterreich.gv.at/themen/steuern_und_finanzen/unterstuetzungen_beihilfen_und_foerderungen/sonstige_beihilfen_und_foerderungen/7/studienbeihilfe.html",
+        "title": "Studienbeihilfe",
+        "publisher": "oesterreich.gv.at (Bundeskanzleramt)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.stipendium.at/stipendien/studium-beruf",
+        "title": "Studium und Beruf (Zuverdienstgrenze)",
+        "publisher": "Studienbeihilfenbehörde (stipendium.at)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.stipendium.at/stipendienstellen/klagenfurt",
+        "title": "Stipendienstelle Klagenfurt",
+        "publisher": "Studienbeihilfenbehörde (stipendium.at)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "slug": "scholarships",
+    "name": "Scholarship search (OeAD grants.at database)",
+    "category": "FINANCIAL_SUPPORT",
+    "provides": "grants.at is the OeAD-run online database of Austrian scholarships and research grants (English and German) where students can search for funding matching their nationality, level and field. The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "Depends on each scholarship; many are tied to nationality, study level or field. The ÖH notes that funding options for foreign students are very limited.",
+    "conditions": [
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Each scholarship has its own conditions and deadlines published in the database entry.",
+        "sourceUrl": "https://grants.at/en"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Third-country nationals are generally not covered by the Austrian study-support system; special programmes exist (semi-official ÖH brochure, Feb 2026).",
+        "sourceUrl": "https://www.oeh.ac.at/wp-content/uploads/shop/Erwerbstaetigkeit_auslaendische_Studierende_web.pdf"
+      },
+      {
+        "kind": "RECOMMENDATION",
+        "text": "Search grants.at regularly and check your university's own funding pages (AAU pages could not be accessed for this research – NEEDS_VERIFICATION).",
+        "sourceUrl": null
+      }
+    ],
+    "amounts": null,
+    "howToApply": "Search on grants.at and apply as described in each entry (some OeAD programmes are applied for directly via grants.at).",
+    "documents": [],
+    "deadlines": [],
+    "triggers": {
+      "financialDifficulty": true
+    },
+    "exclusions": [],
+    "sources": [
+      {
+        "url": "https://grants.at/en",
+        "title": "grants.at – Database for scholarships and research grants",
+        "publisher": "OeAD (Agentur für Bildung und Internationalisierung)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oeh.ac.at/wp-content/uploads/shop/Erwerbstaetigkeit_auslaendische_Studierende_web.pdf",
+        "title": "Erwerbstätigkeit für ausländische Studierende (Stand 1. Februar 2026)",
+        "publisher": "Österreichische Hochschüler_innenschaft (ÖH) – semi-official",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "slug": "university-emergency-assistance",
+    "name": "University of Klagenfurt (AAU) social / emergency funds",
+    "category": "FINANCIAL_SUPPORT",
+    "provides": "NEEDS_VERIFICATION: the AAU website (aau.at) blocked automated access during this research (bot protection), so no AAU social fund, emergency aid or third-country tuition refund call could be verified. The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "NEEDS_VERIFICATION",
+    "conditions": [
+      {
+        "kind": "RECOMMENDATION",
+        "text": "Contact the AAU Studienabteilung / ÖH Klagenfurt directly to ask whether a university social fund or tuition refund scheme for third-country students currently exists and what the conditions are.",
+        "sourceUrl": null
+      }
+    ],
+    "amounts": null,
+    "howToApply": "NEEDS_VERIFICATION – ask at the AAU and ÖH Klagenfurt.",
+    "documents": [],
+    "deadlines": [],
+    "triggers": {
+      "financialDifficulty": true
+    },
+    "exclusions": [],
+    "sources": [],
+    "verificationStatus": "NEEDS_VERIFICATION"
+  },
+  {
+    "slug": "oeh-social-support",
+    "name": "ÖH social fund (ÖH-Sozialfonds, Bundesvertretung)",
+    "category": "FINANCIAL_SUPPORT",
+    "provides": "A one-time grant every 12 months for ÖH members in financial hardship, from the national ÖH (Bundesvertretung). Semi-official source (student union). The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "ÖH members enrolled at a cooperating university/FH/PH who are socially in need under the fund's guidelines. Nationality is not mentioned as a criterion.",
+    "conditions": [
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Social need under the ÖH guidelines; no Studienbeihilfe or not the full amount.",
+        "sourceUrl": "https://www.oeh.ac.at/service/foerdertoepfe/sozialfonds/"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Study success in the last study year of at least 16 ECTS or 8 SWS (recognitions do not count); first-semester students exempt.",
+        "sourceUrl": "https://www.oeh.ac.at/service/foerdertoepfe/sozialfonds/"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Must not exceed double the minimum study duration.",
+        "sourceUrl": "https://www.oeh.ac.at/service/foerdertoepfe/sozialfonds/"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "One grant every 12 months; no application deadline; processing currently about 3 months.",
+        "sourceUrl": "https://www.oeh.ac.at/service/foerdertoepfe/sozialfonds/"
+      },
+      {
+        "kind": "RECOMMENDATION",
+        "text": "Ask ÖH Klagenfurt whether a local social fund exists in addition (not verified in this research).",
+        "sourceUrl": null
+      }
+    ],
+    "amounts": null,
+    "howToApply": "Since 01.07.2026 applications are submitted via the online tool sozialfonds.oeh.ac.at (no longer by e-mail).",
+    "documents": [
+      "Student ID",
+      "Current Studienblatt",
+      "Sammelzeugnis / thesis progress confirmation",
+      "Meldezettel",
+      "Rental agreement",
+      "Bank statements of the last three months for all accounts",
+      "Studienbeihilfebescheid if applicable"
+    ],
+    "deadlines": [
+      {
+        "kind": "PROCESSING",
+        "label": "Processing time",
+        "detail": "Currently about 3 months (ÖH estimate, not statutory).",
+        "sourceUrl": "https://www.oeh.ac.at/service/foerdertoepfe/sozialfonds/"
+      }
+    ],
+    "triggers": {
+      "financialDifficulty": true
+    },
+    "exclusions": [],
+    "sources": [
+      {
+        "url": "https://www.oeh.ac.at/service/foerdertoepfe/sozialfonds/",
+        "title": "Sozialfonds",
+        "publisher": "Österreichische Hochschüler_innenschaft (ÖH) – semi-official",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oeh.ac.at/wp-content/uploads/shop/Erwerbstaetigkeit_auslaendische_Studierende_web.pdf",
+        "title": "Erwerbstätigkeit für ausländische Studierende (Stand 1. Februar 2026)",
+        "publisher": "Österreichische Hochschüler_innenschaft (ÖH) – semi-official",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "slug": "tuition-fee-rules-and-refund",
+    "name": "Tuition fee rules, exemptions and refunds (Studienbeitrag)",
+    "category": "FINANCIAL_SUPPORT",
+    "provides": "Federal rules on who pays the Studienbeitrag at public universities, exemption grounds and refunds. The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "Students at Austrian public universities (incl. University of Klagenfurt).",
+    "conditions": [
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "EU/EEA students (and certain other groups): EUR 363.36 per semester only if they exceed the planned study period by more than two semesters.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/bildung_und_ausbildung/hochschulen/universitaet/Seite.160104.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Third-country students with a student residence permit (§ 64 NAG): EUR 726.72 per semester; third-country students with another residence permit: EUR 363.36 per semester.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/bildung_und_ausbildung/hochschulen/universitaet/Seite.160104.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Exemption grounds include: mobility programmes/mandatory study abroad; partner agreements or citizenship of a least-developed country (per OECD); illness, pregnancy or childcare (child up to 7) or comparable care hindering studies > 2 months; disability ≥ 50%; Studienbeihilfe in the previous or current semester. Universities may set further grounds.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/bildung_und_ausbildung/hochschulen/universitaet/Seite.160104.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "If proof cannot be provided on time, a refund of the fee already paid can be requested; false information leads to double fees.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/bildung_und_ausbildung/hochschulen/universitaet/Seite.160104.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "The Rektorat decides; appeals go to the Bundesverwaltungsgericht.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/bildung_und_ausbildung/hochschulen/universitaet/Seite.160104.html"
+      },
+      {
+        "kind": "RECOMMENDATION",
+        "text": "AAU-specific exemption grounds, refund deadlines and any AAU refund programme for third-country students could not be verified (aau.at blocked automated access) – check with the AAU Studienabteilung.",
+        "sourceUrl": null
+      }
+    ],
+    "amounts": "EUR 363.36 per semester (EU/EEA beyond tolerance; third-country with non-student permit); EUR 726.72 per semester (third-country with student residence permit). oesterreich.gv.at, updated 14.10.2026.",
+    "howToApply": "Apply for exemption/refund to the Rektorat of your university (AAU: Studienabteilung), with proof attached.",
+    "documents": [
+      "Proof of the exemption ground (e.g. medical certificate, Studienbeihilfebescheid, proof of citizenship of a least-developed country)"
+    ],
+    "deadlines": [],
+    "triggers": {
+      "citizenship": [
+        "EU",
+        "THIRD_COUNTRY",
+        "UKRAINE"
+      ]
+    },
+    "exclusions": [],
+    "sources": [
+      {
+        "url": "https://www.oesterreich.gv.at/themen/bildung_und_ausbildung/hochschulen/universitaet/Seite.160104.html",
+        "title": "Studienbeitrag",
+        "publisher": "oesterreich.gv.at (Bundeskanzleramt)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION"
+  },
+  {
+    "slug": "student-transport-ticket-carinthia",
+    "name": "Student public transport tickets in Carinthia (Kärntner Linien) and KlimaTicket",
+    "category": "DISCOUNT",
+    "provides": "Reduced student monthly tickets and an online semester ticket from Verkehrsverbund Kärntner Linien for students under the age limit; KlimaTicket Ö Jugend for under-26s. No general student discount on KlimaTicket Ö. The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "Regular students (ordentlich inskribiert) at a university/FH/PH/conservatory located in Carinthia; age limit per tariff rules version 2026.1: under 24 at semester start. Note: the current product page is titled 'Semesterticket U 26' (published 08.09.2026) – the age limit may have been raised; conflicting sources.",
+    "conditions": [
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Tariff rules 2026.1 (valid from 1.4.2026): students who have not completed their 24th year at semester start get reduced student monthly tickets or an internet-only semester ticket for trips between any zone and the institution's location, if regularly enrolled at an institution in Carinthia.",
+        "sourceUrl": "https://webshop.kaerntner-linien.at/datei/tarifbestimmungen"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Semester tickets are valid 15 September – end of February (winter) and 15 February – 31 July (summer), non-transferable, bought online only with upload of ID and enrolment proof (PDF); valid only with photo ID.",
+        "sourceUrl": "https://webshop.kaerntner-linien.at/datei/tarifbestimmungen"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Student monthly tickets require the free Kärntner Linien student ID (Studenten-Berechtigungsausweis), issued at staffed sales points against photo ID and enrolment confirmation.",
+        "sourceUrl": "https://webshop.kaerntner-linien.at/datei/tarifbestimmungen"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "KlimaTicket Ö Jugend: for validity start at the latest one day before the 26th birthday; no student-specific category.",
+        "sourceUrl": "https://www.klimaticket.at/de/klimaticket-oe/"
+      },
+      {
+        "kind": "RECOMMENDATION",
+        "text": "Check the current 'Semesterticket U 26' page or the Kundenbüro (Bahnhofplatz 5, Klagenfurt; kundenservice@vkgmbh.at, +43 463 595050) for the current age limit and prices.",
+        "sourceUrl": "https://www.kaerntner-linien.at/tickets/semesterticket-u26/"
+      }
+    ],
+    "amounts": "Kärntner Linien semester/monthly ticket prices: NEEDS_VERIFICATION (in tariff annex/webshop, not extracted). KlimaTicket Ö as listed on klimaticket.at on 2026-11-27: Classic EUR 1,400; Jugend/Senior/Spezial EUR 1,050 (validity year of the price list not stated on the fetched page).",
+    "howToApply": "Semester ticket: online only at kaerntner-linien.at (upload ID and enrolment proof). Monthly student ticket: get the student ID at a staffed Kärntner Linien sales point. KlimaTicket Ö: klimaticket.at.",
+    "documents": [
+      "Photo ID",
+      "Current enrolment confirmation (Studienbestätigung) as PDF",
+      "Student ID card"
+    ],
+    "deadlines": [
+      {
+        "kind": "LEGAL",
+        "label": "Semester ticket validity",
+        "detail": "Winter: 15 Sept – 28/29 Feb; Summer: 15 Feb – 31 July.",
+        "sourceUrl": "https://webshop.kaerntner-linien.at/datei/tarifbestimmungen"
+      }
+    ],
+    "triggers": {},
+    "exclusions": [],
+    "sources": [
+      {
+        "url": "https://webshop.kaerntner-linien.at/datei/tarifbestimmungen",
+        "title": "Tarifbestimmungen und Beförderungsbedingungen der Kärntner Linien, Version 2026.1, gültig ab 1.4.2026",
+        "publisher": "Verkehrsverbund Kärntner Linien",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.kaerntner-linien.at/tickets/",
+        "title": "Tickets (Übersicht)",
+        "publisher": "Verkehrsverbund Kärntner Linien",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.kaerntner-linien.at/tickets/semesterticket-u26/",
+        "title": "Semesterticket U 26",
+        "publisher": "Verkehrsverbund Kärntner Linien",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.klimaticket.at/de/klimaticket-oe/",
+        "title": "KlimaTicket Ö",
+        "publisher": "One Mobility Ticketing / klimaticket.at",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.oesterreich.gv.at/themen/mobilitaet/klimaticket.html",
+        "title": "KlimaTicket",
+        "publisher": "oesterreich.gv.at (Bundeskanzleramt)",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "CONFLICTING_SOURCES"
+  },
+  {
+    "slug": "cultural-discounts",
+    "name": "Kulturpass (Hunger auf Kunst & Kultur) in Carinthia",
+    "category": "DISCOUNT",
+    "provides": "Free admission to participating cultural institutions for people who cannot afford culture. In Carinthia the Kulturpass is issued via the Kärntner Netzwerk gegen Armut und soziale Ausgrenzung and social counselling offices. The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "People with low income, e.g. recipients of minimum income support or minimum pension, unemployed people, asylum seekers, working poor. Whether students qualify in Carinthia is NOT stated (in some other federal states students are excluded unless they receive ÖH social support – not verified for Carinthia).",
+    "conditions": [
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Responsible is the federal state of your principal residence.",
+        "sourceUrl": "https://hungeraufkunstundkultur.at/english_basic_informations"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Carinthia: allocation through the Kärntner Armutsnetzwerk and social aid/counselling services; contact office@armutsnetzwerk.at.",
+        "sourceUrl": "https://hungeraufkunstundkultur.at/kaernten"
+      },
+      {
+        "kind": "RECOMMENDATION",
+        "text": "Ask the Kärntner Armutsnetzwerk whether students are eligible before relying on this.",
+        "sourceUrl": null
+      }
+    ],
+    "amounts": null,
+    "howToApply": "Via a participating social counselling office in Carinthia / Kärntner Armutsnetzwerk (office@armutsnetzwerk.at).",
+    "documents": [],
+    "deadlines": [],
+    "triggers": {
+      "financialDifficulty": true
+    },
+    "exclusions": [],
+    "sources": [
+      {
+        "url": "https://hungeraufkunstundkultur.at/kaernten",
+        "title": "Hunger auf Kunst und Kultur – Kärnten",
+        "publisher": "Aktion Hunger auf Kunst und Kultur",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://hungeraufkunstundkultur.at/english_basic_informations",
+        "title": "Basic Information in English",
+        "publisher": "Aktion Hunger auf Kunst und Kultur",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "NEEDS_VERIFICATION"
+  },
+  {
+    "slug": "familienbeihilfe",
+    "name": "Family allowance for students (Familienbeihilfe)",
+    "category": "FINANCIAL_SUPPORT",
+    "provides": "Monthly family allowance, generally paid to parents for children in education up to age 24 (in some cases 25); adult students can request direct payment with the parent's consent. Relevant to international students only in specific constellations (e.g. family living in Austria). The responsible authority makes the final decision; this is information, not legal or tax advice.",
+    "whoMayQualify": "Parents whose centre of life is in Austria, for students up to 24 who show study progress. Third-country nationals: lawful and permanent residence proven by a residence title under § 8 or § 9 NAG (for parents and child). Own entitlement of students only if parents do not predominantly support them and the student's centre of vital interests moved to Austria. Parents in another EU state usually keep entitlement in that state. Ukrainian displaced persons: entitlement possible from March 2022 until the end of the temporary residence right (currently 4 March 2028).",
+    "conditions": [
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Age limit generally 24; extension to 25 in specific cases (e.g. military/civil service, pregnancy, disability ≥ 50%, study of ≥ 10 semesters).",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/familienbeihilfe/Seite.080712.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Study progress: at least 16 ECTS (or 8 semester hours) per study year; first year alternatives via STEOP.",
+        "sourceUrl": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/familienbeihilfe/Seite.080712.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Third-country nationals: residence title under § 8 or § 9 NAG required; whether the student residence permit qualifies is NOT stated on the page – NEEDS_VERIFICATION.",
+        "sourceUrl": "https://www.bundeskanzleramt.gv.at/agenda/familie/familienbeihilfe/familienbeihilfe-fuer-drittstaatsangehoerige.html"
+      },
+      {
+        "kind": "LEGAL_REQUIREMENT",
+        "text": "Own entitlement for students only if parents do not predominantly support them and the student's centre of life has moved to Austria.",
+        "sourceUrl": "https://www.bundeskanzleramt.gv.at/agenda/familie/familienbeihilfe/familienbeihilfe-fuer-drittstaatsangehoerige.html"
+      },
+      {
+        "kind": "OFFICIAL_GUIDANCE",
+        "text": "Ukrainian displaced persons: from 1 July 2026 entitlement under the Vertriebenen-VO is tied to not receiving Grundversorgung benefits.",
+        "sourceUrl": "https://www.bundeskanzleramt.gv.at/agenda/familie/familienbeihilfe/familienbeihilfe-fuer-drittstaatsangehoerige.html"
+      }
+    ],
+    "amounts": null,
+    "howToApply": "Generally parents apply at the tax office (Finanzamt), e.g. via FinanzOnline; students who never received it must apply at the Finanzamt.",
+    "documents": [
+      "Studienblatt and Studienbestätigung",
+      "Proof of study success",
+      "Residence titles of parents and child (third-country nationals)"
+    ],
+    "deadlines": [],
+    "triggers": {
+      "citizenship": [
+        "EU",
+        "THIRD_COUNTRY",
+        "UKRAINE"
+      ]
+    },
+    "exclusions": [],
+    "sources": [
+      {
+        "url": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/familienbeihilfe/Seite.080712.html",
+        "title": "Familienbeihilfe für Studierende",
+        "publisher": "oesterreich.gv.at (Bundeskanzleramt)",
+        "accessed": "2026-11-27"
+      },
+      {
+        "url": "https://www.bundeskanzleramt.gv.at/agenda/familie/familienbeihilfe/familienbeihilfe-fuer-drittstaatsangehoerige.html",
+        "title": "Familienbeihilfe für Drittstaatsangehörige",
+        "publisher": "Bundeskanzleramt",
+        "accessed": "2026-11-27"
+      }
+    ],
+    "verificationStatus": "VERIFIED"
+  }
+]

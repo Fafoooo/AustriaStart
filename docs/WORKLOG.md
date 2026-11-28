@@ -13,7 +13,13 @@ Maintained by the orchestrator. Newest entries first.
   - The admin dashboard shows the active provider. `/privacy` names the active processor (Google or Anthropic).
 - **SDK:** `@google/genai` 3.6.1 (official, googleapis/js-genai), installed by the user. Default model `gemini-3.8-flash` (stable Flash on the free tier, per Google's model and pricing pages, checked 2026-11-28).
 - **Evidence:** typecheck and lint clean; unit 30/30 (6 new: provider selection, model overrides, JSON parsing, Gemini request shape with a mocked client, refusals); build succeeded; e2e passes without any key (fallback paths).
-- **Open:** not yet tried with a real `GEMINI_API_KEY`. The free tier may use inputs to improve Google products, so the demo uses DEMO DATA only.
+- **Live check with a real key (DEMO DATA only):**
+  - `gemini-3.8-flash` answered, but took 215 s: the API reported 503 "high demand", and the SDK default is 5 retries with long delays. The JSON request then failed with 503.
+  - `gemini-3.5-flash-lite` answered text in about 1 s and JSON in about 0.6 s. The JSON was correct: "mit Erfolg teilgenommen" was mapped to grade null.
+  - Fix: 30 s timeout, 2 attempts, then automatic fallback to `gemini-3.5-flash-lite` on 503/429/5xx/timeouts (auth and 400 errors are not retried).
+  - In the browser, the demo student's assistant answered in under 10 s with the [S1] citation.
+  - The markdown renderer now handles `code` spans and *italic* inside **bold**, which Gemini uses.
+- **Open:** transcript extraction not yet tried through the UI with a demo PDF. The free tier may use inputs to improve Google products, so the demo uses DEMO DATA only.
 
 ## 2026-11-28: Git repository, security review and fixes
 - **Git:** repository initialised on `main`; initial commit `75e2f0a` (124 files, no secrets, `.env.example` included, `.claude/settings.local.json` ignored).

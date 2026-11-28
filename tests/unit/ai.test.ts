@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { z } from "zod";
-import { DEFAULT_MODELS, geminiJson, geminiText, modelFor, parseJsonOutput, selectProvider, type GeminiClientLike, type GeminiResponseLike } from "../../src/lib/ai-core";
+import { DEFAULT_MODELS, isTransientAiError, withModelFallback, geminiJson, geminiText, modelFor, parseJsonOutput, selectProvider, type GeminiClientLike, type GeminiResponseLike } from "../../src/lib/ai-core";
 
 test("provider selection: explicit AI_PROVIDER, then Gemini, then Anthropic, else none", () => {
   assert.equal(selectProvider({}), null);
@@ -84,4 +84,28 @@ test("geminiText maps chat roles and reports refusals", async () => {
   assert.deepEqual(calls[0].contents.map((c) => c.role), ["user", "model", "user"]);
   const refused = await geminiText(mockGemini({ text: "", candidates: [{ finishReason: "SAFETY" }] }).client, "m", { system: "s", maxTokens: 10, turns: [{ role: "user", content: "q" }] });
   assert.equal(refused.refused, true);
+});
+
+test("Gemini falls back to the lighter model only on transient errors", async () => {
+  const tried: string[] = [];
+  const out = await withModelFallback(["primary", "lite"], async (m) => {
+    tried.push(m);
+    if (m === "primary") throw Object.assign(new Error("high demand"), { status: 503 });
+    return "ok:" + m;
+  });
+  assert.equal(out, "ok:lite");
+  assert.deepEqual(tried, ["primary", "lite"]);
+  await assert.rejects(
+    withModelFallback(["primary", "lite"], async () => {
+      throw Object.assign(new Error("bad key"), { status: 401 });
+    }),
+    /bad key/,
+    "auth errors are not retried on another model",
+  );
+  assert.equal(isTransientAiError(Object.assign(new Error("x"), { name: "AbortError" })), true);
+  assert.equal(isTransientAiError(Object.assign(new Error("x"), { status: 429 })), true);
+  assert.equal(isTransientAiError(Object.assign(new Error("x"), { status: 400 })), false);
+  const deduped: string[] = [];
+  await withModelFallback(["same", "same"], async (m) => { deduped.push(m); return 1; });
+  assert.deepEqual(deduped, ["same"]);
 });

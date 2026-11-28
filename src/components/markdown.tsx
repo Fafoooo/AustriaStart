@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 
 // Minimal, safe markdown renderer for assistant answers (no raw HTML).
-// Supports ### headings, bullet/numbered lists, **bold**, *italic*, [text](https://url), > quotes and [S1] citations.
+// Supports ### headings, bullet/numbered lists, `code`, **bold**, *italic*, [text](https://url), > quotes and [S1] citations.
 
 function inline(text: string, citeHref: (id: string) => string | null, keyBase: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /(\*\*[^*]+\*\*|\*[^*]+\*|\[S\d+\]|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g;
+  const re = /(`[^`\n]+`|\*\*(?:[^*]|\*(?!\*))+\*\*|\*[^*]+\*|\[S\d+\]|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
@@ -13,7 +13,9 @@ function inline(text: string, citeHref: (id: string) => string | null, keyBase: 
     if (m.index > last) out.push(text.slice(last, m.index));
     const tok = m[0];
     const key = `${keyBase}-${i++}`;
-    if (tok.startsWith("**")) out.push(<strong key={key}>{tok.slice(2, -2)}</strong>);
+    if (tok.startsWith("`")) out.push(<code key={key} className="rounded bg-surface-2 px-1 py-0.5 text-[0.85em]">{tok.slice(1, -1)}</code>);
+    // Bold may contain *italic* (e.g. "**Proof (*Studienerfolgsnachweis*):**"); render its inside inline too.
+    else if (tok.startsWith("**")) out.push(<strong key={key}>{inline(tok.slice(2, -2), citeHref, key)}</strong>);
     else if (/^\[S\d+\]$/.test(tok)) {
       const id = tok.slice(1, -1);
       const href = citeHref(id);

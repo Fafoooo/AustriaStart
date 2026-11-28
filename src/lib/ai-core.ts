@@ -12,6 +12,32 @@ export const DEFAULT_MODELS: Record<AiProvider, string> = {
   anthropic: "claude-opus-5-5",
 };
 
+/** Lighter free-tier model tried when the primary Gemini model is overloaded or times out. */
+export const GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite";
+
+/** Errors worth retrying on another model: overload (503), rate limit (429), timeouts. */
+export function isTransientAiError(error: unknown): boolean {
+  const e = error as { status?: number; name?: string; message?: string } | null;
+  if (!e) return false;
+  if (e.status === 503 || e.status === 429 || e.status === 500 || e.status === 504) return true;
+  return e.name === "AbortError" || e.name === "TimeoutError" || /timed? ?out|aborted/i.test(e.message ?? "");
+}
+
+/** Runs `fn` with each model in turn, moving on only after transient errors. */
+export async function withModelFallback<T>(models: string[], fn: (model: string) => Promise<T>): Promise<T> {
+  const list = [...new Set(models.filter(Boolean))];
+  let lastError: unknown;
+  for (const [i, model] of list.entries()) {
+    try {
+      return await fn(model);
+    } catch (error) {
+      lastError = error;
+      if (!isTransientAiError(error) || i === list.length - 1) throw error;
+    }
+  }
+  throw lastError;
+}
+
 export const PROVIDER_LABELS: Record<AiProvider, string> = { gemini: "Google Gemini", anthropic: "Anthropic Claude" };
 export const PROVIDER_COMPANIES: Record<AiProvider, string> = { gemini: "Google", anthropic: "Anthropic" };
 
@@ -83,14 +109,14 @@ function geminiRefused(res: GeminiResponseLike): boolean {
 /** Plain-text generation with Gemini. No tools are configured. */
 export async function geminiText(
   client: GeminiClientLike,
-  model: string,
+  model: string | string[],
   opts: { system: string; turns: ChatTurn[]; maxTokens: number },
 ): Promise<TextResult> {
-  const res = await client.models.generateContent({
-    model,
+  const res = await withModelFallback(Array.isArray(model) ? model : [model], (m) => client.models.generateContent({
+    model: m,
     contents: opts.turns.map((t) => ({ role: t.role === "assistant" ? "model" : "user", parts: [{ text: t.content }] })),
     config: { systemInstruction: opts.system, maxOutputTokens: opts.maxTokens },
-  });
+  }));
   if (geminiRefused(res)) return { text: "", refused: true };
   return { text: (res.text ?? "").trim(), refused: false };
 }
@@ -98,14 +124,14 @@ export async function geminiText(
 /** Structured JSON generation with Gemini (JSON Schema from the zod schema), optional inline PDF. */
 export async function geminiJson<T>(
   client: GeminiClientLike,
-  model: string,
+  model: string | string[],
   opts: { system: string; text: string; schema: ZodType<T>; maxTokens: number; pdfBase64?: string },
 ): Promise<T | null> {
   const parts: GeminiPart[] = [];
   if (opts.pdfBase64) parts.push({ inlineData: { mimeType: "application/pdf", data: opts.pdfBase64 } });
   parts.push({ text: opts.text });
-  const res = await client.models.generateContent({
-    model,
+  const res = await withModelFallback(Array.isArray(model) ? model : [model], (m) => client.models.generateContent({
+    model: m,
     contents: [{ role: "user", parts }],
     config: {
       systemInstruction: opts.system,
@@ -113,7 +139,7 @@ export async function geminiJson<T>(
       responseMimeType: "application/json",
       responseJsonSchema: z.toJSONSchema(opts.schema, { target: "draft-2020-12", io: "output" }),
     },
-  });
+  }));
   if (geminiRefused(res)) return null;
   return parseJsonOutput(res.text, opts.schema);
 }

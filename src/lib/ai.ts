@@ -4,6 +4,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { GoogleGenAI, ApiError as GeminiApiError } from "@google/genai";
 import type { ZodType } from "zod";
 import {
+  GEMINI_FALLBACK_MODEL,
   geminiJson,
   geminiText,
   modelFor,
@@ -34,8 +35,14 @@ function anthropicClient(): Anthropic {
 }
 
 function geminiClient(): GeminiClientLike {
-  gemini ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  // Short timeout and few retries: the SDK default (5 attempts, up to 60 s apart) can keep a
+  // page waiting for minutes when the model is overloaded. We fall back to a lighter model instead.
+  gemini ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, httpOptions: { timeout: 30_000, retryOptions: { attempts: 2 } } });
   return gemini as unknown as GeminiClientLike;
+}
+
+function geminiModels(): string[] {
+  return [modelFor("gemini", process.env), GEMINI_FALLBACK_MODEL];
 }
 
 function textOf(content: { type: string }[]): string {
@@ -50,7 +57,7 @@ function textOf(content: { type: string }[]): string {
 export async function generateText(opts: { system: string; turns: ChatTurn[]; maxTokens: number }): Promise<TextResult> {
   const provider = activeProvider();
   if (!provider) throw new Error("AI is not configured");
-  if (provider === "gemini") return geminiText(geminiClient(), modelFor("gemini", process.env), opts);
+  if (provider === "gemini") return geminiText(geminiClient(), geminiModels(), opts);
   const response = await anthropicClient().beta.messages.create({
     model: modelFor("anthropic", process.env),
     max_tokens: opts.maxTokens,
@@ -68,7 +75,7 @@ export async function generateText(opts: { system: string; turns: ChatTurn[]; ma
 export async function generateJson<T>(opts: { system: string; text: string; schema: ZodType<T>; maxTokens: number; pdfBase64?: string }): Promise<T | null> {
   const provider = activeProvider();
   if (!provider) throw new Error("AI is not configured");
-  if (provider === "gemini") return geminiJson(geminiClient(), modelFor("gemini", process.env), opts);
+  if (provider === "gemini") return geminiJson(geminiClient(), geminiModels(), opts);
   const response = await anthropicClient().messages.parse({
     model: modelFor("anthropic", process.env),
     max_tokens: opts.maxTokens,

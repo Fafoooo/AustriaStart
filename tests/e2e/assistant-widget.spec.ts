@@ -69,6 +69,33 @@ test("the launcher glows and calls for attention until opened once", async ({ pa
   await expect(page.locator(".assistant-glow.is-calling")).toHaveCount(0);
 });
 
+test("falls asleep when idle and wakes up startled, then happy, with a greeting", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/guides");
+  // Dismiss the regular greeting so the wake-up bubble is the one we see later.
+  await page.clock.runFor(3_500);
+  await page.getByRole("button", { name: "Dismiss the greeting" }).click();
+  await page.mouse.move(10, 10);
+  await page.clock.runFor(61_000);
+  const btn = launcher(page);
+  await expect(btn).toHaveAttribute("data-mood", "sleepy");
+  await expect(btn.locator(".mascot-zzz span")).toHaveCount(3);
+  await expect(btn.locator(".mascot-closed")).toHaveCount(2);
+  // Moving the pointer elsewhere does not wake it up.
+  await page.mouse.move(200, 200);
+  await page.clock.runFor(1_000);
+  await expect(btn).toHaveAttribute("data-mood", "sleepy");
+
+  await btn.hover();
+  await expect(btn).toHaveAttribute("data-mood", "startled");
+  await expect(btn.locator(".mascot-zzz")).toHaveCount(0);
+  await page.clock.runFor(450);
+  await expect(btn).toHaveAttribute("data-mood", "talking");
+  await page.clock.runFor(650);
+  await expect(btn).toHaveAttribute("data-mood", "happy");
+  await expect(page.getByRole("button", { name: "How can I help?" })).toBeVisible();
+});
+
 test("the greeting bubble can be dismissed for the session", async ({ page }) => {
   await page.goto("/");
   const bubble = page.getByRole("button", { name: "How can I help?" });
@@ -130,4 +157,24 @@ test("capture assistant screenshots", async ({ page }) => {
   await page.screenshot({ path: `${dir}/assistant-welcome-360.png` });
   await panel(page).getByRole("button", { name: /Ask us anything/ }).click();
   await page.screenshot({ path: `${dir}/assistant-chat-360.png` });
+});
+
+test("capture the sleeping assistant", async ({ page }) => {
+  test.skip(!process.env.CAPTURE, "Set CAPTURE=1 to capture screenshots");
+  const dir = "docs/qa/screenshots";
+  mkdirSync(dir, { recursive: true });
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
+  await page.clock.install();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/guides");
+  await page.clock.runFor(3_500);
+  await page.getByRole("button", { name: "Dismiss the greeting" }).click();
+  await page.mouse.move(10, 10);
+  await page.clock.runFor(61_000);
+  const g = (await page.locator(".assistant-glow").boundingBox())!;
+  const clip = { x: g.x - 40, y: g.y - 50, width: g.width + 70, height: g.height + 80 };
+  await page.screenshot({ path: `${dir}/assistant-sleeping.png`, clip });
+  await launcher(page).hover();
+  await page.clock.runFor(1_200);
+  await page.screenshot({ path: `${dir}/assistant-woken-up.png`, clip: { x: g.x - 220, y: g.y - 50, width: g.width + 250, height: g.height + 80 } });
 });

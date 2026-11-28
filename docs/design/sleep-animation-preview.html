@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Тест анимации: ассистент спит</title>
+<style>
+  :root { --red: #a8232b; --visor: #1b1d1f; --z: #4f63d8; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #f6f4ef;
+    color: #1b1d1f;
+    display: grid;
+    gap: 24px;
+    padding: 32px 20px 48px;
+    justify-items: center;
+  }
+  h1 { font-size: 1.3rem; margin: 0; }
+  p.note { margin: 0; max-width: 46ch; text-align: center; color: #5b5f66; line-height: 1.5; }
+  .stages { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+  .stage {
+    width: 300px;
+    height: 300px;
+    border-radius: 24px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: #ffffff;
+    box-shadow: 0 10px 30px -18px rgba(0,0,0,.4);
+  }
+  .stage.dark { background: #121416; }
+  .stage.dark { --red: #e0636a; }
+  .stage .label { position: absolute; bottom: 12px; font-size: 12px; color: #8a8f96; }
+  .small { width: 160px; height: 160px; }
+
+  /* ── The sleeping mascot ── */
+  .sleeper { position: relative; width: 170px; height: 170px; }
+  .small .sleeper { width: 58px; height: 58px; }
+  .sleeper svg.body {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    /* Breathing: grows on the inhale, shrinks on the exhale (4.2 s per breath). */
+    animation: breathe 4.2s ease-in-out infinite;
+    transform-origin: 50% 92%;
+  }
+  @keyframes breathe {
+    0%   { transform: scale(1, 1); }
+    42%  { transform: scale(1.07, 1.09); }   /* inhale */
+    50%  { transform: scale(1.07, 1.09); }   /* short pause */
+    100% { transform: scale(1, 1); }         /* slow exhale */
+  }
+  .tile { fill: var(--red); }
+  .visor { fill: var(--visor); }
+  .lid { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
+  /* Closed eyes drift down a hair on the exhale, as if very relaxed. */
+  .lids { animation: lids 4.2s ease-in-out infinite; }
+  @keyframes lids {
+    0%, 100% { transform: translateY(0.35px); }
+    45% { transform: translateY(-0.25px); }
+  }
+
+  /* Zzz: three letters rise, grow, drift right and fade, one after another. */
+  .zzz { position: absolute; left: 66%; top: -6%; width: 60%; height: 60%; pointer-events: none; }
+  .zzz span {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    font: 800 22px/1 system-ui, sans-serif;
+    color: var(--z);
+    opacity: 0;
+    animation: z 3.6s ease-out infinite;
+  }
+  .small .zzz span { font-size: 9px; }
+  .zzz span:nth-child(2) { animation-delay: 1.2s; }
+  .zzz span:nth-child(3) { animation-delay: 2.4s; }
+  @keyframes z {
+    0%   { opacity: 0; transform: translate(0, 0) scale(0.5) rotate(-12deg); }
+    15%  { opacity: 1; }
+    70%  { opacity: 0.9; }
+    100% { opacity: 0; transform: translate(150%, -230%) scale(1.5) rotate(8deg); }
+  }
+  .stage.dark .zzz span { color: #8da2ff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sleeper svg.body, .lids, .zzz span { animation: none; }
+    .zzz span:first-child { opacity: 1; transform: translate(40%, -60%); }
+  }
+</style>
+</head>
+<body>
+  <h1>Тест: ассистент спит</h1>
+  <p class="note">Глаза закрыты (белые линии на чёрной полосе, как на скетче). Маскот дышит: на вдохе немного увеличивается, на выдохе уменьшается. Буквы Z по очереди поднимаются, растут и тают.</p>
+
+  <div class="stages">
+    <div class="stage">
+      <div class="sleeper">
+        <svg class="body" viewBox="0 0 40 40" aria-hidden="true">
+          <rect class="tile" width="40" height="40" rx="9" />
+          <rect class="visor" x="0" y="14" width="40" height="15" />
+          <g class="lids">
+            <line class="lid" x1="6.3" y1="16.6" x2="14.7" y2="16.6" />
+            <line class="lid" x1="25.3" y1="16.6" x2="33.7" y2="16.6" />
+          </g>
+        </svg>
+        <div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div>
+      </div>
+      <span class="label">светлая тема</span>
+    </div>
+
+    <div class="stage dark">
+      <div class="sleeper">
+        <svg class="body" viewBox="0 0 40 40" aria-hidden="true">
+          <rect class="tile" width="40" height="40" rx="9" />
+          <rect class="visor" x="0" y="14" width="40" height="15" />
+          <g class="lids">
+            <line class="lid" x1="6.3" y1="16.6" x2="14.7" y2="16.6" />
+            <line class="lid" x1="25.3" y1="16.6" x2="33.7" y2="16.6" />
+          </g>
+        </svg>
+        <div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div>
+      </div>
+      <span class="label">тёмная тема</span>
+    </div>
+
+    <div class="stage small">
+      <div class="sleeper">
+        <svg class="body" viewBox="0 0 40 40" aria-hidden="true">
+          <rect class="tile" width="40" height="40" rx="9" />
+          <rect class="visor" x="0" y="14" width="40" height="15" />
+          <g class="lids">
+            <line class="lid" x1="6.3" y1="16.6" x2="14.7" y2="16.6" />
+            <line class="lid" x1="25.3" y1="16.6" x2="33.7" y2="16.6" />
+          </g>
+        </svg>
+        <div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div>
+      </div>
+      <span class="label">реальный размер кнопки</span>
+    </div>
+  </div>
+</body>
+</html>

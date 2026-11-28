@@ -326,6 +326,62 @@ button.assistant-card:hover { box-shadow: 0 10px 26px -12px rgba(27, 29, 31, 0.4
   .assistant-glow.is-calling::before { opacity: 0.7; }
   .mascot-white, .mascot-visor, .mascot-eye, .assistant-launcher { transition: none; }
 }
+/* Sleep: closed eyes, breathing body, floating Zzz. Wake-up: startle jolt. */
+.mascot-wrap { position: relative; display: block; }
+.mascot-closed { fill: none; stroke: #ffffff; stroke-width: 1.5; stroke-linecap: round; }
+.mascot-sleepy { animation: mascot-breathe 4.2s ease-in-out infinite; transform-origin: 50% 92%; overflow: visible; }
+.mascot-sleepy .mascot-lids { animation: mascot-lids 4.2s ease-in-out infinite; }
+@keyframes mascot-breathe {
+  0% { transform: scale(1, 1); }
+  42% { transform: scale(1.06, 1.08); } /* inhale */
+  50% { transform: scale(1.06, 1.08); }
+  100% { transform: scale(1, 1); } /* slow exhale */
+}
+@keyframes mascot-lids {
+  0%, 100% { transform: translateY(0.35px); }
+  45% { transform: translateY(-0.25px); }
+}
+.assistant-glow .assistant-launcher svg.mascot-sleepy { animation: mascot-breathe 4.2s ease-in-out infinite; }
+.mascot-zzz { position: absolute; left: 66%; top: -26%; width: 28%; height: 34%; pointer-events: none; }
+.mascot-zzz span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font: 800 13px/1 var(--font-body), system-ui, sans-serif;
+  color: #4f63d8;
+  opacity: 0;
+  animation: mascot-z 3.6s ease-out infinite;
+}
+.mascot-zzz span:nth-child(2) { animation-delay: 1.2s; }
+.mascot-zzz span:nth-child(3) { animation-delay: 2.4s; }
+@keyframes mascot-z {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5) rotate(-12deg); }
+  15% { opacity: 1; }
+  70% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(120%, -200%) scale(1.4) rotate(8deg); }
+}
+@media (prefers-color-scheme: dark) {
+  .mascot-zzz span { color: #8da2ff; }
+}
+.assistant-startle { animation: assistant-startle 420ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes assistant-startle {
+  0% { transform: translateY(0); }
+  25% { transform: translateY(-10px) rotate(-6deg) scale(1.06); }
+  45% { transform: translateY(-4px) rotate(5deg); }
+  65% { transform: translateY(-2px) rotate(-3deg); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-sleepy,
+  .mascot-sleepy .mascot-lids,
+  .assistant-glow .assistant-launcher svg.mascot-sleepy,
+  .assistant-startle { animation: none; }
+  .mascot-zzz span { animation: none; opacity: 1; }
+  .mascot-zzz span:nth-child(1) { transform: translate(0, 0) scale(0.75); }
+  .mascot-zzz span:nth-child(2) { transform: translate(7px, -11px) scale(0.95); }
+  .mascot-zzz span:nth-child(3) { transform: translate(15px, -24px) scale(1.2); }
+}
+
 /* The question box shows focus on its pill (focus-within ring), not on the bare textarea. */
 #assistant-widget-input:focus-visible { outline: none; }
 .assistant-panel form:focus-within { box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 45%, transparent); }

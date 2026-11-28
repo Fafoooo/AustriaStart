@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
  * The assistant mascot (from the team's sketch): the logo-red rounded tile with a black visor
  * band and two white eyes on the band's upper edge. No mouth: every emotion is in the eyes.
  */
-export type Mood = "idle" | "happy" | "thinking" | "talking" | "confused" | "sleepy" | "surprised";
+export type Mood = "idle" | "happy" | "thinking" | "talking" | "confused" | "sleepy" | "surprised" | "startled";
 
 type EyeShape = { dx: number; dy: number; rx: number; ry: number; cover: number; tilt: number };
 
@@ -40,6 +40,11 @@ const EYES: Record<Mood, [EyeShape, EyeShape]> = {
     { dx: 0, dy: -0.6, rx: 3.6, ry: 4.8, cover: 0, tilt: 0 },
     { dx: 0, dy: -0.6, rx: 3.6, ry: 4.8, cover: 0, tilt: 0 },
   ],
+  // Woken up suddenly: eyes pop wide open as round, full ovals.
+  startled: [
+    { dx: 0, dy: -1, rx: 3.9, ry: 4.6, cover: 0, tilt: 0 },
+    { dx: 0, dy: -1, rx: 3.9, ry: 4.6, cover: 0, tilt: 0 },
+  ],
 };
 
 // Proportions from the sketch: band across the middle third, eyes sitting on its top edge.
@@ -67,7 +72,26 @@ function Eye({ cx, shape: raw, look, blink, id }: { cx: number; shape: EyeShape;
   );
 }
 
-export function Mascot({ mood, size = 60, followPointer = true, blinking = true }: { mood: Mood; size?: number; followPointer?: boolean; blinking?: boolean }) {
+/** Closed eye while asleep: a thin, slightly drooping white line across the visor (from the sketch). */
+function ClosedEye({ cx }: { cx: number }) {
+  const y = BAND_Y + 2.6;
+  return <path d={`M ${cx - 4.3} ${y} Q ${cx} ${y + 0.9} ${cx + 4.3} ${y}`} className="mascot-closed" />;
+}
+
+export function Mascot({
+  mood,
+  size = 60,
+  followPointer = true,
+  blinking = true,
+  zzz = false,
+}: {
+  mood: Mood;
+  size?: number;
+  followPointer?: boolean;
+  blinking?: boolean;
+  /** Show the floating "Zzz" while asleep (launcher only). */
+  zzz?: boolean;
+}) {
   const idBase = useId().replace(/:/g, "");
   const ref = useRef<SVGSVGElement>(null);
   const [look, setLook] = useState({ x: 0, y: 0 });
@@ -118,12 +142,31 @@ export function Mascot({ mood, size = 60, followPointer = true, blinking = true 
   const [left, right] = EYES[mood];
   const follow = mood === "idle" || mood === "surprised" ? look : { x: 0, y: 0 };
   const canBlink = blink && (mood === "idle" || mood === "thinking" || mood === "surprised");
+  const asleep = mood === "sleepy";
   return (
-    <svg ref={ref} width={size} height={size} viewBox="0 0 40 40" aria-hidden className={`mascot mascot-${mood}`}>
-      <rect width="40" height="40" rx="9" className="mascot-tile" />
-      <rect x="0" y={BAND_Y} width="40" height={BAND_H} className="mascot-band" />
-      <Eye cx={10.5} shape={left} look={follow} blink={canBlink} id={`${idBase}-l`} />
-      <Eye cx={29.5} shape={right} look={follow} blink={canBlink} id={`${idBase}-r`} />
-    </svg>
+    <span className="mascot-wrap" style={{ width: size, height: size }}>
+      <svg ref={ref} width={size} height={size} viewBox="0 0 40 40" aria-hidden className={`mascot mascot-${mood}`}>
+        <rect width="40" height="40" rx="9" className="mascot-tile" />
+        <rect x="0" y={BAND_Y} width="40" height={BAND_H} className="mascot-band" />
+        {asleep ? (
+          <g className="mascot-lids">
+            <ClosedEye cx={10.5} />
+            <ClosedEye cx={29.5} />
+          </g>
+        ) : (
+          <>
+            <Eye cx={10.5} shape={left} look={follow} blink={canBlink} id={`${idBase}-l`} />
+            <Eye cx={29.5} shape={right} look={follow} blink={canBlink} id={`${idBase}-r`} />
+          </>
+        )}
+      </svg>
+      {asleep && zzz && (
+        <span className="mascot-zzz" aria-hidden>
+          <span>z</span>
+          <span>z</span>
+          <span>Z</span>
+        </span>
+      )}
+    </span>
   );
 }

@@ -16,6 +16,7 @@ type View = "welcome" | "chat";
 const SUGGESTIONS = ["What should I do in my first week in Klagenfurt?", "How do I renew my residence permit?", "Can I get a tax refund from my part-time job?"];
 const BUBBLE_KEY = "as-assistant-bubble-dismissed";
 const OPENED_KEY = "as-assistant-opened";
+const SLEEP_AFTER_MS = 60_000;
 const ERRORS: Record<Exclude<WidgetAskResult, { ok: true }>["error"], string> = {
   signin: "Sign in to ask the assistant.",
   verify: "Verify your university email first.",
@@ -78,22 +79,52 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
     return () => clearTimeout(t);
   }, [flash]);
 
-  // Falls asleep after a minute without interaction; any activity wakes it up.
+  // Falls asleep after a minute without interaction. Activity elsewhere on the page only resets
+  // the countdown: once asleep, it sleeps until someone hovers, focuses or taps it (wakeUp).
   useEffect(() => {
     let idle: ReturnType<typeof setTimeout>;
-    const wake = () => {
+    const restart = () => {
       clearTimeout(idle);
-      setMood((m) => (m === "sleepy" ? "idle" : m));
-      idle = setTimeout(() => setMood((m) => (m === "idle" ? "sleepy" : m)), 60_000);
+      idle = setTimeout(() => setMood((m) => (m === "idle" ? "sleepy" : m)), SLEEP_AFTER_MS);
     };
-    wake();
+    restart();
     const events = ["pointermove", "keydown", "scroll", "touchstart"] as const;
-    events.forEach((e) => window.addEventListener(e, wake, { passive: true }));
+    events.forEach((e) => window.addEventListener(e, restart, { passive: true }));
     return () => {
       clearTimeout(idle);
-      events.forEach((e) => window.removeEventListener(e, wake));
+      events.forEach((e) => window.removeEventListener(e, restart));
     };
   }, []);
+
+  /**
+   * Wake-up sequence: startle (jolt, eyes wide) → happy squint with a bounce → "How can I help?".
+   * The bubble shows even if it was dismissed earlier: this is a greeting the visitor triggered.
+   */
+  const wakeUp = useCallback(() => {
+    if (moodTimer.current) clearTimeout(moodTimer.current);
+    setMood("startled");
+    moodTimer.current = setTimeout(() => {
+      setMood("talking");
+      moodTimer.current = setTimeout(() => {
+        setMood("happy");
+        setBubble(true);
+        moodTimer.current = setTimeout(() => setMood("idle"), 2500);
+      }, 600);
+    }, 420);
+  }, []);
+
+  const bubbleHide = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const onLauncherEnter = () => {
+    if (bubbleHide.current) clearTimeout(bubbleHide.current);
+    if (open || pending) return;
+    if (mood === "sleepy") wakeUp();
+    else flash("surprised", 800);
+  };
+  // After a wake-up greeting the bubble fades away a few seconds after the pointer leaves.
+  const onLauncherLeave = () => {
+    if (bubbleHide.current) clearTimeout(bubbleHide.current);
+    bubbleHide.current = setTimeout(() => setBubble(false), 4000);
+  };
 
   const close = useCallback(() => {
     setOpen(false);
@@ -369,7 +400,10 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
         </div>
       )}
 
-      <div className={`fixed bottom-4 right-4 z-[55] flex items-end gap-3 sm:bottom-6 sm:right-6 ${open ? "max-sm:hidden" : ""}`}>
+      <div
+        className={`fixed bottom-4 right-4 z-[55] flex items-end gap-3 sm:bottom-6 sm:right-6 ${open ? "max-sm:hidden" : ""}`}
+        onPointerLeave={onLauncherLeave}
+      >
         {bubble && !open && (
           <div className="assistant-bubble relative mb-3 rounded-2xl rounded-br-sm bg-surface px-4 py-2.5 text-sm shadow-[0_12px_30px_-12px_rgba(27,29,31,0.45)]">
             <button type="button" onClick={toggle} className="font-semibold">How can I help?</button>
@@ -378,18 +412,21 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
             </button>
           </div>
         )}
-        <span className={`assistant-glow ${calling ? "is-calling" : ""}`}>
+        <span className={`assistant-glow ${calling && face !== "sleepy" ? "is-calling" : ""}`}>
         <button
           ref={launcherRef}
           type="button"
           onClick={toggle}
-          onPointerEnter={() => !open && !pending && flash("surprised", 800)}
+          onPointerEnter={onLauncherEnter}
+          onFocus={() => mood === "sleepy" && wakeUp()}
+          onTouchStart={() => mood === "sleepy" && wakeUp()}
           aria-expanded={open}
           aria-controls="assistant-panel"
           aria-label={open ? "Close the assistant" : "Open the assistant"}
-          className={`assistant-launcher rounded-[18px] ${face === "talking" ? "assistant-bounce" : ""}`}
+          className={`assistant-launcher rounded-[18px] ${face === "talking" ? "assistant-bounce" : ""} ${face === "startled" ? "assistant-startle" : ""}`}
+          data-mood={face}
         >
-          <Mascot mood={face} size={58} />
+          <Mascot mood={face} size={58} zzz />
         </button>
         </span>
       </div>

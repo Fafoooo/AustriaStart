@@ -2,6 +2,17 @@
 
 Maintained by the orchestrator. Newest entries first.
 
+## 2026-11-28: Voice input and documents in the assistant chat (branch `chat-voice-docs`)
+- **Voice input:** a mic button in the chat (Web Speech API, hidden when unsupported) and an EN/DE/RU/UK picker. The mascot shows a "listening" state. `Permissions-Policy` allows `microphone=(self)`.
+- **Documents in chat:**
+  - A paperclip in the chat accepts a PDF, JPG or PNG, or one of 4 fictional DEMO letters (university, Magistrat, ÖGK, employment contract; PDFs also in `docs/demo-letters/`).
+  - The AI explains the document as a card: what it is, the sender, what to do, the deadline (only if stated, with the quote), next steps and a matching guide.
+  - "Add to my tasks" requires the student to confirm the title and date, and the task is marked "From your document". "Add to calendar" downloads an `.ics` file, and the file can be deleted.
+  - Follow-up questions see the explanation, because it is part of the chat history.
+  - Without an AI key, DEMO letters use prepared explanations, labelled as such.
+- **Security:** self-review in `docs/security/REVIEW-2026-11-28-chat-documents.md`. One high finding was found during implementation (exported `userId` helpers in a server-action file) and fixed before the commit.
+- **Open:** a full `security-auditor` review before launch; real letters need a paid AI tier or another provider (the free Gemini tier may use data).
+
 ## 2026-11-28: Floating assistant with an animated mascot (branch `floating-assistant`)
 - **Request (user):** replace the Assistant tab with a mini assistant on the top layer of every page. The mascot comes from the user's sketch: the logo-red tile, a black visor band and white eyes. Emotions are shown only by the eyes. Clicking it opens a chat panel. The user sent two reference images, one for the chat panel and one for the welcome screen.
 - **Built:**

@@ -32,6 +32,7 @@ model User {
   connection    UniversityConnection?
   courses       Course[]
   transcripts   TranscriptUpload[]
+  chatDocuments ChatDocument[]
   tasks         ChecklistTask[]
   conversations Conversation[]
   auditLogs     AuditLog[]
@@ -159,6 +160,22 @@ model TranscriptUpload {
   extracted  String?  // JSON of AI-extracted rows awaiting confirmation
   createdAt  DateTime @default(now())
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// A letter or document a student attached in the assistant chat (stored privately, outside public/).
+model ChatDocument {
+  id             String   @id @default(cuid())
+  userId         String
+  conversationId String?
+  filename       String   // sanitised original name, for display only
+  storedName     String   // random name on disk
+  mimeType       String   // application/pdf | image/jpeg | image/png
+  size           Int
+  status         String   @default("UPLOADED") // UPLOADED | ANALYZED | FAILED
+  analysis       String?  // JSON validated by DocumentAnalysisSchema
+  isDemo         Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model ChecklistTask {
@@ -306,7 +323,8 @@ model Message {
   role           String   // user | assistant
   content        String
   sources        String   @default("[]")
-  mode           String?  // AI | RETRIEVAL_ONLY
+  mode           String?  // AI | RETRIEVAL_ONLY | DOCUMENT
+  documentId     String?  // set on the assistant card that explains an uploaded document
   flagged        Boolean  @default(false)
   flagReason     String?
   createdAt      DateTime @default(now())

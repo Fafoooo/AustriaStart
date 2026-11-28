@@ -14,6 +14,7 @@ import { audit } from "@/lib/audit";
 import { generateJson, describeAiError } from "@/lib/ai";
 import { aiEnabled } from "@/lib/config";
 import { demoCourses } from "@/lib/demo-data";
+import { removeChatDocumentFiles } from "@/lib/chat-documents";
 
 const STORAGE_DIR = path.join(process.cwd(), "storage", "transcripts");
 /** Matches experimental.serverActions.bodySizeLimit in next.config.ts (plus multipart overhead there). */
@@ -297,6 +298,7 @@ export async function deleteAccount(formData: FormData): Promise<void> {
   if (user.isDemo) redirect("/dashboard/profile?error=Demo%20accounts%20cannot%20be%20deleted");
   const uploads = await db.transcriptUpload.findMany({ where: { userId: user.id } });
   for (const u of uploads) await unlink(path.join(STORAGE_DIR, u.storedName)).catch(() => undefined);
+  await removeChatDocumentFiles(user.id);
   // Development-outbox messages are not linked to the user row: remove them explicitly (GDPR Art. 17).
   await db.devEmail.deleteMany({ where: { to: user.email } });
   await audit(null, "ACCOUNT_DELETED", "User", null);

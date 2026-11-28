@@ -125,10 +125,11 @@ export async function geminiText(
 export async function geminiJson<T>(
   client: GeminiClientLike,
   model: string | string[],
-  opts: { system: string; text: string; schema: ZodType<T>; maxTokens: number; pdfBase64?: string },
+  opts: { system: string; text: string; schema: ZodType<T>; maxTokens: number; pdfBase64?: string; file?: { mimeType: string; base64: string } },
 ): Promise<T | null> {
   const parts: GeminiPart[] = [];
   if (opts.pdfBase64) parts.push({ inlineData: { mimeType: "application/pdf", data: opts.pdfBase64 } });
+  if (opts.file) parts.push({ inlineData: { mimeType: opts.file.mimeType, data: opts.file.base64 } });
   parts.push({ text: opts.text });
   const res = await withModelFallback(Array.isArray(model) ? model : [model], (m) => client.models.generateContent({
     model: m,

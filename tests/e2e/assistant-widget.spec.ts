@@ -232,3 +232,62 @@ test("the mic button is hidden when the browser has no speech recognition", asyn
   await expect(panel(page).getByLabel("Your question")).toBeVisible();
   await expect(panel(page).getByRole("button", { name: "Start voice input" })).toHaveCount(0);
 });
+
+test("a DEMO letter in the chat becomes an explanation card, a task and a calendar file", async ({ page, browser }) => {
+  await demoLogin(page);
+  await page.goto("/dashboard");
+  await launcher(page).click();
+  await panel(page).getByRole("button", { name: /Ask us anything/ }).click();
+  await panel(page).getByRole("button", { name: "Attach a document" }).click();
+  await expect(panel(page).getByText(/Upload DEMO documents only/)).toBeVisible();
+  await panel(page).getByRole("button", { name: "Magistrat Klagenfurt" }).click();
+
+  const card = panel(page).getByTestId("document-card");
+  await expect(card).toBeVisible({ timeout: 20_000 });
+  await expect(card).toContainText("DEMO DATA");
+  await expect(card).toContainText("4 December 2026");
+  await expect(card).toContainText("at the latest by 4 December 2026");
+  await expect(card.getByRole("link", { name: "Read the guide for this" })).toHaveAttribute("href", "/guides/residence-permit-renewal");
+
+  const download = page.waitForEvent("download");
+  await card.getByRole("button", { name: "Add to calendar" }).click();
+  expect((await download).suggestedFilename()).toBe("deadline-2026-12-04.ics");
+
+  await card.getByRole("button", { name: "Add to my tasks" }).click();
+  await card.getByLabel("Task").fill("Send study success and insurance proof to Magistrat");
+  await card.getByRole("button", { name: "Save task" }).click();
+  await expect(card.getByText("Added to your tasks.")).toBeVisible();
+
+  await page.goto("/dashboard/checklist");
+  await expect(page.getByRole("heading", { name: "Send study success and insurance proof to Magistrat" })).toBeVisible();
+  await expect(page.getByText("From your document (check the original)").first()).toBeVisible();
+
+  // Another student sees neither the document nor the task (ownership).
+  const other = await browser.newContext();
+  const p2 = await other.newPage();
+  await p2.goto("/login?demo=1");
+  await p2.getByRole("button", { name: "Enter as demo Ukrainian student" }).click();
+  await p2.waitForURL((u) => !u.pathname.startsWith("/login"));
+  const exported = await (await p2.request.get("/api/me/export")).text();
+  expect(exported).not.toContain("DEMO-magistrat-residence-permit.pdf");
+  await p2.goto("/dashboard/checklist");
+  await expect(p2.getByText("Send study success and insurance proof to Magistrat")).toHaveCount(0);
+  await other.close();
+
+  // The owner's export lists the document (metadata, no file).
+  const mine = await (await page.request.get("/api/me/export")).text();
+  expect(mine).toContain("DEMO-magistrat-residence-permit.pdf");
+});
+
+test("attach panel and document card fit at 360px", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await demoLogin(page);
+  await page.goto("/dashboard");
+  await launcher(page).click();
+  await panel(page).getByRole("button", { name: /Ask us anything/ }).click();
+  await panel(page).getByRole("button", { name: "Attach a document" }).click();
+  await panel(page).getByRole("button", { name: "Work contract" }).click();
+  await expect(panel(page).getByTestId("document-card")).toBeVisible({ timeout: 20_000 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  await expect(panel(page).getByTestId("document-card")).toContainText("No explicit deadline");
+});

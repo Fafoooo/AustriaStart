@@ -18,6 +18,8 @@ export async function GET() {
       courses: true,
       tasks: true,
       transcripts: { select: { filename: true, size: true, status: true, createdAt: true } },
+      // Metadata and the explanation only; the files themselves stay private.
+      chatDocuments: { select: { filename: true, mimeType: true, size: true, status: true, analysis: true, isDemo: true, createdAt: true } },
       conversations: { include: { messages: { select: { role: true, content: true, createdAt: true } } } },
     },
   });

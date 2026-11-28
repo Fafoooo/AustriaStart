@@ -3,14 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { ArrowLeft, ExternalLink, History, MessageCircle, Mic, MoreHorizontal, RotateCcw, SendHorizontal, Square, X } from "lucide-react";
+import { ArrowLeft, ExternalLink, History, MessageCircle, Mic, MoreHorizontal, Paperclip, RotateCcw, SendHorizontal, Square, Upload, X } from "lucide-react";
+import { attachDocument } from "@/app/actions/documents";
+import { DEMO_LETTERS } from "@/lib/demo-letters";
+import { DocumentCard, type ChatDoc } from "./document-card";
 import { SPEECH_LANGS, useSpeechInput, type SpeechLang } from "./use-speech-input";
 import { askWidget, type WidgetAskResult } from "@/app/actions/assistant";
 import type { CitedSource } from "@/lib/assistant";
 import { Markdown } from "./markdown";
 import { Mascot, type Mood } from "./assistant-mascot";
 
-type Msg = { id: string; role: "user" | "assistant"; content: string; sources?: CitedSource[]; mode?: string };
+type Msg = { id: string; role: "user" | "assistant"; content: string; sources?: CitedSource[]; mode?: string; doc?: ChatDoc };
 type Access = "ok" | "signin" | "verify";
 type View = "welcome" | "chat";
 
@@ -44,6 +47,8 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
   const [messages, setMessages] = useState<Msg[]>([]);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
+  const [attachOpen, setAttachOpen] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
   // Voice input: the recognised text goes into the box; the user reviews it and presses send.
   const voice = useSpeechInput(useCallback((text: string) => setDraft(text.slice(0, 2000)), []));
   const [error, setError] = useState<string | null>(null);
@@ -198,6 +203,38 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
     });
   };
 
+  // ── Attach a document: upload (or a DEMO letter) → explanation card in the chat ──
+  const attach = (input: { file?: File; demo?: string; label: string }) => {
+    if (pending) return;
+    setAttachOpen(false);
+    setView("chat");
+    setError(null);
+    setMessages((m) => [...m, { id: `local-${Date.now()}`, role: "user", content: `📎 ${input.label}` }]);
+    if (moodTimer.current) clearTimeout(moodTimer.current);
+    setMood("thinking");
+    const fd = new FormData();
+    if (input.file) fd.set("file", input.file);
+    if (input.demo) fd.set("demo", input.demo);
+    if (conversationId) fd.set("conversationId", conversationId);
+    fd.set("language", voice.lang.slice(0, 2));
+    startTransition(async () => {
+      const res = await attachDocument(fd);
+      if (res.ok) {
+        setConversationId(res.conversationId);
+        setMessages((m) => [
+          ...m,
+          { id: res.messageId, role: "assistant", content: res.content, mode: "DOCUMENT", doc: { documentId: res.documentId, filename: res.filename, analysis: res.analysis, isDemo: res.isDemo, mode: res.mode } },
+        ]);
+        // A found deadline gets the happy bounce; otherwise a calm happy face.
+        flash(res.analysis.deadline ? "talking" : "happy", 1600);
+      } else {
+        if (res.conversationId) setConversationId(res.conversationId);
+        setError(res.error);
+        flash("confused", 2600);
+      }
+    });
+  };
+
   const newConversation = () => {
     setMessages([]);
     setConversationId(null);
@@ -325,9 +362,13 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
                       <Mascot mood="happy" size={26} followPointer={false} blinking={false} />
                       <article className="min-w-0 max-w-[88%] rounded-2xl rounded-bl-md bg-surface p-3.5 text-sm shadow-sm">
                         {m.mode === "RETRIEVAL_ONLY" && <p className="mb-2 text-xs font-semibold text-warn">Matching verified content (AI not configured)</p>}
-                        <div className="assistant-answer">
-                          <Markdown text={m.content} citeHref={(id) => (m.sources?.some((s) => s.id === id) ? `#w-${m.id}-${id}` : null)} />
-                        </div>
+                        {m.doc ? (
+                          <DocumentCard doc={m.doc} onNavigate={close} />
+                        ) : (
+                          <div className="assistant-answer">
+                            <Markdown text={m.content} citeHref={(id) => (m.sources?.some((s) => s.id === id) ? `#w-${m.id}-${id}` : null)} />
+                          </div>
+                        )}
                         {m.sources && m.sources.length > 0 && (
                           <ul className="mt-3 space-y-1.5 border-t border-line pt-2.5">
                             {m.sources.map((s) => (
@@ -368,6 +409,37 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
               </div>
 
               <div className="px-4 pb-3 pt-2">
+                {attachOpen && (
+                  <div id="assistant-attach" className="mb-2 space-y-2 rounded-2xl border border-line bg-surface p-3 text-sm shadow-sm">
+                    <p className="font-semibold">Explain a letter or document</p>
+                    <p className="rounded-lg bg-warn-soft px-2 py-1.5 text-xs text-warn">
+                      Demo: the free Gemini tier may use uploaded content to improve Google products. Upload DEMO documents only, never real letters.
+                    </p>
+                    <input
+                      ref={fileRef}
+                      type="file"
+                      accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png"
+                      className="sr-only"
+                      aria-label="Choose a PDF, JPG or PNG file"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        e.target.value = "";
+                        if (file) attach({ file, label: file.name });
+                      }}
+                    />
+                    <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-accent-ink hover:opacity-90">
+                      <Upload size={14} aria-hidden /> Upload PDF, JPG or PNG (max 5 MB)
+                    </button>
+                    <p className="text-xs text-muted">Or try a DEMO letter:</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {DEMO_LETTERS.map((l) => (
+                        <button key={l.key} type="button" onClick={() => attach({ demo: l.key, label: l.filename })} className="rounded-full border border-line px-2.5 py-1 text-xs hover:border-accent hover:bg-accent-soft">
+                          {l.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 <form
                   className="flex items-end gap-2 rounded-[22px] border-2 border-accent bg-surface p-1.5 pl-4 focus-within:ring-2 focus-within:ring-accent/30"
                   onSubmit={(e) => {
@@ -375,6 +447,17 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
                     send(draft);
                   }}
                 >
+                  <button
+                    type="button"
+                    onClick={() => setAttachOpen((o) => !o)}
+                    aria-expanded={attachOpen}
+                    aria-controls="assistant-attach"
+                    aria-label="Attach a document"
+                    title="Attach a document"
+                    className="-ml-2.5 grid h-[38px] w-[34px] shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink"
+                  >
+                    <Paperclip size={18} aria-hidden />
+                  </button>
                   <label htmlFor="assistant-widget-input" className="sr-only">Your question</label>
                   <textarea
                     id="assistant-widget-input"

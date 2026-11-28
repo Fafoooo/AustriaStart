@@ -72,7 +72,15 @@ export async function generateText(opts: { system: string; turns: ChatTurn[]; ma
 }
 
 /** Structured JSON generation validated against `schema`, optionally with a PDF. Null if unusable. */
-export async function generateJson<T>(opts: { system: string; text: string; schema: ZodType<T>; maxTokens: number; pdfBase64?: string }): Promise<T | null> {
+export async function generateJson<T>(opts: {
+  system: string;
+  text: string;
+  schema: ZodType<T>;
+  maxTokens: number;
+  pdfBase64?: string;
+  /** A PDF or image (JPEG/PNG) to read, validated by the caller. */
+  file?: { mimeType: "application/pdf" | "image/jpeg" | "image/png"; base64: string };
+}): Promise<T | null> {
   const provider = activeProvider();
   if (!provider) throw new Error("AI is not configured");
   if (provider === "gemini") return geminiJson(geminiClient(), geminiModels(), opts);
@@ -86,6 +94,8 @@ export async function generateJson<T>(opts: { system: string; text: string; sche
         role: "user",
         content: [
           ...(opts.pdfBase64 ? [{ type: "document" as const, source: { type: "base64" as const, media_type: "application/pdf" as const, data: opts.pdfBase64 } }] : []),
+          ...(opts.file?.mimeType === "application/pdf" ? [{ type: "document" as const, source: { type: "base64" as const, media_type: "application/pdf" as const, data: opts.file.base64 } }] : []),
+          ...(opts.file && opts.file.mimeType !== "application/pdf" ? [{ type: "image" as const, source: { type: "base64" as const, media_type: opts.file.mimeType, data: opts.file.base64 } }] : []),
           { type: "text" as const, text: opts.text },
         ],
       },

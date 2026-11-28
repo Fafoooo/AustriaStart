@@ -103,6 +103,8 @@ export const KIND_META = {
   UNIVERSITY: { label: "University deadline", cls: "bg-uni-soft text-uni border-uni/30", Icon: GraduationCap },
   RECOMMENDED: { label: "Recommended timeframe", cls: "bg-recommend-soft text-recommend border-recommend/30", Icon: Lightbulb },
   PROCESSING: { label: "Estimated processing time", cls: "bg-estimate-soft text-estimate border-estimate/30", Icon: Hourglass },
+  // A date the student added from their own letter: not verified by AustriaStart.
+  DOCUMENT: { label: "From your document (check the original)", cls: "bg-warn-soft text-warn border-warn/30", Icon: CircleAlert },
 } as const;
 
 export const CONDITION_META = {

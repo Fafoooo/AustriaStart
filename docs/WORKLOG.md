@@ -13,7 +13,8 @@ Maintained by the orchestrator. Newest entries first.
   - Anonymous visitors see a sign-in prompt, and unverified users a verify prompt.
   - The Assistant tab is removed from the main and dashboard navigation. `/assistant` stays as the full history.
   - Accessibility: Esc closes, focus moves into the panel and back to the launcher, `prefers-reduced-motion` is respected. On mobile the panel is a full-screen sheet.
-- **Evidence:** typecheck and lint clean; unit 31/31; build succeeded; e2e 40 passed, 2 skipped (opt-in screenshot captures), including 5 new widget tests. Screenshots are in `docs/qa/screenshots/assistant-*.png` (desktop and 360 px).
+- **Glow (user request):** the launcher has a soft halo in the logo colour. Until the panel has been opened once in the session, it also pulses and gives a ring ripple and a small wiggle every 9 s; after that the glow is static. With reduced motion it is static. Checked in light and dark themes and at 360 px (no overflow).
+- **Evidence:** typecheck and lint clean; unit 31/31; build succeeded; e2e 41 passed, 2 skipped (opt-in screenshot captures), including 6 new widget tests. Screenshots are in `docs/qa/screenshots/assistant-*.png` (desktop and 360 px).
 
 ## 2026-11-28: Google Gemini as a free AI provider (branch `gemini-provider`)
 - **Decision:** for the hackathon demo the user chose the Gemini API free tier instead of a paid Claude key. The Anthropic path stays available.

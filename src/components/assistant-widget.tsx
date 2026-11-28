@@ -15,6 +15,7 @@ type View = "welcome" | "chat";
 
 const SUGGESTIONS = ["What should I do in my first week in Klagenfurt?", "How do I renew my residence permit?", "Can I get a tax refund from my part-time job?"];
 const BUBBLE_KEY = "as-assistant-bubble-dismissed";
+const OPENED_KEY = "as-assistant-opened";
 const ERRORS: Record<Exclude<WidgetAskResult, { ok: true }>["error"], string> = {
   signin: "Sign in to ask the assistant.",
   verify: "Verify your university email first.",
@@ -35,6 +36,8 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
   const [view, setView] = useState<View>("welcome");
   const [menu, setMenu] = useState(false);
   const [bubble, setBubble] = useState(false);
+  /** Attention cue (pulsing glow, ripple, wiggle) until the panel has been opened once this session. */
+  const [calling, setCalling] = useState(false);
   const [mood, setMood] = useState<Mood>("happy");
   const [messages, setMessages] = useState<Msg[]>([]);
   const [conversationId, setConversationId] = useState<string | null>(null);
@@ -57,6 +60,12 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
   // Starts happy (the greeting face), then idles.
   useEffect(() => {
     moodTimer.current = setTimeout(() => setMood("idle"), 2500);
+  }, []);
+
+  useEffect(() => {
+    if (sessionStorage.getItem(OPENED_KEY)) return;
+    const t = setTimeout(() => setCalling(true), 1200);
+    return () => clearTimeout(t);
   }, []);
 
   // "How can I help?" bubble after a few seconds, unless dismissed in this session.
@@ -127,6 +136,8 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
     dismissBubble();
     if (open) return close();
     setOpen(true);
+    setCalling(false);
+    sessionStorage.setItem(OPENED_KEY, "1");
     flash("surprised", 700);
   };
 
@@ -367,6 +378,7 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
             </button>
           </div>
         )}
+        <span className={`assistant-glow ${calling ? "is-calling" : ""}`}>
         <button
           ref={launcherRef}
           type="button"
@@ -379,6 +391,7 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
         >
           <Mascot mood={face} size={58} />
         </button>
+        </span>
       </div>
     </div>
   );

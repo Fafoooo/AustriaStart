@@ -57,6 +57,18 @@ test("signed-in student asks a question in the floating chat (retrieval-only wit
   await expect(page.getByText("Where can I register my address?").first()).toBeVisible();
 });
 
+test("the launcher glows and calls for attention until opened once", async ({ page }) => {
+  await page.goto("/guides");
+  await expect(page.locator(".assistant-glow.is-calling")).toBeVisible();
+  await launcher(page).click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".assistant-glow")).toBeVisible();
+  await expect(page.locator(".assistant-glow.is-calling")).toHaveCount(0);
+  await page.goto("/documents");
+  await page.waitForTimeout(2_000);
+  await expect(page.locator(".assistant-glow.is-calling")).toHaveCount(0);
+});
+
 test("the greeting bubble can be dismissed for the session", async ({ page }) => {
   await page.goto("/");
   const bubble = page.getByRole("button", { name: "How can I help?" });
@@ -72,6 +84,9 @@ test("at 360px the panel is a full-screen sheet without horizontal scroll", asyn
   await page.setViewportSize({ width: 360, height: 780 });
   await demoLogin(page);
   await page.goto("/dashboard");
+  // The glowing launcher and its attention ripple must not create sideways scroll.
+  await expect(page.locator(".assistant-glow.is-calling")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   await launcher(page).click();
   // Poll past the short opening animation.
   await expect.poll(async () => Math.round((await panel(page).boundingBox())?.width ?? 0)).toBe(360);
@@ -91,8 +106,15 @@ test("capture assistant screenshots", async ({ page }) => {
   await demoLogin(page);
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/dashboard");
-  await expect(launcher(page)).toBeVisible();
+  await expect(page.locator(".assistant-glow.is-calling")).toBeVisible();
   await page.screenshot({ path: `${dir}/assistant-launcher-desktop.png` });
+  const g = (await page.locator(".assistant-glow").boundingBox())!;
+  const clip = { x: g.x - 40, y: g.y - 40, width: g.width + 70, height: g.height + 70 };
+  await page.screenshot({ path: `${dir}/assistant-launcher-glow-light.png`, clip });
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
+  await page.screenshot({ path: `${dir}/assistant-launcher-desktop-dark.png` });
+  await page.screenshot({ path: `${dir}/assistant-launcher-glow-dark.png`, clip });
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
   await launcher(page).click();
   await page.screenshot({ path: `${dir}/assistant-welcome-desktop.png` });
   await panel(page).getByRole("button", { name: /Ask us anything/ }).click();

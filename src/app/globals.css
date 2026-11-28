@@ -382,6 +382,22 @@ button.assistant-card:hover { box-shadow: 0 10px 26px -12px rgba(27, 29, 31, 0.4
   .mascot-zzz span:nth-child(3) { transform: translate(15px, -24px) scale(1.2); }
 }
 
+/* Listening: a pulsing ring on the mic button and around the launcher. */
+.assistant-mic-live { animation: assistant-mic 1.3s ease-out infinite; }
+@keyframes assistant-mic {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 55%, transparent); }
+  100% { box-shadow: 0 0 0 12px transparent; }
+}
+.mascot-listening { animation: mascot-listen 1.3s ease-in-out infinite; transform-origin: 50% 60%; }
+@keyframes mascot-listen {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assistant-mic-live, .mascot-listening { animation: none; }
+  .assistant-mic-live { box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 40%, transparent); }
+}
+
 /* The question box shows focus on its pill (focus-within ring), not on the bare textarea. */
 #assistant-widget-input:focus-visible { outline: none; }
 .assistant-panel form:focus-within { box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 45%, transparent); }

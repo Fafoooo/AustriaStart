@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
  * The assistant mascot (from the team's sketch): the logo-red rounded tile with a black visor
  * band and two white eyes on the band's upper edge. No mouth: every emotion is in the eyes.
  */
-export type Mood = "idle" | "happy" | "thinking" | "talking" | "confused" | "sleepy" | "surprised" | "startled";
+export type Mood = "idle" | "happy" | "thinking" | "talking" | "confused" | "sleepy" | "surprised" | "startled" | "listening";
 
 type EyeShape = { dx: number; dy: number; rx: number; ry: number; cover: number; tilt: number };
 
@@ -39,6 +39,11 @@ const EYES: Record<Mood, [EyeShape, EyeShape]> = {
   surprised: [
     { dx: 0, dy: -0.6, rx: 3.6, ry: 4.8, cover: 0, tilt: 0 },
     { dx: 0, dy: -0.6, rx: 3.6, ry: 4.8, cover: 0, tilt: 0 },
+  ],
+  // Listening to the microphone: wide, attentive eyes.
+  listening: [
+    { dx: 0, dy: -0.8, rx: 3.7, ry: 4.7, cover: 0.15, tilt: 0 },
+    { dx: 0, dy: -0.8, rx: 3.7, ry: 4.7, cover: 0.15, tilt: 0 },
   ],
   // Woken up suddenly: eyes pop wide open as round, full ovals.
   startled: [

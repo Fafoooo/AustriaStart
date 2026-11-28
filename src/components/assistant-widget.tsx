@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { ArrowLeft, ExternalLink, History, MessageCircle, MoreHorizontal, RotateCcw, SendHorizontal, X } from "lucide-react";
+import { ArrowLeft, ExternalLink, History, MessageCircle, Mic, MoreHorizontal, RotateCcw, SendHorizontal, Square, X } from "lucide-react";
+import { SPEECH_LANGS, useSpeechInput, type SpeechLang } from "./use-speech-input";
 import { askWidget, type WidgetAskResult } from "@/app/actions/assistant";
 import type { CitedSource } from "@/lib/assistant";
 import { Markdown } from "./markdown";
@@ -43,6 +44,8 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
   const [messages, setMessages] = useState<Msg[]>([]);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
+  // Voice input: the recognised text goes into the box; the user reviews it and presses send.
+  const voice = useSpeechInput(useCallback((text: string) => setDraft(text.slice(0, 2000)), []));
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -203,7 +206,7 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
     setView("chat");
   };
 
-  const face: Mood = pending ? "thinking" : mood;
+  const face: Mood = pending ? "thinking" : voice.listening ? "listening" : mood;
   const poweredBy = aiLabel ? `Powered by ${aiLabel} · answers from verified guides` : "Answers from verified guides (AI not configured)";
 
   return (
@@ -389,10 +392,44 @@ export function AssistantWidget({ access, aiLabel, isDemo }: { access: Access; a
                     placeholder="Ask a question…"
                     className="max-h-28 min-h-[38px] flex-1 resize-none bg-transparent py-2 text-sm outline-none focus:outline-none focus-visible:outline-none"
                   />
+                  {voice.supported && (
+                    <button
+                      type="button"
+                      onClick={() => (voice.listening ? voice.stop() : voice.start())}
+                      aria-pressed={voice.listening}
+                      aria-label={voice.listening ? "Stop voice input" : "Start voice input"}
+                      title={voice.listening ? "Stop" : "Speak"}
+                      className={`grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full transition ${voice.listening ? "assistant-mic-live bg-accent text-accent-ink" : "text-muted hover:bg-surface-2 hover:text-ink"}`}
+                    >
+                      {voice.listening ? <Square size={14} aria-hidden /> : <Mic size={18} aria-hidden />}
+                    </button>
+                  )}
                   <button type="submit" disabled={pending || !draft.trim()} className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-accent text-accent-ink transition hover:opacity-90 disabled:opacity-40" aria-label="Send question">
                     <SendHorizontal size={17} aria-hidden />
                   </button>
                 </form>
+                {voice.supported && (
+                  <div className="mt-2 flex items-center justify-center gap-2 text-[11px] text-muted">
+                    <label htmlFor="assistant-voice-lang">Voice language</label>
+                    <select
+                      id="assistant-voice-lang"
+                      value={voice.lang}
+                      onChange={(e) => voice.setLang(e.target.value as SpeechLang)}
+                      className="rounded-full border border-line bg-surface px-2 py-0.5 text-[11px]"
+                    >
+                      {SPEECH_LANGS.map((l) => (
+                        <option key={l.code} value={l.code}>{l.label}</option>
+                      ))}
+                    </select>
+                    <span>· speech is recognised by your browser’s service (Google or Apple)</span>
+                  </div>
+                )}
+                {voice.listening && <p role="status" className="mt-1 text-center text-xs font-semibold text-accent">Listening… speak now</p>}
+                {voice.error && (
+                  <p role="alert" className="mt-1 text-center text-xs text-danger">
+                    {voice.error === "denied" ? "Microphone access was blocked. Allow it in the browser to use voice input." : voice.error === "no-speech" ? "I didn’t hear anything. Try again." : "Voice input failed. Type your question instead."}
+                  </p>
+                )}
                 <p className="mt-2 text-center text-[11px] text-muted">{poweredBy}. Information, not legal advice.</p>
               </div>
             </>

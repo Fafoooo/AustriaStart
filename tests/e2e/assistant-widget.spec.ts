@@ -178,3 +178,57 @@ test("capture the sleeping assistant", async ({ page }) => {
   await page.clock.runFor(1_200);
   await page.screenshot({ path: `${dir}/assistant-woken-up.png`, clip: { x: g.x - 220, y: g.y - 50, width: g.width + 250, height: g.height + 80 } });
 });
+
+test("voice input fills the question box (mocked speech recognition)", async ({ page }) => {
+  await page.addInitScript(() => {
+    class FakeRecognition {
+      lang = "";
+      continuous = false;
+      interimResults = false;
+      onresult: ((e: unknown) => void) | null = null;
+      onerror: ((e: unknown) => void) | null = null;
+      onend: (() => void) | null = null;
+      start() {
+        (window as unknown as { __voiceLang: string }).__voiceLang = this.lang;
+        setTimeout(() => {
+          this.onresult?.({ resultIndex: 0, results: [{ isFinal: false, 0: { transcript: "Where can I" } }] });
+          setTimeout(() => {
+            this.onresult?.({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: "Where can I register my address?" } }] });
+            this.onend?.();
+          }, 300);
+        }, 100);
+      }
+      stop() {
+        this.onend?.();
+      }
+      abort() {}
+    }
+    // Newer Chromium also exposes the unprefixed SpeechRecognition: replace both.
+    const w = window as unknown as Record<string, unknown>;
+    w.webkitSpeechRecognition = FakeRecognition;
+    w.SpeechRecognition = FakeRecognition;
+  });
+  await demoLogin(page);
+  await page.goto("/dashboard");
+  await launcher(page).click();
+  await panel(page).getByRole("button", { name: /Ask us anything/ }).click();
+  await panel(page).getByLabel("Voice language").selectOption("de-AT");
+  await panel(page).getByRole("button", { name: "Start voice input" }).click();
+  await expect(panel(page).getByLabel("Your question")).toHaveValue("Where can I register my address?");
+  expect(await page.evaluate(() => (window as unknown as { __voiceLang: string }).__voiceLang)).toBe("de-AT");
+  await expect(panel(page).getByRole("button", { name: "Start voice input" })).toBeVisible();
+});
+
+test("the mic button is hidden when the browser has no speech recognition", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as Record<string, unknown>;
+    delete w.webkitSpeechRecognition;
+    delete w.SpeechRecognition;
+  });
+  await demoLogin(page);
+  await page.goto("/dashboard");
+  await launcher(page).click();
+  await panel(page).getByRole("button", { name: /Ask us anything/ }).click();
+  await expect(panel(page).getByLabel("Your question")).toBeVisible();
+  await expect(panel(page).getByRole("button", { name: "Start voice input" })).toHaveCount(0);
+});

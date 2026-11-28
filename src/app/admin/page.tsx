@@ -4,10 +4,13 @@ import { db } from "@/lib/db";
 import { aiEnabled, FRESHNESS_DAYS } from "@/lib/config";
 import { daysAgo } from "@/lib/time";
 import { Card, DemoBadge, btn, formatDate } from "@/components/ui";
+import { requireAdmin } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Admin" };
 
 export default async function AdminHome() {
+  // Layouts do not re-run on client navigation, so every admin page checks the role itself.
+  await requireAdmin();
   const staleBefore = daysAgo(FRESHNESS_DAYS);
   const [pending, sources, errors, unverifiedGuides, unverifiedDocs, unverifiedBenefits, stale, flagged, recent] = await Promise.all([
     db.detectedChange.findMany({ where: { status: { in: ["PENDING", "NEEDS_VERIFICATION"] } }, include: { source: true }, orderBy: { createdAt: "desc" }, take: 5 }),

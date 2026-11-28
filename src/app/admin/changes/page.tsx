@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { parseJson } from "@/lib/json";
 import type { ChangeAnalysis } from "@/lib/monitor";
 import { Card, DemoBadge, EmptyState, btn, formatDate } from "@/components/ui";
+import { requireAdmin } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Detected changes" };
 
@@ -15,6 +16,8 @@ const STATUS_CLS: Record<string, string> = {
 };
 
 export default async function ChangesPage(props: PageProps<"/admin/changes">) {
+  // Layouts do not re-run on client navigation, so every admin page checks the role itself.
+  await requireAdmin();
   const sp = await props.searchParams;
   const changes = await db.detectedChange.findMany({ include: { source: true }, orderBy: { createdAt: "desc" }, take: 100 });
   return (

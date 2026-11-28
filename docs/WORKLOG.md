@@ -2,6 +2,23 @@
 
 Maintained by the orchestrator. Newest entries first.
 
+## 2026-11-28: Git repository, security review and fixes
+- **Git:** repository initialised on `main`; initial commit `75e2f0a` (124 files, no secrets, `.env.example` included, `.claude/settings.local.json` ignored).
+- **Security review** of `75e2f0a`: 12 findings (1 critical, 1 high, 3 medium, 7 low), plus 4 high transitive advisories through Prisma 6. Report and status per finding: `docs/security/REVIEW-2026-11-28.md`.
+- **Fixed on branch `security-fixes` (not merged):**
+  - #1 demo accounts only in DEMO_MODE, no default demo password; demo users cannot sign in when demo mode is off.
+  - #2 `requireAdmin()` on every admin page.
+  - #3 rate limits keyed by IP+email and IP, counting failures; limiter pruning.
+  - #4 no dev outbox outside DEMO_MODE; loud failure without an email provider.
+  - #5 SSRF-hardened fetcher (per-hop checks, pinned DNS, byte cap, extended private ranges).
+  - #6 constant-time unknown-email check and neutral registration message.
+  - #7 CSP (conservative) and HSTS (production).
+  - #8 server-side DEMO_MODE checks on demo student actions.
+  - #9 5 MB server-action body limit and per-user upload/extraction caps.
+  - #10 dev-outbox rows deleted with the account.
+- **Evidence:** typecheck and lint clean; unit 21/21; `next build` succeeded; e2e 35 passed, 1 skipped.
+- **Decision:** `SEED_DEMO_PASSWORD` has no default. Local `.env` files must set one (at least 10 characters) before re-seeding in demo mode.
+
 ## 2026-11-27: MVP built (phases 1–7)
 - **Inspection:** the AustriaStart folder had no application code, only the agent setup, so the app was built from scratch.
 - **Stack:** Next.js 16.4 (App Router), React 19, TypeScript, Tailwind 4, Prisma 6 (SQLite locally, Postgres for deployment), Claude API.
@@ -13,7 +30,13 @@ Maintained by the orchestrator. Newest entries first.
 - **Evidence:** `docs/qa/TEST_RESULTS.md`. Type check, lint and build clean; 9/9 unit tests; 33/33 end-to-end tests. Five bugs were found and fixed.
 
 ## Open issues
-- [ ] **Security review:** a formal `security-auditor` review has not been run yet. It is required by CLAUDE.md before any public launch.
+- [ ] **Security follow-ups** (see `docs/security/REVIEW-2026-11-28.md`):
+  - Merge `security-fixes` after human review.
+  - #11 per-edit approval and `sourceUrl` validation.
+  - #12 processor disclosure and consent (legal review).
+  - Nonce-based CSP.
+  - Prisma 7 upgrade (`npm audit` highs).
+  - Delete option for unverified accounts.
 - [ ] AI paths are untested with a real `ANTHROPIC_API_KEY`: the assistant, change analysis and transcript extraction.
 - [ ] **Research conflicts to resolve** (shown in the UI as CONFLICTING_SOURCES):
   - ÖGK self-insurance income limit: €15,000 (oesterreich.gv.at) vs €10,000 (migration.gv.at).
@@ -28,7 +51,7 @@ Maintained by the orchestrator. Newest entries first.
   - Whether students can download their AAU transcript themselves.
   - Prices for the Carinthian student ticket.
 - [ ] **Production hardening:**
-  - Email provider.
+  - Email provider (required: verification cannot work outside DEMO_MODE until one is plugged into `src/lib/email.ts`).
   - Private object storage for transcripts.
   - Shared rate limiter.
   - Scheduled source checks.
@@ -38,7 +61,6 @@ Maintained by the orchestrator. Newest entries first.
   - GitHub MCP needs a personal access token.
   - Vercel MCP needs team access approved.
   - Duplicate Playwright MCP to remove.
-- [ ] The project folder is not a git repository yet (create-next-app's repo was removed when the files were moved).
 
 ## Decisions
 - The AAU integration defaults to manual entry, transcript upload and demo data. The university-login button stays disabled until an authorised integration exists.

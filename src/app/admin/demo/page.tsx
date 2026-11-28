@@ -6,10 +6,13 @@ import { DEMO_MODE } from "@/lib/config";
 import { resetDemo, simulateDemoChange } from "@/app/actions/admin";
 import { Card, DemoBanner, btn } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
+import { requireAdmin } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Demo data" };
 
 export default async function DemoAdmin(props: PageProps<"/admin/demo">) {
+  // Layouts do not re-run on client navigation, so every admin page checks the role itself.
+  await requireAdmin();
   if (!DEMO_MODE) notFound();
   const sp = await props.searchParams;
   const [users, courses, sources, changes, guides] = await Promise.all([

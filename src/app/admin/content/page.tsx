@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { setVerification, editGuide } from "@/app/actions/admin";
 import { Card, DemoBadge, StatusBadge, btn, formatDate } from "@/components/ui";
+import { requireAdmin } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Content & verification" };
 
@@ -10,6 +11,8 @@ const TYPES = ["GUIDE", "DOCUMENT", "BENEFIT", "PLACE"] as const;
 type T = (typeof TYPES)[number];
 
 export default async function ContentAdmin(props: PageProps<"/admin/content">) {
+  // Layouts do not re-run on client navigation, so every admin page checks the role itself.
+  await requireAdmin();
   const sp = await props.searchParams;
   const type: T = TYPES.includes(sp.type as T) ? (sp.type as T) : "GUIDE";
   const edit = typeof sp.edit === "string" ? sp.edit : null;

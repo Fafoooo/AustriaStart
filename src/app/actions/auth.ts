@@ -3,12 +3,20 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { createSession, destroySession, getCurrentUser, hashPassword, hashToken, newToken, rateLimit, verifyPassword } from "@/lib/auth";
+import { burnPasswordCheck, clientIp, createSession, destroySession, getCurrentUser, hashPassword, hashToken, limiter, newToken, rateLimit, verifyPassword } from "@/lib/auth";
 import { sendVerificationEmail } from "@/lib/email";
 import { parseJson } from "@/lib/json";
 import { DEMO_MODE } from "@/lib/config";
 import { audit } from "@/lib/audit";
-import { DEMO_ACCOUNTS } from "@/lib/demo-accounts";
+import { DEMO_ACCOUNTS, demoAccountAllowed } from "@/lib/demo-accounts";
+
+const WINDOW_10_MIN = 10 * 60 * 1000;
+const WINDOW_1_H = 60 * 60 * 1000;
+/** Failed sign-ins allowed per IP + email, and per IP across all emails, per 10 minutes. */
+const LOGIN_FAILS_PER_ACCOUNT = 8;
+const LOGIN_FAILS_PER_IP = 30;
+/** Registration attempts allowed per IP per hour. */
+const REGISTRATIONS_PER_IP = 10;
 
 export type FormState = { error?: string; ok?: string; values?: Record<string, string> } | undefined;
 
@@ -38,10 +46,12 @@ export async function register(_: FormState, formData: FormData): Promise<FormSt
   if (domains.length > 0 && !domains.some((d) => domain === d)) {
     return { error: `Please use your official ${uni.shortName} student email (…@${domains.join(" or …@")}).`, values };
   }
-  if (!rateLimit(`register:${domain}`, 30)) return { error: "Too many attempts. Try again later.", values };
+  // Per client, not per university domain: a shared key would let anyone block all registrations.
+  if (!rateLimit(`register-ip:${await clientIp()}`, REGISTRATIONS_PER_IP, WINDOW_1_H)) return { error: "Too many attempts. Try again later.", values };
 
   const existing = await db.user.findUnique({ where: { email } });
-  if (existing) return { error: "An account with this email already exists. Sign in instead.", values };
+  // Neutral wording: does not state that an account exists for this address.
+  if (existing) return { error: "We could not create an account with these details. If you have registered before, sign in instead.", values };
 
   const user = await db.user.create({
     data: {
@@ -67,7 +77,7 @@ export async function resendVerification(): Promise<FormState> {
   if (!rateLimit(`resend:${user.id}`, 5)) return { error: "Please wait before requesting another email." };
   const token = newToken();
   await db.emailToken.create({ data: { userId: user.id, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + 24 * 3600 * 1000) } });
-  await sendVerificationEmail(user.email, token);
+  if (!(await sendVerificationEmail(user.email, token))) return { error: "Email delivery is not configured on this server yet." };
   return { ok: "A new verification email has been sent." };
 }
 
@@ -81,10 +91,25 @@ export async function login(_: FormState, formData: FormData): Promise<FormState
   const parsed = LoginSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Invalid input", values };
   const { email, password } = parsed.data;
-  if (!rateLimit(`login:${email}`)) return { error: "Too many sign-in attempts. Try again in 10 minutes.", values };
+  // Keyed by client IP + email (and IP alone), counting only failures: a stranger cannot lock a victim
+  // out from another network, and password spraying from one IP is capped.
+  const ip = await clientIp();
+  const accountKey = `login:${ip}:${email}`;
+  const ipKey = `login-ip:${ip}`;
+  if (!limiter.check(accountKey, LOGIN_FAILS_PER_ACCOUNT) || !limiter.check(ipKey, LOGIN_FAILS_PER_IP)) {
+    return { error: "Too many sign-in attempts. Try again in 10 minutes.", values };
+  }
   const user = await db.user.findUnique({ where: { email } });
-  // Same message for unknown email and wrong password (no account enumeration).
-  if (!user || !(await verifyPassword(password, user.passwordHash))) return { error: "Email or password is incorrect.", values };
+  // Unknown emails still run a bcrypt comparison, so response time does not reveal which accounts exist.
+  const passwordOk = user ? await verifyPassword(password, user.passwordHash) : await burnPasswordCheck(password);
+  // Demo accounts share a documented password: they cannot sign in unless DEMO_MODE="true".
+  if (!user || !passwordOk || !demoAccountAllowed(user.isDemo, DEMO_MODE)) {
+    limiter.hit(accountKey, WINDOW_10_MIN);
+    limiter.hit(ipKey, WINDOW_10_MIN);
+    // Same message for unknown email and wrong password (no account enumeration).
+    return { error: "Email or password is incorrect.", values };
+  }
+  limiter.reset(accountKey);
   await createSession(user.id);
   await audit(user.id, "USER_LOGIN", "User", user.id);
   if (!user.emailVerifiedAt) redirect("/verify");

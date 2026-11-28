@@ -42,7 +42,7 @@ npm run setup               # create the SQLite DB and seed research content + D
 npm run dev                 # http://localhost:3000
 ```
 
-Demo accounts (with `DEMO_MODE="true"`): use the buttons on `/login`. They sign you in as a fictional student (Sofia), a fictional Ukrainian newcomer (Olena) or a demo administrator. The demo password for direct sign-in is `SEED_DEMO_PASSWORD` (default `demo-austriastart`). The emails use the reserved `.invalid` domain.
+Demo accounts (with `DEMO_MODE="true"`): use the buttons on `/login`. They sign you in as a fictional student (Sofia), a fictional Ukrainian newcomer (Olena) or a demo administrator. The demo password for direct sign-in is the `SEED_DEMO_PASSWORD` you set in `.env` (there is no default; the seed fails without it). The seed creates demo accounts only when `DEMO_MODE="true"`, and demo accounts cannot sign in while demo mode is off. The emails use the reserved `.invalid` domain.
 
 Useful scripts:
 
@@ -64,7 +64,7 @@ Useful scripts:
 | `DEMO_MODE` | no | `"true"` enables demo logins, the development mailbox (`/dev-mailbox`) and demo tools. **Leave unset in production.** |
 | `ANTHROPIC_API_KEY` | no | Turns on AI answers, AI change analysis and transcript extraction. Without it the assistant runs in retrieval-only mode and change analysis is heuristic, both labelled in the UI |
 | `ANTHROPIC_MODEL` | no | Overrides the model (default `claude-opus-5-5`) |
-| `SEED_DEMO_PASSWORD` | no | Password for the seeded demo accounts |
+| `SEED_DEMO_PASSWORD` | with `DEMO_MODE="true"` | Password for the seeded demo accounts (no default, at least 10 characters) |
 
 Secrets live only in environment variables; `.env*` is git-ignored.
 

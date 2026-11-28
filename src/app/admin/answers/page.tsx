@@ -5,10 +5,13 @@ import type { CitedSource } from "@/lib/assistant";
 import { resolveFlag } from "@/app/actions/admin";
 import { Card, EmptyState, StatusBadge, btn, formatDate } from "@/components/ui";
 import { Markdown } from "@/components/markdown";
+import { requireAdmin } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "AI answers & source issues" };
 
 export default async function AnswersAdmin() {
+  // Layouts do not re-run on client navigation, so every admin page checks the role itself.
+  await requireAdmin();
   const [flagged, weak, unavailable] = await Promise.all([
     db.message.findMany({ where: { flagged: true }, orderBy: { createdAt: "desc" }, take: 30 }),
     db.message.findMany({ where: { role: "assistant", mode: "RETRIEVAL_ONLY" }, orderBy: { createdAt: "desc" }, take: 10, select: { id: true, createdAt: true, content: true } }),

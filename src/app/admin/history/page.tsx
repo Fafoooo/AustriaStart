@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { Card, formatDate } from "@/components/ui";
+import { requireAdmin } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Update history" };
 
 export default async function HistoryAdmin() {
+  // Layouts do not re-run on client navigation, so every admin page checks the role itself.
+  await requireAdmin();
   const [revisions, logs] = await Promise.all([
     db.contentRevision.findMany({ orderBy: { createdAt: "desc" }, take: 50 }),
     db.auditLog.findMany({ orderBy: { createdAt: "desc" }, take: 80 }),

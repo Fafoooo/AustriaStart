@@ -1,9 +1,12 @@
 import "server-only";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createHash, randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { db } from "./db";
+import { DEMO_MODE } from "./config";
+import { demoAccountAllowed } from "./demo-accounts";
+import { RateLimiter } from "./rate-limit";
 
 const SESSION_COOKIE = "as_session";
 const SESSION_DAYS = 14;
@@ -22,6 +25,15 @@ export async function hashPassword(password: string): Promise<string> {
 
 export async function verifyPassword(password: string, hash: string): Promise<boolean> {
   return bcrypt.compare(password, hash);
+}
+
+// A real bcrypt hash of a random value, so unknown emails cost the same time as wrong passwords.
+let dummyHash: Promise<string> | null = null;
+/** Runs a bcrypt comparison that always fails. Use when the account does not exist (no timing oracle). */
+export async function burnPasswordCheck(password: string): Promise<false> {
+  dummyHash ??= bcrypt.hash(randomBytes(16).toString("hex"), 12);
+  await bcrypt.compare(password, await dummyHash);
+  return false;
 }
 
 export async function createSession(userId: string): Promise<void> {
@@ -67,6 +79,8 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   });
   if (!session || session.expiresAt < new Date()) return null;
   const u = session.user;
+  // Demo accounts (seeded with a shared password) only work while DEMO_MODE="true".
+  if (!demoAccountAllowed(u.isDemo, DEMO_MODE)) return null;
   return {
     id: u.id,
     email: u.email,
@@ -94,16 +108,20 @@ export async function requireAdmin(): Promise<CurrentUser> {
   return user;
 }
 
-// Very small in-memory rate limiter (per process). Sufficient for the demo;
-// use a shared store (e.g. Redis) in multi-instance production deployments.
-const attempts = new Map<string, { count: number; resetAt: number }>();
+// In-memory rate limiting (per process). TODO(prod): use a shared store for multi-instance deployments.
+export const limiter = new RateLimiter();
+
+/** Records a hit and returns whether `key` is still within `limit` per window. */
 export function rateLimit(key: string, limit = 8, windowMs = 10 * 60 * 1000): boolean {
-  const now = Date.now();
-  const entry = attempts.get(key);
-  if (!entry || entry.resetAt < now) {
-    attempts.set(key, { count: 1, resetAt: now + windowMs });
-    return true;
-  }
-  entry.count += 1;
-  return entry.count <= limit;
+  return limiter.consume(key, limit, windowMs);
+}
+
+/**
+ * Best-effort client IP for rate limiting. X-Forwarded-For can be spoofed unless the app
+ * sits behind a proxy that overwrites it (Vercel and most hosts do); use it only as a limiter key.
+ */
+export async function clientIp(): Promise<string> {
+  const h = await headers();
+  const forwarded = h.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return (forwarded || h.get("x-real-ip") || "unknown").slice(0, 64);
 }

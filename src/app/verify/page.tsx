@@ -22,6 +22,11 @@ export default async function VerifyPage(props: PageProps<"/verify">) {
         <p className="mt-3 text-muted">
           We sent a verification link to <strong className="text-ink">{user.email}</strong>. Open it to confirm your university email and continue.
         </p>
+        {!DEMO_MODE && (
+          <p role="alert" className="mt-4 rounded-xl bg-warn-soft p-3 text-sm text-warn">
+            Email delivery is not configured on this server yet, so the verification email could not be sent. Please contact the AustriaStart team.
+          </p>
+        )}
         {sp.error === "invalid" && <p role="alert" className="mt-4 rounded-xl bg-danger-soft p-3 text-sm text-danger">That link is invalid or has expired. Request a new one.</p>}
         <div className="mt-6"><ResendForm /></div>
       </div>

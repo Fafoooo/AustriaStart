@@ -8,13 +8,21 @@ import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { db } from "@/lib/db";
-import { requireUser, destroySession } from "@/lib/auth";
+import { requireUser, destroySession, rateLimit } from "@/lib/auth";
+import { DEMO_MODE } from "@/lib/config";
 import { generateChecklist } from "@/lib/checklist";
 import { audit } from "@/lib/audit";
 import { getClient, AI_MODEL, describeAiError } from "@/lib/ai";
 import { demoCourses } from "@/lib/demo-data";
 
 const STORAGE_DIR = path.join(process.cwd(), "storage", "transcripts");
+/** Matches experimental.serverActions.bodySizeLimit in next.config.ts (plus multipart overhead there). */
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+/** Per-user caps: stored transcripts, uploads per hour and AI extractions per hour. */
+const MAX_STORED_TRANSCRIPTS = 10;
+const UPLOADS_PER_HOUR = 10;
+const EXTRACTIONS_PER_HOUR = 5;
+const HOUR = 60 * 60 * 1000;
 
 const optDate = z
   .string()
@@ -150,6 +158,7 @@ export async function deleteCourse(formData: FormData): Promise<void> {
 
 export async function loadDemoAcademicData(): Promise<void> {
   const user = await requireUser();
+  if (!DEMO_MODE) redirect("/dashboard/academic");
   await db.course.deleteMany({ where: { userId: user.id, isDemo: true } });
   await db.course.createMany({ data: demoCourses().map((c) => ({ ...c, userId: user.id })) });
   await db.universityConnection.upsert({
@@ -163,6 +172,7 @@ export async function loadDemoAcademicData(): Promise<void> {
 
 export async function clearDemoAcademicData(): Promise<void> {
   const user = await requireUser();
+  if (!DEMO_MODE) redirect("/dashboard/academic");
   await db.course.deleteMany({ where: { userId: user.id, isDemo: true } });
   const remaining = await db.course.count({ where: { userId: user.id } });
   await db.universityConnection.updateMany({ where: { userId: user.id }, data: { mode: remaining ? "MANUAL" : "NOT_CONNECTED" } });
@@ -175,7 +185,11 @@ export async function uploadTranscript(formData: FormData): Promise<void> {
   const user = await requireUser();
   const file = formData.get("file");
   if (!(file instanceof File) || file.size === 0) redirect("/dashboard/connect?error=Choose%20a%20PDF%20file");
-  if (file.size > 5 * 1024 * 1024) redirect("/dashboard/connect?error=File%20is%20larger%20than%205%20MB");
+  if (file.size > MAX_UPLOAD_BYTES) redirect("/dashboard/connect?error=File%20is%20larger%20than%205%20MB");
+  if ((await db.transcriptUpload.count({ where: { userId: user.id } })) >= MAX_STORED_TRANSCRIPTS) {
+    redirect(`/dashboard/connect?error=${encodeURIComponent(`You can keep up to ${MAX_STORED_TRANSCRIPTS} transcripts. Delete one first.`)}`);
+  }
+  if (!rateLimit(`upload:${user.id}`, UPLOADS_PER_HOUR, HOUR)) redirect("/dashboard/connect?error=Too%20many%20uploads.%20Try%20again%20later.");
   const buf = Buffer.from(await file.arrayBuffer());
   // Validate by magic bytes, not by the client-supplied MIME type.
   if (buf.subarray(0, 5).toString("latin1") !== "%PDF-") redirect("/dashboard/connect?error=Only%20PDF%20transcripts%20are%20accepted");
@@ -215,6 +229,7 @@ export async function extractTranscript(formData: FormData): Promise<void> {
   if (!upload) redirect("/dashboard/connect");
   const client = getClient();
   if (!client) redirect("/dashboard/connect?error=AI%20extraction%20needs%20ANTHROPIC_API_KEY.%20Add%20courses%20manually%20instead.");
+  if (!rateLimit(`extract:${user.id}`, EXTRACTIONS_PER_HOUR, HOUR)) redirect("/dashboard/connect?error=Too%20many%20extractions.%20Try%20again%20later.");
   let target = "/dashboard/connect?extracted=1";
   try {
     const pdf = await readFile(path.join(STORAGE_DIR, upload.storedName));
@@ -292,6 +307,8 @@ export async function deleteAccount(formData: FormData): Promise<void> {
   if (user.isDemo) redirect("/dashboard/profile?error=Demo%20accounts%20cannot%20be%20deleted");
   const uploads = await db.transcriptUpload.findMany({ where: { userId: user.id } });
   for (const u of uploads) await unlink(path.join(STORAGE_DIR, u.storedName)).catch(() => undefined);
+  // Development-outbox messages are not linked to the user row: remove them explicitly (GDPR Art. 17).
+  await db.devEmail.deleteMany({ where: { to: user.email } });
   await audit(null, "ACCOUNT_DELETED", "User", null);
   await destroySession();
   await db.user.delete({ where: { id: user.id } });

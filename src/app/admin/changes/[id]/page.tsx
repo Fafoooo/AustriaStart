@@ -8,12 +8,15 @@ import type { ChangeAnalysis, DiffPart } from "@/lib/monitor";
 import { reviewChange } from "@/app/actions/admin";
 import { Card, DemoBanner, Notice, StatusBadge, btn, formatDate } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
+import { requireAdmin } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Review change" };
 
 type Edit = { contentType: string; slug: string; field: string; newValue: string; rationale?: string };
 
 export default async function ChangeDetail(props: PageProps<"/admin/changes/[id]">) {
+  // Layouts do not re-run on client navigation, so every admin page checks the role itself.
+  await requireAdmin();
   const { id } = await props.params;
   const sp = await props.searchParams;
   const change = await db.detectedChange.findUnique({ where: { id }, include: { source: true } });

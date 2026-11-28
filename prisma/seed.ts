@@ -7,7 +7,7 @@ import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { demoCourses } from "../src/lib/demo-data";
 import { resetDemoMonitoring } from "../src/lib/demo-setup";
-import { DEMO_ACCOUNTS } from "../src/lib/demo-accounts";
+import { DEMO_ACCOUNTS, demoSeedPassword, shouldSeedDemo } from "../src/lib/demo-accounts";
 import { generateChecklist } from "../src/lib/checklist";
 
 const db = new PrismaClient();
@@ -217,7 +217,7 @@ async function seedMonitoredSources() {
 }
 
 async function seedDemo(universityId: string) {
-  const password = await bcrypt.hash(process.env.SEED_DEMO_PASSWORD || "demo-austriastart", 12);
+  const password = await bcrypt.hash(demoSeedPassword(process.env), 12);
   const programs = await db.program.findMany({ where: { universityId } });
   const master = programs.find((p) => /master|msc/i.test(`${p.degree} ${p.name}`) && p.ectsTotal === 120) ?? programs[0];
   const bachelor = programs.find((p) => /bachelor|bsc|ba\b/i.test(`${p.degree} ${p.name}`)) ?? programs[0];
@@ -295,7 +295,12 @@ async function main() {
   await seedBenefits();
   await seedPlaces();
   await seedMonitoredSources();
-  await seedDemo(uni.id);
+  if (shouldSeedDemo(process.env)) {
+    await seedDemo(uni.id);
+  } else {
+    // Demo accounts have a shared password and the demo tools are disabled: never create them outside demo mode.
+    console.log("  DEMO_MODE is not \"true\": skipping demo accounts and DEMO DATA.");
+  }
   console.log("Done.");
 }
 

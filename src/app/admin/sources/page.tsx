@@ -7,12 +7,15 @@ import { parseJson } from "@/lib/json";
 import { addSource, checkSourceNow, togglePause, simulateDemoChange } from "@/app/actions/admin";
 import { Card, DemoBadge, btn, formatDate } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
+import { requireAdmin } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Official sources" };
 
 const STATUS_CLS: Record<string, string> = { ACTIVE: "bg-ok-soft text-ok", ERROR: "bg-danger-soft text-danger", PAUSED: "bg-surface-2 text-muted" };
 
 export default async function SourcesAdmin(props: PageProps<"/admin/sources">) {
+  // Layouts do not re-run on client navigation, so every admin page checks the role itself.
+  await requireAdmin();
   const sp = await props.searchParams;
   const sources = await db.monitoredSource.findMany({ orderBy: [{ isDemo: "desc" }, { organization: "asc" }], include: { _count: { select: { snapshots: true, changes: true } } } });
   return (

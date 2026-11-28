@@ -5,7 +5,8 @@ import { db } from "./db";
 import { parseJson } from "./json";
 import { getClient, AI_MODEL, describeAiError } from "./ai";
 import { audit } from "./audit";
-import { assertSafeUrl, isAllowedHost, normalizeHtml, hashText, computeDiff, classifySignificance, MATERIAL_PATTERNS, type DiffPart } from "./monitor-core";
+import { safeFetchText } from "./safe-fetch";
+import { normalizeHtml, hashText, computeDiff, classifySignificance, MATERIAL_PATTERNS, type DiffPart } from "./monitor-core";
 
 export { ALLOWED_DOMAIN_SUFFIXES, assertSafeUrl, isAllowedHost, normalizeHtml, hashText, computeDiff, classifySignificance, type DiffPart } from "./monitor-core";
 
@@ -176,17 +177,12 @@ export async function recordSnapshot(
 export async function checkSource(sourceId: string, actorId: string | null): Promise<{ ok: boolean; message: string }> {
   const source = await db.monitoredSource.findUniqueOrThrow({ where: { id: sourceId } });
   try {
-    const url = await assertSafeUrl(source.url);
-    const res = await fetch(url, {
+    // Every redirect hop is re-validated and the connection is pinned to a public address (see safe-fetch.ts).
+    const res = await safeFetchText(source.url, {
       headers: { "User-Agent": "AustriaStart-SourceMonitor/1.0 (+change detection for student guidance)", Accept: "text/html,application/xhtml+xml" },
-      redirect: "follow",
-      signal: AbortSignal.timeout(15000),
+      timeoutMs: 15_000,
     });
-    const finalHost = new URL(res.url).hostname;
-    if (!isAllowedHost(finalHost)) throw new Error(`Redirected to non-allow-listed domain ${finalHost}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const raw = (await res.text()).slice(0, 2_000_000);
-    const text = normalizeHtml(raw);
+    const text = normalizeHtml(res.text);
     if (text.length < 50) throw new Error("Extracted content is empty — page may require JavaScript");
     const result = await recordSnapshot(sourceId, text, res.status, false);
     await audit(actorId, "SOURCE_CHECKED", "MonitoredSource", sourceId, result.changed ? "change detected" : "no change");

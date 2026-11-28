@@ -1,7 +1,7 @@
 // Pure helpers for source monitoring (no server-only imports, unit-testable).
 import { createHash } from "node:crypto";
 import { lookup } from "node:dns/promises";
-import { isIP } from "node:net";
+import { BlockList, isIP } from "node:net";
 import { diffLines } from "diff";
 
 /** Only official / institutional domains may be monitored (SSRF protection). */
@@ -36,15 +36,73 @@ export function isAllowedHost(hostname: string): boolean {
   return ALLOWED_DOMAIN_SUFFIXES.some((s) => h === s || h.endsWith(`.${s}`));
 }
 
-function isPrivateAddress(ip: string): boolean {
-  if (ip.includes(":")) {
-    const v = ip.toLowerCase();
-    return v === "::1" || v.startsWith("fc") || v.startsWith("fd") || v.startsWith("fe80") || v.startsWith("::ffff:127.") || v === "::";
+// Non-public address ranges (RFC 6890 special-purpose registries plus multicast/reserved).
+const BLOCKED_V4: [string, number][] = [
+  ["0.0.0.0", 8], // "this network"
+  ["10.0.0.0", 8], // private
+  ["100.64.0.0", 10], // carrier-grade NAT
+  ["127.0.0.0", 8], // loopback
+  ["169.254.0.0", 16], // link-local (cloud metadata)
+  ["172.16.0.0", 12], // private
+  ["192.0.0.0", 24], // IETF protocol assignments
+  ["192.0.2.0", 24], // documentation
+  ["192.88.99.0", 24], // 6to4 relay anycast
+  ["192.168.0.0", 16], // private
+  ["198.18.0.0", 15], // benchmarking
+  ["198.51.100.0", 24], // documentation
+  ["203.0.113.0", 24], // documentation
+  ["224.0.0.0", 4], // multicast
+  ["240.0.0.0", 4], // reserved + broadcast
+];
+const BLOCKED_V6: [string, number][] = [
+  ["::", 96], // unspecified, loopback (::1) and deprecated IPv4-compatible (::a.b.c.d)
+  ["64:ff9b::", 96], // NAT64 (can reach internal IPv4)
+  ["64:ff9b:1::", 48], // local-use NAT64
+  ["100::", 64], // discard
+  ["2001::", 32], // Teredo
+  ["2001:db8::", 32], // documentation
+  ["2002::", 16], // 6to4 (embeds IPv4)
+  ["fc00::", 7], // unique local
+  ["fe80::", 10], // link-local
+  ["fec0::", 10], // deprecated site-local
+  ["ff00::", 8], // multicast
+];
+const blockList = new BlockList();
+for (const [net, prefix] of BLOCKED_V4) blockList.addSubnet(net, prefix, "ipv4");
+for (const [net, prefix] of BLOCKED_V6) blockList.addSubnet(net, prefix, "ipv6");
+
+/** Expands an IPv6 address (optionally with a dotted IPv4 tail) to 8 hextets. Null if malformed. */
+function ipv6Hextets(ip: string): number[] | null {
+  let v = ip.toLowerCase().split("%")[0];
+  const dotted = /(\d+\.\d+\.\d+\.\d+)$/.exec(v);
+  if (dotted) {
+    const parts = dotted[1].split(".").map(Number);
+    if (parts.some((p) => !(p >= 0 && p <= 255))) return null;
+    v = v.slice(0, -dotted[1].length) + ((parts[0] << 8) | parts[1]).toString(16) + ":" + ((parts[2] << 8) | parts[3]).toString(16);
   }
-  const [a, b] = ip.split(".").map(Number);
-  return (
-    a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127)
-  );
+  const halves = v.split("::");
+  if (halves.length > 2) return null;
+  const head = halves[0] ? halves[0].split(":") : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(":") : [];
+  const missing = 8 - head.length - tail.length;
+  if (halves.length === 1 ? missing !== 0 : missing < 1) return null;
+  const all = [...head, ...Array(halves.length === 2 ? missing : 0).fill("0"), ...tail];
+  const nums = all.map((h) => (/^[0-9a-f]{1,4}$/.test(h) ? parseInt(h, 16) : NaN));
+  return nums.some(Number.isNaN) ? null : nums;
+}
+
+/** True for any address a server-side fetch must not reach. Fails closed on unparseable input. */
+export function isPrivateAddress(ip: string): boolean {
+  const kind = isIP(ip);
+  if (kind === 4) return blockList.check(ip, "ipv4");
+  if (kind !== 6) return true;
+  const h = ipv6Hextets(ip);
+  if (!h) return true;
+  // IPv4-mapped (::ffff:a.b.c.d): judge the embedded IPv4 address.
+  if (h.slice(0, 5).every((x) => x === 0) && h[5] === 0xffff) {
+    return isPrivateAddress(`${h[6] >> 8}.${h[6] & 255}.${h[7] >> 8}.${h[7] & 255}`);
+  }
+  return blockList.check(h.map((x) => x.toString(16)).join(":"), "ipv6");
 }
 
 export async function assertSafeUrl(raw: string): Promise<URL> {

@@ -124,6 +124,35 @@ test("access control: students cannot open admin pages or other users' conversat
   await anon.close();
 });
 
+test("access control: every admin page rejects students and anonymous visitors, also for RSC requests", async ({ page, browser }) => {
+  const adminPages = ["/admin", "/admin/sources", "/admin/changes", "/admin/content", "/admin/answers", "/admin/history", "/admin/demo"];
+  await demoLogin(page, "student");
+  for (const p of adminPages) {
+    await page.goto(p);
+    await expect(page, p).toHaveURL(/\/dashboard$/);
+    // A client-navigation (RSC) request for the page segment alone must not render admin data either.
+    const rsc = await page.request.get(p, { headers: { RSC: "1" }, maxRedirects: 0 });
+    const body = await rsc.text();
+    expect(body, p).not.toContain("USER_LOGIN");
+    expect(body, p).not.toContain("Update history");
+  }
+  const anon = await browser.newContext();
+  const a = await anon.newPage();
+  for (const p of adminPages) {
+    await a.goto(p);
+    await expect(a, p).toHaveURL(/\/login/);
+  }
+  await anon.close();
+});
+
+test("security headers: CSP and frame protection are sent", async ({ page }) => {
+  const res = await page.request.get("/");
+  const h = res.headers();
+  expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(h["content-security-policy"]).toContain("object-src 'none'");
+  expect(h["x-frame-options"]).toBe("DENY");
+});
+
 test("Scenario C: simulated change → analysis → admin approval → updated DEMO guide", async ({ page }) => {
   await demoLogin(page, "admin");
   await page.goto("/admin/demo");
